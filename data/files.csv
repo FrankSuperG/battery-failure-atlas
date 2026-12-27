@@ -19,8 +19,8 @@ S31/QAS_5.zip,8338767634,md5:f420b38bab7aca514ab834cbfa0010b8,,https://zenodo.or
 S32/battery_dataset1.tar.gz,812110847,md5:2275beb485c85198cb6b6ff33b5c6816,,https://ndownloader.figshare.com/files/41076449,10.6084/m9.figshare.23301881.v1
 S32/battery_dataset2.tar.gz,418251471,md5:726fb75958e19d1bfed35a945187deb7,,https://ndownloader.figshare.com/files/41076506,10.6084/m9.figshare.23301881.v1
 S32/battery_dataset3.tar.gz,177847087,md5:78121cca0132b80efa93098e6cf3d773,,https://ndownloader.figshare.com/files/41076458,10.6084/m9.figshare.23301881.v1
-S34/AGV_Anomaly_Detection_Case1_Battery_Raw_Dataset.csv,150376434,md5:49ec1f59fb7d304b56d69bed9c8b1ba1,,https://zenodo.org/records/22731857/files/AGV_Anomaly_Detection_Case1_Battery_Raw_Dataset.csv?download=1,10.5281/zenodo.22731857
-S34/AGV_Anomaly_Detection_Case2_Battery_Raw_Dataset.csv,343478381,md5:453d0d76d0b78b4e9db26afebf9a38b2,,https://zenodo.org/records/22731857/files/AGV_Anomaly_Detection_Case2_Battery_Raw_Dataset.csv?download=1,10.5281/zenodo.22731857
+S34/AGV_Anomaly_Detection_Case1_Battery_Raw_Dataset.csv,150376434,md5:49ec1f59fb7d304b56d69bed9c8b1ba1,faa4d2c40f34552af611e4c85b4d90acb9127397c215343d55e9ccd5698b062b,https://zenodo.org/records/22731857/files/AGV_Anomaly_Detection_Case1_Battery_Raw_Dataset.csv?download=1,10.5281/zenodo.22731857
+S34/AGV_Anomaly_Detection_Case2_Battery_Raw_Dataset.csv,343478381,md5:453d0d76d0b78b4e9db26afebf9a38b2,029e6079ab066acee2234a11c4be44039adcd6e19de7d16aaf1d669aeca26486,https://zenodo.org/records/22731857/files/AGV_Anomaly_Detection_Case2_Battery_Raw_Dataset.csv?download=1,10.5281/zenodo.22731857
 S34/Accident_AGV_Battery_Raw_Dataset.csv,296387908,md5:d34808d346f6e7df6fd39c563b338787,bfdbb059942bf840887028828b6bf04fcb7593b0dd483ff3150d2297e29d8399,https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1,10.5281/zenodo.22731857
 S34/README_AGV_Battery_Raw_Dataset.md,414,md5:ffc9b433e7231495025acb887e0b7123,dea1d7ad29342ae1ef831fcbecc9a299a88ea8e4ea055dbc9176678c1911695d,https://zenodo.org/records/22731857/files/README_AGV_Battery_Raw_Dataset.md?download=1,10.5281/zenodo.22731857
 S35/README.md,9511,md5:9dd47fd06c2118c57700b03a74212829,,https://zenodo.org/records/15852707/files/README.md?download=1,10.5281/zenodo.15852707
@@ -89,3 +89,5 @@ S63/Liverpool.pdf,4471040,,77c6a29c7fc8f5d948281fce8d43091f890293468ffc3e46b825e
 S64/VBB.pdf,82656,,38fee3d05597fa3c59fb03a5101f40de56b0db313e255a06bf2a43fa17d687e2,https://www.energysafe.vic.gov.au/sites/default/files/2022-12/VBB_StatementOfFindings_FINAL_28Sep2021.pdf,
 S65/McMicken.pdf,20139274,,8f23ec5e21ee9d37e5d9b09854e365ffb05e96b02264f3c42d5378f547dfaa33,https://www.aps.com/-/media/APS/APSCOM-PDFs/About/Our-Company/Newsroom/McMickenFinalTechnicalReport.pdf?hash=37F06DD16761765FD61DDA9AE7C9C4EF&la=en,
 S66/c7gg94tmvz-3.zip,207174326,,6b5c77c331e173ac6cab7a0ff2791320cb4fe4c3ffbe9d90205902dbc703eac3,https://data.mendeley.com/public-api/zip/c7gg94tmvz/download/3,10.17632/c7gg94tmvz.3
+S71/can_log.txt,4632706,,23fd4c4155df1479f8965641a530eea0806150d1a308fda0938c19f38dfd6f60,https://github.com/user-attachments/files/33763238/can_log.txt,
+S72/canlog.txt,10184579,,4a34291270bbb2c6ab41349ff1d1ae2085f29ae9859e5b7f6a8e85cbe43ca631,https://github.com/user-attachments/files/19631289/canlog.txt,

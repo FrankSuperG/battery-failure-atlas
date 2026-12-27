@@ -2,11 +2,12 @@
     <path d="M25 42H10v98c27-6 47-5 61 5 5 6 13 6 18 0 14-10 34-11 61-5V42h-15" stroke="#081c38"/>
     <path d="M32 29h-12v98c22-5 43-2 60 14 17-16 38-19 60-14V29h-12M80 118v23" stroke="#4b7873"/>
     <path d="M42 34v64c0 17 76 17 76 0V34" fill="#ffffff" stroke="#081c38"/>
-    <path d="M67 45v62q13 2 26 0V45" fill="#d6e4df"/>
-    <path d="M80 49v9m0 33v11" stroke="#4b7873" stroke-width="2.4" stroke-dasharray="4 5"/>
     <path d="M57 21c-22 4-23 23 23 23s45-19 23-23" stroke="#081c38" fill="#fff"/>
     <path d="M64 26V17c0-9 32-9 32 0v9m-32-9c0 8 32 8 32 0" stroke="#081c38"/>
-    <path d="M49 68h14l7-10 11 31 9-21h21" stroke="#4b7873" stroke-width="4.3"/>
-    <circle cx="81" cy="89" r="6.8" fill="#081c38" stroke="#fff" stroke-width="2.5"/>
+    <path d="M76 44 71 55 74 62 63 72 64 79 54 93 69 81 69 74 81 64 78 55 84 44Z" fill="#d6402c" stroke="#d6402c" stroke-width="1.6"/>
+    <path d="M76 62 65 59 59 52M68 74l9 3 2 7" stroke="#d6402c" stroke-width="3.3"/>
+    <path d="M101 62q4-7 8 0l28 47q4 8-5 8H78q-9 0-5-8Z" fill="#d6402c" stroke="#fff" stroke-width="6" paint-order="stroke"/>
+    <path d="M105 78v15" stroke="#fff" stroke-width="7"/>
+    <circle cx="105" cy="104" r="3.8" fill="#fff"/>
   </g>
 </g><g fill="#081c38" font-family="Arial, Helvetica, sans-serif"><text x="426" y="221" font-size="145" font-weight="600" letter-spacing="-5" textLength="389" lengthAdjust="spacingAndGlyphs">BatFA</text><text x="433" y="272" font-size="38" textLength="375" lengthAdjust="spacingAndGlyphs">Battery Failure Atlas</text></g></svg>

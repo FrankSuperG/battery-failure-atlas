@@ -1321,15 +1321,15 @@
   },
   {
     "id": "S34",
-    "name": "AGV · Pre-incident BMS",
+    "name": "AGV · Operational BMS",
     "group": "Field",
     "batch": "Field update",
     "kind": "Dataset",
     "scope": "One accident file and two warning-case files.",
-    "signals": "Accident CSV has time, BMS ID, V1–V8 per ID, current, three temperature fields, SOC and SOH",
+    "signals": "Time, BMS ID, V1–V8 per ID, current, MOS TEMP, CELL TEMP, IC TEMP, SOC and SOH",
     "url": "https://zenodo.org/records/22731857",
     "license": "CC BY 4.0",
-    "evidence": "Accident CSV header and row audit. The repository description refers to V1–V16.",
+    "evidence": "All three CSVs checked. Each has two BMS IDs and eight voltage fields per ID. The source description refers to V1–V16.",
     "observations": [
       {
         "category": "Battery",
@@ -1349,7 +1349,29 @@
         "note": "2,506,116 rows. Both streams contain time reversals, duplicate timestamps and long gaps. The two IDs do not establish pack topology. No incident timestamp or initiating position inferred.",
         "access": "Series available",
         "window": "Pre-incident file",
-        "phase": "Field dataset"
+        "phase": "Field dataset",
+        "raw_path": "S34/Accident_AGV_Battery_Raw_Dataset.csv"
+      },
+      {
+        "category": "Sensor",
+        "record": "Case 2 · CELL TEMP",
+        "locator": "Indexed channel",
+        "level": "BMS channel",
+        "location": "BMS IDs 0 and 1 · CELL TEMP",
+        "tags": [
+          "Temperature step"
+        ],
+        "fault": "Paired temperature steps · cause unknown",
+        "report": "8 steps per ID",
+        "quantity": 8,
+        "unit": "steps per ID",
+        "confirmed_cells": null,
+        "reference": "https://zenodo.org/records/22731857",
+        "note": "First flagged on 23 July 2024 at 10:28:39 and 10:28:42 in file time. Each ID has eight absolute changes of at least 5 °C within 60 s. The largest are 12.11 and 12.18 °C. This is a retrospective screen. Sensor IDs, channel selection logic and physical cause are unknown. No failure labels supplied.",
+        "access": "Raw BMS CSV",
+        "window": "Before signal change",
+        "phase": "Field dataset",
+        "raw_path": "S34/AGV_Anomaly_Detection_Case2_Battery_Raw_Dataset.csv"
       }
     ]
   },
@@ -1930,6 +1952,76 @@
         "report": "1 reported mechanism",
         "confirmed_cells": null,
         "phase": "In operation"
+      }
+    ]
+  },
+  {
+    "id": "S71",
+    "name": "BMW i3 · Solax storage",
+    "group": "Field",
+    "batch": "Field update",
+    "kind": "Dataset",
+    "scope": "Repurposed 60 Ah pack. A controller restart reproduced an inability to resume charging.",
+    "signals": "RX0 0x1FA switch and precharge codes, 0x112 current and pack voltage",
+    "url": "https://github.com/dalathegreat/Battery-Emulator/issues/3126",
+    "license": "Attachment license unverified",
+    "evidence": "Three capture segments in can_log.txt. First and last status lines per segment are 53–32787, 33029–72884 and 73086–107834. Three malformed lines excluded.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "Issue 3126",
+        "locator": "Component",
+        "level": "Pack switching",
+        "location": "Contactor and precharge status",
+        "tags": [
+          "Precharge blocked"
+        ],
+        "fault": "Precharge blocked after restart",
+        "report": "1 restart sequence",
+        "quantity": 1,
+        "unit": "recording",
+        "confirmed_cells": null,
+        "reference": "https://github.com/dalathegreat/Battery-Emulator/issues/3126#issuecomment-6313462727",
+        "note": "109 status frames indicate engaged and unblocked before restart. The two later segments have 142 and 125 open and blocked frames. Median reported currents are 7.8, 0 and 0 A. The recording misses the transitions across resets. No failed contactor or coil identified.",
+        "access": "Raw CAN log",
+        "window": "Before restart",
+        "phase": "Integration test",
+        "raw_path": "S71/can_log.txt"
+      }
+    ]
+  },
+  {
+    "id": "S72",
+    "name": "BYD Dolphin · Pack integration",
+    "group": "Field",
+    "batch": "Field update",
+    "kind": "Dataset",
+    "scope": "44.9 kWh pack connected to an external controller. The operator reported intermittent opening during integration.",
+    "signals": "RX0 0x344 main contactor feedback, 0x35E bus voltage, 0x444 pack measurements",
+    "url": "https://github.com/dalathegreat/Battery-Emulator/issues/1043",
+    "license": "Attachment license unverified",
+    "evidence": "11,139 RX0 status frames. Intervals 99–102 ms. Byte 0 bit 7 falls between lines 220774 and 220792 with the community Atto 3 mapping.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "Issue 1043",
+        "locator": "Component",
+        "level": "Pack switching",
+        "location": "Main contactor feedback",
+        "tags": [
+          "Contactor feedback"
+        ],
+        "fault": "Closed feedback clears during capture",
+        "report": "1 falling edge",
+        "quantity": 1,
+        "unit": "feedback change",
+        "confirmed_cells": null,
+        "reference": "https://github.com/dalathegreat/Battery-Emulator/issues/1043#issuecomment-2783028176",
+        "note": "The closed bit rises at 2.609 s and clears at 1116.227 s. The operator refreshed the logger. Only the RX0 status stream was checked for continuity. A commanded opening, protection or test shutdown remains possible. An electrical or mechanical failure is unverified.",
+        "access": "Raw CAN log",
+        "window": "Before signal change",
+        "phase": "Integration test",
+        "raw_path": "S72/canlog.txt"
       }
     ]
   }

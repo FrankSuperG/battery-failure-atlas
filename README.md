@@ -4,13 +4,26 @@
 
 **Which component failed, and what was recorded before it happened?** BatFA links battery system observations to source data, investigations and manufacturer reports. It separates battery faults from measurement errors, switching failures and controlled tests.
 
-**v0.4** · 37 sources · 70 findings · 25 field sources · 12 laboratory sources
+**v0.5** · 39 sources · 73 findings · 27 field sources · 12 laboratory sources
 
-[Field evidence](data/field-evidence.csv) · [All findings](data/catalog.csv) · [Indexed cell reports](data/indexed-field-failures.csv) · [Source files and sizes](data/files.csv) · [Methods](METHODS.md)
+[Raw BMS windows](data/raw-bms-windows.csv) · [Field evidence](data/field-evidence.csv) · [All findings](data/catalog.csv) · [Indexed cell reports](data/indexed-field-failures.csv) · [Source files and sizes](data/files.csv) · [Methods](METHODS.md)
 
 Open [index.html](index.html) after downloading the repository for offline search, filters and CSV export. The source links need internet access. This repository distributes the index, artwork and utilities. The original measurements, per-position label extracts and report files stay outside Git.
 
-## Start with the evidence
+## Downloadable BMS windows
+
+These four files contain measurements leading up to a reported incident or an observable change. **None confirms the physical failure of a particular sensor or actuator.** The two vehicle packs were connected to external controllers during integration. In each CAN log, only incoming battery messages were used for the checks.
+
+| Raw file | What to look for | Interpretation |
+|---|---|---|
+| [AGV Case 2 · 327.57 MiB](https://zenodo.org/records/22731857/files/AGV_Anomaly_Detection_Case2_Battery_Raw_Dataset.csv?download=1) | CELL TEMP on both BMS IDs, 23 July 2024, 10:28–10:55 | Eight paired steps. The first pair exceeds 9 °C in 30 s. No individual probe mapping. |
+| [BMW i3 · 4.42 MiB](https://github.com/user-attachments/files/33763238/can_log.txt) | Three segments with a controller restart between captures | Engaged before restart, open and precharge blocked afterwards. The transition itself is missing. |
+| [BYD Dolphin · 9.71 MiB](https://github.com/user-attachments/files/19631289/canlog.txt) | Main contactor feedback clears at 1116.227 s | Continuous status frames. Intentional shutdown remains possible. |
+| [AGV accident · 282.66 MiB](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1) | Two BMS IDs and eight voltage channels per ID | The source describes pre-incident data. The event timestamp and initiating cell are unknown. |
+
+Use the [audit procedure](METHODS.md#raw-bms-windows) to check line numbers, source clocks and decoder assumptions. The two CAN files are public attachments with unverified reuse terms.
+
+## Other evidence
 
 | Question | Source | What is available |
 |---|---|---|
@@ -25,9 +38,9 @@ Open [index.html](index.html) after downloading the repository for offline searc
 
 ## How to read the counts
 
-Among 58 field findings, 41 concern the battery or pack, 9 concern measurement, 7 concern actuation or switching and 1 covers mixed charging labels. The 13 indexed cell findings include startup, service and return investigations. A report, a signal channel and a physical cell are different counting units. The atlas supplies no population denominator for estimating incidence.
+Among 61 field findings, 41 concern the battery or pack, 10 concern measurement, 9 concern actuation or switching and 1 covers mixed charging labels. The 13 indexed cell findings include startup, service and return investigations. A report, a signal channel and a physical cell are different counting units. The atlas supplies no population denominator for estimating incidence.
 
-Use **Before event** for pre-event curves and the reported pre-incident file. Use **Before repair** for records preceding service. Check **Operating context** to exclude commissioning or service cases. Combine with **Public evidence** to distinguish numeric files from plots and log summaries. The full catalog includes laboratory sources for comparison.
+Use **Raw BMS windows** to exclude plots and reports. **Before event** also includes curves. Use **Before repair** for records preceding service. Check **Operating context** to exclude commissioning or service cases. Combine with **Public evidence** to distinguish numeric files from plots and log summaries. The full catalog includes laboratory sources for comparison.
 
 ## Reproduce the index
 
@@ -51,6 +64,8 @@ Optional local checks use a separate archive. Read the source terms before downl
 mkdir -p ../battery-data
 python3 scripts/collect_field.py ../battery-data S29 S30 S34/Accident_AGV_Battery_Raw_Dataset.csv
 python3 scripts/collect_field.py ../battery-data S29 S30 S34/Accident_AGV_Battery_Raw_Dataset.csv --fetch
+python3 scripts/collect_field.py ../battery-data S71 S72 S34/AGV_Anomaly_Detection_Case2_Battery_Raw_Dataset.csv --fetch
+python3 scripts/audit_windows.py ../battery-data
 python3 scripts/inventory.py ../battery-data > inventory.csv
 ```
 
@@ -58,6 +73,6 @@ Default limits are 500 MiB per selection from one source and 1,024 MiB of missin
 
 ## Reuse
 
-[MIT](LICENSE) covers original code and documentation. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers original catalog descriptions and compilation where rights are held. External material retains its own terms. Cite each primary source and version, plus *Battery Failure Atlas contributors, BatFA v0.4*, the commit and the source IDs you used.
+[MIT](LICENSE) covers original code and documentation. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers original catalog descriptions and compilation where rights are held. External material retains its own terms. Cite each primary source and version, plus *Battery Failure Atlas contributors, BatFA v0.5*, the commit and the source IDs you used.
 
 [Contribute](CONTRIBUTING.md) · [Screening decisions](data/leads.json) · [Original six sources](data/original-six.csv)

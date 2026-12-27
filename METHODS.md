@@ -47,9 +47,27 @@ The optional local position extract retains 2,896 nonzero entries with one-based
 
 ## S34 · Accident stream
 
-[Cheng-Wei Lin, AGV BMS dataset](https://doi.org/10.5281/zenodo.22731857) (CC BY 4.0). Only Accident_AGV_Battery_Raw_Dataset.csv was audited. The description mentions V1–V16. The actual header has V1–V8, with BMS IDs 0 and 1. Keep the two streams separate. The observed channels do not identify their physical interconnection.
+[Cheng-Wei Lin, AGV BMS dataset](https://doi.org/10.5281/zenodo.22731857) (CC BY 4.0). All three files were audited. The following counts are specific to Accident_AGV_Battery_Raw_Dataset.csv. The description mentions V1–V16. The actual header has V1–V8, with BMS IDs 0 and 1. Keep the two streams separate. The observed channels do not identify their physical interconnection.
 
 Each ID has 1,253,058 rows and 109 backward steps in file order. Repeated times count rows beyond the first per ID and timestamp, regardless of signal values. Gaps use sorted unique timestamps with no timezone conversion. Both modes are 30 seconds. The 300-second threshold is a descriptive screen. Both maximum gaps exceed 48 days. Finite readings do not establish calibration or correct scaling. No incident time is assigned to the final sample.
+
+## Raw BMS windows
+
+The SQLite view `raw_bms_windows` and the [CSV](data/raw-bms-windows.csv) require a checked numeric file with data preceding an identifiable signal change, a reported restart or a source-described incident. The broader `pre_event` view also covers published plots. The category describes which signal path is under study. A transition alone does not identify a failed part. Operator tests of real equipment are marked **Integration test**. Exclude these from estimates of failures in normal service.
+
+Run [audit_windows.py](scripts/audit_windows.py) with the archive path. The script verifies file sizes and digests before analysis. It skips missing files and reports their names. Line numbers start at 1 and include headers. CAN times are logger-relative. Only well-formed eight-byte RX0 frames with the specified IDs are used. Mappings come from a pinned community implementation. They have no independent OEM validation.
+
+### Temperature channel · S34
+
+Within each file and BMS ID, order by timestamp with file order as a tie breaker. Reject pairs with duplicate endpoints or gaps outside 1–60 s. Screen absolute CELL TEMP changes of at least 5 °C. These exploratory choices are specific to this check. They are not manufacturer alarm thresholds. The Case 2 file has 2,907,136 rows. The first steps are at lines 22928 → 22930 and 22929 → 22931. Each ID has eight steps on 23 July 2024 with the second ID following by 2–3 s. The largest two occur at lines 23018 → 23020 and 23019 → 23021. Case 1 (1,273,071 rows) and Accident (2,506,116 rows) have zero qualifying steps. These records cannot distinguish a physical temperature change, channel selection, common acquisition effects or a sensor defect.
+
+### Restart and precharge · S71
+
+The [operator](https://github.com/dalathegreat/Battery-Emulator/issues/3126#issuecomment-6313462727) describes two restarts. Split on each reconnect marker. For [0x1FA](https://github.com/dalathegreat/Battery-Emulator/blob/fa587267c16976ebf477fdbf35f504a378abf7c2/Software/src/battery/BMW-I3-BATTERY.cpp#L756-L764), read bits 5–4 and 3–2 of the second byte. [State codes](https://github.com/dalathegreat/Battery-Emulator/blob/fa587267c16976ebf477fdbf35f504a378abf7c2/Software/src/battery/BMW-I3-HTML.cpp#L26-L46) change from (2,1) in 109 frames over 108.003 s to (0,2) in all 267 subsequent status frames. Median currents use 0x112 bytes 0–1 as an unsigned little-endian integer, subtract 8192 and divide by 10. Exclude malformed lines 90591, 90620 and 90656. Do not join reset clocks or attribute this lockout to an actuator defect.
+
+### Main contactor feedback · S72
+
+The [operator](https://github.com/dalathegreat/Battery-Emulator/issues/1043#issuecomment-2783028176) reports logger refreshes and used an Atto 3 profile. Use the [profile's bit definition](https://github.com/dalathegreat/Battery-Emulator/blob/fa587267c16976ebf477fdbf35f504a378abf7c2/Software/src/battery/BYD-ATTO-3-BATTERY.h#L402-L425) with caution on a Dolphin. For each RX0 0x344 frame require the eight bytes to sum to 255 modulo 256. Track bit 7 of byte 0 in file order. All 11,139 frames passed. The two edges occur at 2.609 s and 1116.227 s. The falling edge follows a closed indication at 1116.127 s. No direct auxiliary contact or coil measurement establishes mechanical position. The late change cannot be assigned to the short cycling described by the operator.
 
 ## Investigations added in v0.3
 

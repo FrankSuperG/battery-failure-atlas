@@ -11,4 +11,4 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/build.py
       - run: python3 scripts/check.py
-      - run: git diff --exit-code -- index.html data/catalog.csv data/field-evidence.csv data/indexed-field-failures.csv data/original-six.csv
+      - run: git diff --exit-code -- index.html data/catalog.csv data/field-evidence.csv data/indexed-field-failures.csv data/original-six.csv data/raw-bms-windows.csv

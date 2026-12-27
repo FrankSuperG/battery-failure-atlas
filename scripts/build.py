@@ -13,10 +13,11 @@ columns=dict(id='Source ID',name='Source',group='Setting',kind='Evidence format'
  category='Fault class',access='Public evidence',window='Time coverage',phase='Operating context',record='Record ID',locator='Identification',location='Location',level='System or level',
  tags='Failure modes',fault='Reported fault',scope='Scope',report='Reported amount',quantity='Quantity',unit='Unit',
  confirmed_cells='Documented cells',signals='Measurements',note='Interpretation',license='Data terms',
- evidence='Evidence basis',url='Source URL',reference='Evidence URL')
+ evidence='Evidence basis',url='Source URL',reference='Evidence URL',raw='Raw window URL')
 assert len(projects)==len({p['id'] for p in projects})==len({p['url'] for p in projects})
 assert {p['id'] for p in projects if p['batch']=='Original six'}=={'S01','S15','S26','S27','S31','S35'}
 rows=[]
+files=manifest()
 tmp=DATA/'atlas.tmp'
 if tmp.exists():tmp.unlink()
 db=sqlite3.connect(str(tmp))
@@ -33,7 +34,9 @@ CREATE TABLE leads(status TEXT,name TEXT,note TEXT,url TEXT PRIMARY KEY);
 CREATE VIEW catalog AS SELECT p.*,o.oid,o.category,o.access,o.coverage,o.phase,o.record,o.locator,o.location,o.level,o.reference,
     o.fault,o.report,o.quantity,o.unit,o.confirmed_cells,o.note FROM projects p JOIN observations o ON p.id=o.project_id;
 CREATE VIEW field_evidence AS SELECT * FROM catalog WHERE scenario='Field';
-CREATE VIEW pre_event AS SELECT * FROM field_evidence WHERE coverage IN ('Before event','Pre-incident file');
+CREATE TABLE window_files(oid INTEGER PRIMARY KEY REFERENCES observations, path TEXT REFERENCES files);
+CREATE VIEW raw_bms_windows AS SELECT c.*, f.path, f.url AS raw_url, f.bytes FROM field_evidence c JOIN window_files USING(oid) JOIN files f USING(path);
+CREATE VIEW pre_event AS SELECT * FROM field_evidence WHERE coverage IN ('Before event','Pre-incident file','Before restart','Before signal change');
 CREATE VIEW by_type AS SELECT scenario,category,tag,COUNT(DISTINCT id) AS sources,
     COUNT(DISTINCT CASE WHEN confirmed_cells IS NOT NULL THEN id END) AS with_cell_counts
     FROM catalog JOIN tags USING(oid) GROUP BY scenario,category,tag;
@@ -46,6 +49,12 @@ for p in projects:
     db.execute('INSERT INTO projects VALUES (:id,:name,:group,:kind,:batch,:scope,:signals,:url,:license,:evidence)',p)
     for o in p['observations']:
         r=dict(p,**o)
+        r['raw']=''
+        if 'raw_path' in o:
+            source=files[o['raw_path']]
+            assert source['path'].startswith(p['id']+'/') and p['group']=='Field'
+            assert source['snapshot_sha256'] and o['window'] in ('Pre-incident file','Before signal change','Before restart')
+            r['raw']=source['url']
         assert o['access'] and o['window'] and o['phase']
         assert (o['window']=='During test')==(p['group']=='Induced')
         assert bool(o['unit'])==(o['quantity'] is not None)
@@ -59,11 +68,15 @@ for p in projects:
         db.executemany('INSERT INTO tags VALUES (?,?)',[(oid,t) for t in o['tags']])
         rows.append({k:(' / '.join(r[k]) if k=='tags' else r[k]) for k in columns})
 db.executemany('INSERT INTO leads VALUES (?,?,?,?)',leads)
-files = manifest()
+
 db.execute("""CREATE TABLE files(path TEXT PRIMARY KEY, bytes INTEGER, source_md5 TEXT,
               snapshot_sha256 TEXT, url TEXT, doi TEXT, source_id TEXT REFERENCES projects)""")
 for path, fields in files.items():
     db.execute('INSERT INTO files VALUES (?,?,?,?,?,?,?)', (*fields.values(),path[:3]))
+for i,row in enumerate(rows,1):
+    if row['raw']:
+        db.execute('INSERT INTO window_files SELECT ?, path FROM files WHERE url=? AND source_id=?',(i,row['raw'],row['id']))
+assert db.execute('SELECT count(*) FROM raw_bms_windows').fetchone()[0]==sum(bool(r['raw']) for r in rows)
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
 assert db.execute('PRAGMA integrity_check').fetchone()==('ok',)
 assert db.execute('SELECT count(*) FROM catalog').fetchone()[0]==len(rows)
@@ -76,6 +89,7 @@ def export(name,selected):
         writer.writerow(columns.values())
         writer.writerows(row.values() for row in selected)
 export('catalog.csv',rows)
+export('raw-bms-windows.csv',[r for r in rows if r['raw']])
 export('field-evidence.csv',[r for r in rows if r['group']=='Field'])
 export('indexed-field-failures.csv',[r for r in rows if r['locator']=='Indexed failure'])
 export('original-six.csv',[r for r in rows if r['batch']=='Original six'])
@@ -90,11 +104,11 @@ print(len(projects),'sources,',len(rows),'observations,',len(leads),'screening d
 release = [
     'README.md', 'LICENSE', 'CONTRIBUTING.md', 'METHODS.md', '.gitignore',
     '.github/workflows/check.yml', 'index.html', 'scripts/build.py', 'scripts/check.py',
-    'scripts/template.html', 'scripts/collect_field.py', 'scripts/inventory.py', 'scripts/audit_field.py',
+    'scripts/template.html', 'scripts/collect_field.py', 'scripts/inventory.py', 'scripts/audit_field.py', 'scripts/audit_windows.py', 'data/raw-bms-windows.csv',
     'data/projects.json', 'data/leads.json', 'data/atlas.sqlite', 'data/files.csv',
     'assets/batfa-mark.svg', 'assets/batfa.svg', 'assets/batfa.png',
     'data/field-evidence.csv', 'data/catalog.csv', 'data/indexed-field-failures.csv', 'data/original-six.csv'
 ]
-with ZipFile(ROOT/'Battery-Failure-Atlas-v0.4.zip','w',ZIP_DEFLATED) as z:
+with ZipFile(ROOT/'Battery-Failure-Atlas-v0.5.zip','w',ZIP_DEFLATED) as z:
     for name in release:
         z.write(ROOT/name,'battery-failure-atlas/'+name)
