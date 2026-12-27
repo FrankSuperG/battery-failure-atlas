@@ -1,0 +1,14 @@
+name: Check atlas
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/build.py
+      - run: python3 scripts/check.py
+      - run: git diff --exit-code -- index.html data/catalog.csv data/field-evidence.csv data/indexed-field-failures.csv data/original-six.csv

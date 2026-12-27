@@ -1,0 +1,100 @@
+"""Rebuild the English atlas offline with Python 3.10+."""
+import csv, json, sqlite3, re
+from collect_field import manifest
+if not __debug__:
+    raise SystemExit("Run without -O to validate all records.")
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+ROOT=Path(__file__).resolve().parents[1]
+DATA=ROOT/'data'
+def read(p): return json.loads((DATA/p).read_text(encoding='utf8'))
+projects,leads=read('projects.json'),read('leads.json')
+columns=dict(id='Source ID',name='Source',group='Setting',kind='Evidence format',batch='Collection',
+ category='Fault class',access='Public evidence',window='Time coverage',phase='Operating context',record='Record ID',locator='Identification',location='Location',level='System or level',
+ tags='Failure modes',fault='Reported fault',scope='Scope',report='Reported amount',quantity='Quantity',unit='Unit',
+ confirmed_cells='Documented cells',signals='Measurements',note='Interpretation',license='Data terms',
+ evidence='Evidence basis',url='Source URL',reference='Evidence URL')
+assert len(projects)==len({p['id'] for p in projects})==len({p['url'] for p in projects})
+assert {p['id'] for p in projects if p['batch']=='Original six'}=={'S01','S15','S26','S27','S31','S35'}
+rows=[]
+tmp=DATA/'atlas.tmp'
+if tmp.exists():tmp.unlink()
+db=sqlite3.connect(str(tmp))
+db.executescript("""
+PRAGMA foreign_keys=ON;
+CREATE TABLE projects(id TEXT PRIMARY KEY,name TEXT,scenario TEXT,kind TEXT,batch TEXT,scope TEXT,
+    signals TEXT,url TEXT UNIQUE,license TEXT,evidence TEXT);
+CREATE TABLE observations(oid INTEGER PRIMARY KEY,project_id TEXT REFERENCES projects,
+    category TEXT CHECK(category IN ('Battery','Sensor','Actuator','Mixed')),access TEXT NOT NULL,coverage TEXT NOT NULL,phase TEXT NOT NULL,record TEXT,locator TEXT,
+    location TEXT,level TEXT,reference TEXT,fault TEXT,report TEXT,quantity INTEGER,unit TEXT,
+    confirmed_cells INTEGER CHECK(confirmed_cells>0),note TEXT,UNIQUE(project_id,record,fault));
+CREATE TABLE tags(oid INTEGER REFERENCES observations,tag TEXT,PRIMARY KEY(oid,tag));
+CREATE TABLE leads(status TEXT,name TEXT,note TEXT,url TEXT PRIMARY KEY);
+CREATE VIEW catalog AS SELECT p.*,o.oid,o.category,o.access,o.coverage,o.phase,o.record,o.locator,o.location,o.level,o.reference,
+    o.fault,o.report,o.quantity,o.unit,o.confirmed_cells,o.note FROM projects p JOIN observations o ON p.id=o.project_id;
+CREATE VIEW field_evidence AS SELECT * FROM catalog WHERE scenario='Field';
+CREATE VIEW pre_event AS SELECT * FROM field_evidence WHERE coverage IN ('Before event','Pre-incident file');
+CREATE VIEW by_type AS SELECT scenario,category,tag,COUNT(DISTINCT id) AS sources,
+    COUNT(DISTINCT CASE WHEN confirmed_cells IS NOT NULL THEN id END) AS with_cell_counts
+    FROM catalog JOIN tags USING(oid) GROUP BY scenario,category,tag;
+CREATE VIEW indexed_field_failures AS SELECT * FROM catalog WHERE scenario='Field' AND category='Battery' AND locator='Indexed failure';
+CREATE VIEW indexed_field_damage AS SELECT * FROM catalog WHERE scenario='Field' AND locator='Indexed damage';
+""")
+for p in projects:
+    assert p['group'] in ('Field','Induced') and p['observations']
+    assert p['kind'] in ('Dataset','Registry','Investigation')
+    db.execute('INSERT INTO projects VALUES (:id,:name,:group,:kind,:batch,:scope,:signals,:url,:license,:evidence)',p)
+    for o in p['observations']:
+        r=dict(p,**o)
+        assert o['access'] and o['window'] and o['phase']
+        assert (o['window']=='During test')==(p['group']=='Induced')
+        assert bool(o['unit'])==(o['quantity'] is not None)
+        assert o['tags'] and o['note'] and o['fault'] and p['evidence']
+        assert all(r[k].startswith('https://') for k in ('url','reference'))
+        if o['confirmed_cells'] is not None:
+            assert o['category']=='Battery' and 0<o['confirmed_cells']<=o['quantity']
+            assert o['locator'] in ('Lab sample','Indexed failure','Indexed damage','Unindexed cell')
+        if o['locator']=='Indexed failure':assert o['confirmed_cells'] and o['record'] and p['group']=='Field' and r['location']
+        oid=db.execute('INSERT INTO observations VALUES(NULL,:id,:category,:access,:window,:phase,:record,:locator,:location,:level,:reference,:fault,:report,:quantity,:unit,:confirmed_cells,:note)',r).lastrowid
+        db.executemany('INSERT INTO tags VALUES (?,?)',[(oid,t) for t in o['tags']])
+        rows.append({k:(' / '.join(r[k]) if k=='tags' else r[k]) for k in columns})
+db.executemany('INSERT INTO leads VALUES (?,?,?,?)',leads)
+files = manifest()
+db.execute("""CREATE TABLE files(path TEXT PRIMARY KEY, bytes INTEGER, source_md5 TEXT,
+              snapshot_sha256 TEXT, url TEXT, doi TEXT, source_id TEXT REFERENCES projects)""")
+for path, fields in files.items():
+    db.execute('INSERT INTO files VALUES (?,?,?,?,?,?,?)', (*fields.values(),path[:3]))
+assert not db.execute('PRAGMA foreign_key_check').fetchall()
+assert db.execute('PRAGMA integrity_check').fetchone()==('ok',)
+assert db.execute('SELECT count(*) FROM catalog').fetchone()[0]==len(rows)
+db.commit()
+db.close()
+tmp.replace(DATA/'atlas.sqlite')
+def export(name,selected):
+    with (DATA/name).open('w',encoding='utf-8-sig',newline='') as f:
+        writer=csv.writer(f,lineterminator='\n')
+        writer.writerow(columns.values())
+        writer.writerows(row.values() for row in selected)
+export('catalog.csv',rows)
+export('field-evidence.csv',[r for r in rows if r['group']=='Field'])
+export('indexed-field-failures.csv',[r for r in rows if r['locator']=='Indexed failure'])
+export('original-six.csv',[r for r in rows if r['batch']=='Original six'])
+payload=json.dumps(dict(rows=rows,columns=columns,leads=leads,files=list(files.values())),ensure_ascii=False).replace('<',r'\u003c')
+from base64 import b64encode
+def embedded(name):
+    return 'data:image/svg+xml;base64,' + b64encode((ROOT/'assets'/name).read_bytes()).decode('ascii')
+page=(ROOT/'scripts/template.html').read_text(encoding='utf8').replace('__ATLAS_DATA__',payload).replace('__LOGO__',embedded('batfa.svg')).replace('__ICON__',embedded('batfa-mark.svg'))
+assert not re.search('[\u3400-\u9fff]',page)
+(ROOT/'index.html').write_text(page,encoding='utf8')
+print(len(projects),'sources,',len(rows),'observations,',len(leads),'screening decisions')
+release = [
+    'README.md', 'LICENSE', 'CONTRIBUTING.md', 'METHODS.md', '.gitignore',
+    '.github/workflows/check.yml', 'index.html', 'scripts/build.py', 'scripts/check.py',
+    'scripts/template.html', 'scripts/collect_field.py', 'scripts/inventory.py', 'scripts/audit_field.py',
+    'data/projects.json', 'data/leads.json', 'data/atlas.sqlite', 'data/files.csv',
+    'assets/batfa-mark.svg', 'assets/batfa.svg', 'assets/batfa.png',
+    'data/field-evidence.csv', 'data/catalog.csv', 'data/indexed-field-failures.csv', 'data/original-six.csv'
+]
+with ZipFile(ROOT/'Battery-Failure-Atlas-v0.4.zip','w',ZIP_DEFLATED) as z:
+    for name in release:
+        z.write(ROOT/name,'battery-failure-atlas/'+name)

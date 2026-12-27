@@ -1,0 +1,9 @@
+# Contributing a finding
+
+1. Search for the incident, device, registry key and DOI first. Record a follow-up under its existing event when the evidence supports that link.
+2. Edit [projects.json](data/projects.json) for included findings or [leads.json](data/leads.json) for screening decisions. Use a new stable S-number for a new source. Provide a persistent link, an exact evidence location, terms, a quantity with its original unit, and a limitation. Document competing accounts. Choose access, window and phase from the existing public evidence, time coverage and operating context values. Keep charger-only labels with mixed causes out of the three component counts.
+3. Keep telemetry, registry narratives, reports, contact information and private keys outside Git. For optional downloads add a pinned HTTPS path, exact bytes and published checksum or reviewed snapshot hash to [files.csv](data/files.csv).
+4. Follow [the classification rules](METHODS.md). Record the measurement topology, e.g. two parallel cells per channel. Unknown counts are null. A label, a repair, a voltage dip and a teardown finding carry different evidence.
+5. Run both offline commands in the README. Check the resulting CSV and HTML diff. Add checks and update version counts when changing the release. In your pull request identify what changed, how you verified it and which questions remain.
+
+Report mistakes with a source ID, row or event key and the evidence for the correction. Omit personal details and third-party attachments.

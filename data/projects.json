@@ -1,0 +1,1936 @@
+[
+  {
+    "id": "S26",
+    "name": "Xie · Battery swapping",
+    "group": "Field",
+    "batch": "Original six",
+    "scope": "Full feature table for 131,269 device filenames. Raw series for 271 filenames in the predefined set.",
+    "level": "Cell position",
+    "location": "Cell position within a device",
+    "signals": "Cell voltage · MSC / micro short circuit · ISC",
+    "url": "https://zenodo.org/records/18328701",
+    "reference": "https://doi.org/10.1016/j.xcrp.2026.103154",
+    "license": "CC BY 4.0",
+    "evidence": "Xie, Zenodo 18328701. Case 1 mapping in dataProcess.ipynb and processFullDataset.ipynb, Zenodo 18327925.",
+    "observations": [
+      {
+        "tags": [
+          "Micro short circuit",
+          "Internal short circuit"
+        ],
+        "fault": "Micro short circuit",
+        "report": "262 full-table labels",
+        "quantity": 262,
+        "unit": "labeled positions",
+        "confirmed_cells": null,
+        "note": "Full CSV and JSON agree on 262 positions across 249 filenames. In the predefined set, CSV has 24 and JSON has 26, with 23 in common. The labels depend on the release file. No individual teardown match is assumed.",
+        "category": "Battery",
+        "locator": "Indexed channel",
+        "record": "",
+        "access": "Series subset",
+        "window": "Timing unknown",
+        "phase": "Field dataset"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S27",
+    "name": "Li · DeFault",
+    "group": "Field",
+    "batch": "Original six",
+    "scope": "99 vehicles. The archive has 3,407 paired snapshots. Its README reports 3,408.",
+    "level": "Cell position",
+    "location": "Cell position in a single snapshot",
+    "signals": "50 rows by 14 voltage columns per processed snapshot and 14 numeric labels",
+    "url": "https://zenodo.org/records/23980122",
+    "reference": "https://doi.org/10.1016/j.ensm.2026.105638",
+    "license": "CC BY 4.0",
+    "evidence": "Figure 1D for vehicle totals. Paired files 0–3406 checked. Code-to-mechanism mapping unresolved.",
+    "observations": [
+      {
+        "tags": [
+          "Internal short circuit"
+        ],
+        "fault": "Internal short circuit",
+        "report": "23 vehicles",
+        "quantity": 23,
+        "unit": "vehicles",
+        "confirmed_cells": null,
+        "note": "Figure 1D counts vehicles. A vehicle may have several fault types, and the number of distinct affected cells remains unknown.",
+        "category": "Battery",
+        "locator": "Indexed channel",
+        "record": "",
+        "access": "Processed snapshots",
+        "window": "Timing unknown",
+        "phase": "Field dataset"
+      },
+      {
+        "tags": [
+          "Abnormal self-discharge"
+        ],
+        "fault": "Abnormal self-discharge",
+        "report": "42 vehicles",
+        "quantity": 42,
+        "unit": "vehicles",
+        "confirmed_cells": null,
+        "note": "Some vehicles may also have an internal short circuit. Excessive inconsistency in 62 vehicles and abnormal degradation in 44 do not qualify on their own.",
+        "category": "Battery",
+        "locator": "Indexed channel",
+        "record": "",
+        "access": "Processed snapshots",
+        "window": "Timing unknown",
+        "phase": "Field dataset"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S31",
+    "name": "Cao · EV fault investigations",
+    "group": "Field",
+    "batch": "Original six",
+    "scope": "515 vehicles and about 18.2 million valid records",
+    "level": "Vehicle or pack",
+    "location": "Vehicle and pack cases",
+    "signals": "Voltage, current, temperature, SOC and mileage · ISC",
+    "url": "https://zenodo.org/records/10656500",
+    "reference": "https://www.nature.com/articles/s41467-025-56832-8",
+    "license": "CC BY 4.0",
+    "evidence": "Figure 2c and fault investigations. GIS.zip contains 41 numbered folders with three tensors each. No standalone per-cell fault key was found in the ZIP.",
+    "observations": [
+      {
+        "tags": [
+          "Internal short circuit",
+          "Electrolyte leakage",
+          "Thermal runaway"
+        ],
+        "fault": "Internal shorts, electrolyte leakage and thermal runaway",
+        "report": "Count by type unverified",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "note": "Engineers dismantled packs to investigate failures. Figure 2c includes combined categories. Aging alone is excluded. Public cell IDs remain unverified.",
+        "category": "Battery",
+        "locator": "Aggregate",
+        "record": "",
+        "access": "Series subset",
+        "window": "Timing unknown",
+        "phase": "Field dataset"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S15",
+    "name": "Zhang · DyAD",
+    "group": "Field",
+    "batch": "Original six",
+    "scope": "347 vehicles and over 690,000 charging segments",
+    "level": "Vehicle or pack",
+    "location": "Vehicle",
+    "signals": "EV charging segments",
+    "url": "https://doi.org/10.6084/m9.figshare.23659323",
+    "reference": "https://www.nature.com/articles/s41467-023-41226-5",
+    "license": "Public listing, data license unverified",
+    "evidence": "Vehicle groups and label definitions in the paper",
+    "observations": [
+      {
+        "tags": [
+          "Mixed anomalies"
+        ],
+        "fault": "Lithium plating, overheating, abnormal voltage or limited range",
+        "report": "55 flagged, 292 normal",
+        "quantity": 55,
+        "unit": "flagged vehicles",
+        "confirmed_cells": null,
+        "note": "Limited range alone cannot establish a cell fault. The authors give no breakdown of the 55 flagged vehicles by fault type. Some vehicles may also appear in EVBattery.",
+        "category": "Battery",
+        "locator": "Aggregate",
+        "record": "",
+        "access": "Series listed",
+        "window": "Timing unknown",
+        "phase": "Field dataset"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S35",
+    "name": "Clausthal · Pouch cell penetration",
+    "group": "Induced",
+    "batch": "Original six",
+    "scope": "Three main test groups of six cells each",
+    "level": "Cell test",
+    "location": "Individual cell test ID",
+    "signals": "Voltage, force, temperature and displacement · needle penetration / ISC",
+    "url": "https://zenodo.org/records/15852707",
+    "reference": "https://www.mdpi.com/2313-0105/9/10/496",
+    "license": "CC BY 4.0",
+    "evidence": "Three main test groups and criteria for the first short circuit",
+    "observations": [
+      {
+        "tags": [
+          "Internal short circuit"
+        ],
+        "fault": "First internal short during needle penetration",
+        "report": "18 cells",
+        "quantity": 18,
+        "unit": "cells",
+        "confirmed_cells": 18,
+        "note": "All 18 cells in the main tests experienced a first short. Some recovered. This count excludes eight preliminary tests and does not establish how many cells entered thermal runaway.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S01",
+    "name": "NREL · Battery Failure Databank",
+    "group": "Induced",
+    "batch": "Original six",
+    "scope": "Hundreds of single-cell abuse tests",
+    "level": "Cell test",
+    "location": "Single-cell Test-ID",
+    "signals": "Heat release and mass loss · TR / thermal runaway",
+    "url": "https://www.nlr.gov/transportation/battery-failure",
+    "reference": "https://www.sciencedirect.com/science/article/pii/S0378775324000570",
+    "license": "Custom terms. Retain the DOE/NREL/ALLIANCE attribution and notice.",
+    "evidence": "Official database overview and companion paper",
+    "observations": [
+      {
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Thermal runaway, heat release and mass ejection",
+        "report": "Failed cell count unverified",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "note": "External heating, nail penetration and internal shorts are triggers. The number of tests does not establish the number of distinct failed cells.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S28",
+    "name": "Bilfinger · VW ID.3",
+    "group": "Field",
+    "batch": "Expansion",
+    "scope": "Only the defect case in the second ID.3",
+    "level": "Reported unit",
+    "location": "Voltage channel of the affected unit",
+    "signals": "Cell voltage, cutoff voltage and usable capacity",
+    "url": "https://mediatum.ub.tum.de/1765567",
+    "reference": "https://arxiv.org/pdf/2508.15517#page=11",
+    "license": "Data license unverified",
+    "evidence": "Figure 4d and page 13",
+    "observations": [
+      {
+        "tags": [
+          "Cell defect"
+        ],
+        "fault": "Defective unit reaches cutoff voltage early",
+        "report": "1 defective unit",
+        "quantity": 1,
+        "unit": "monitored unit",
+        "confirmed_cells": null,
+        "note": "The authors report one defective unit limiting pack performance. Its mapping to an individual physical cell and the root cause remain unverified. Other state-of-health samples are excluded.",
+        "category": "Battery",
+        "locator": "Reported unit",
+        "record": "",
+        "access": "Series listed",
+        "window": "Timing unknown",
+        "phase": "Field dataset"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S29",
+    "name": "Nour & Darweesh · Egyptian e-bike",
+    "group": "Field",
+    "batch": "Expansion",
+    "scope": "One 13S4P pack",
+    "level": "Parallel group",
+    "location": "Parallel group 8",
+    "signals": "BMS logs before and after repair",
+    "url": "https://zenodo.org/records/24138446",
+    "reference": "https://zenodo.org/records/24138446",
+    "license": "CC BY 4.0",
+    "evidence": "Archive README and raw/jk_001_before_repair.csv. The 1,305 pre-repair rows include cell08. No onset timestamp.",
+    "observations": [
+      {
+        "tags": [
+          "Parallel group fault"
+        ],
+        "fault": "Fault in a parallel group",
+        "report": "1 parallel group",
+        "quantity": 1,
+        "unit": "parallel group",
+        "confirmed_cells": null,
+        "note": "The repair replaced all four cells in the group. The record does not identify which cells failed. Post-repair data are excluded from the count.",
+        "category": "Battery",
+        "locator": "Group",
+        "record": "",
+        "access": "Series available",
+        "window": "Before repair",
+        "phase": "In operation"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S30",
+    "name": "Cornejo · STABL storage",
+    "group": "Field",
+    "batch": "Expansion",
+    "scope": "One second-life battery storage system",
+    "level": "Connection",
+    "location": "P1M6C1 and P3M5C12",
+    "signals": "Module and 2P unit voltages · busbar",
+    "url": "https://zenodo.org/records/22281621",
+    "reference": "https://arxiv.org/pdf/2609.04487#page=14",
+    "license": "MIT for software, data license unverified",
+    "evidence": "Paper pp. 3 and 14. Both channels are present in all 3,558 rows of yuasa/data/cycles/cell_voltages.csv. The defects were already apparent during observation.",
+    "observations": [
+      {
+        "tags": [
+          "Connection fault"
+        ],
+        "fault": "Busbar contact faults",
+        "report": "2 connections",
+        "quantity": 2,
+        "unit": "connections",
+        "confirmed_cells": null,
+        "note": "An on-site inspection traced both faults to busbar contacts. Both were repaired. Each monitored unit contains two parallel cells. These faults count as connection failures. This is a passive pack connection, not a switched contactor.",
+        "category": "Battery",
+        "locator": "Component",
+        "record": "",
+        "access": "Series available",
+        "window": "Before repair",
+        "phase": "In operation"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S32",
+    "name": "EVBattery · Three fleets",
+    "group": "Field",
+    "batch": "Expansion",
+    "scope": "464 vehicles across fleets of 217, 198 and 49",
+    "level": "Vehicle or pack",
+    "location": "Vehicle-level anomaly label",
+    "signals": "Charging records and reports of lithium plating or fire",
+    "url": "https://doi.org/10.6084/m9.figshare.23301881",
+    "reference": "https://arxiv.org/pdf/2201.12358#page=4",
+    "license": "The paper specifies CC BY-NC-SA. Version unverified.",
+    "evidence": "Table 1 and Section 4",
+    "observations": [
+      {
+        "tags": [
+          "Mixed anomalies"
+        ],
+        "fault": "Anomaly linked to fire or lithium plating reports",
+        "report": "48 flagged vehicles",
+        "quantity": 48,
+        "unit": "flagged vehicles",
+        "confirmed_cells": null,
+        "note": "The three fleets had 31, 1 and 16 flagged vehicles. Individual fault types are unavailable. Some vehicles may also appear in DyAD.",
+        "category": "Battery",
+        "locator": "Aggregate",
+        "record": "",
+        "access": "Series listed",
+        "window": "Timing unknown",
+        "phase": "Field dataset"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S36",
+    "name": "Kriston · Induction heating",
+    "group": "Induced",
+    "batch": "Expansion",
+    "scope": "Three cylindrical cells, two pouch cells and one prismatic cell",
+    "level": "Cell test",
+    "location": "Main tests #1–6",
+    "signals": "Voltage and temperature · induction heating · thermal runaway",
+    "url": "https://data.mendeley.com/datasets/95gtghgwkr/1",
+    "reference": "https://doi.org/10.1016/j.jpowsour.2020.227914",
+    "license": "CC BY 4.0",
+    "evidence": "Individual outcomes in Table 2",
+    "observations": [
+      {
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Thermal runaway after induction heating",
+        "report": "6 cells, 5 caught fire",
+        "quantity": 6,
+        "unit": "cells",
+        "confirmed_cells": 6,
+        "note": "Cell #5 entered thermal runaway without catching fire. The other five ignited. The mock-up in test #0 is excluded.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S03",
+    "name": "Gulsoy · Sony VTC6A",
+    "group": "Induced",
+    "batch": "Expansion",
+    "scope": "Three cylindrical cells with internal sensors",
+    "level": "Cell test",
+    "location": "One TestID per cell",
+    "signals": "Internal temperature, gas pressure and voltage · MAT · thermal runaway",
+    "url": "https://data.mendeley.com/datasets/rgfhdhcd9k/2",
+    "reference": "https://wrap.warwick.ac.uk/id/eprint/187152/7/1-s2.0-S0378775324010991-main.pdf#page=8",
+    "license": "CC BY 4.0",
+    "evidence": "Original study, pages 7–8, and dataset version 2",
+    "observations": [
+      {
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Thermal runaway and venting",
+        "report": "3 cells",
+        "quantity": 3,
+        "unit": "cells",
+        "confirmed_cells": 3,
+        "note": "The study confirms thermal runaway in all three cells across three individual tests. Venting and explosion stages add no extra cells. Only version 2 is included.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S06",
+    "name": "BAK · N21700CG-50",
+    "group": "Induced",
+    "batch": "Expansion",
+    "scope": "Repeat tests at 60% SOC",
+    "level": "Cell test",
+    "location": "Single-cell test records",
+    "signals": "Temperature, gas pressure, gas composition and images · thermal runaway",
+    "url": "https://zenodo.org/records/18849418",
+    "reference": "https://zenodo.org/records/18849418",
+    "license": "CC BY 4.0",
+    "evidence": "Project description",
+    "observations": [
+      {
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Thermal runaway from negative terminal overheating",
+        "report": "8 tests",
+        "quantity": 8,
+        "unit": "cell tests",
+        "confirmed_cells": null,
+        "note": "The authors report eight repeat tests. The description lacks a list of confirmed outcomes for distinct physical cells.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S43",
+    "name": "UPV · Semi-solid-state batteries",
+    "group": "Induced",
+    "batch": "Expansion",
+    "scope": "One cell test and two tests of three-cell modules",
+    "level": "Module and cell",
+    "location": "Sensor channels and physical locations",
+    "signals": "Voltage, thermocouples, pressure and coolant temperature",
+    "url": "https://zenodo.org/records/22273467",
+    "reference": "https://zenodo.org/records/22273467",
+    "license": "CC BY 4.0",
+    "evidence": "Test matrix in the project description",
+    "observations": [
+      {
+        "tags": [
+          "Loss of continuity",
+          "Thermal propagation"
+        ],
+        "fault": "Loss of continuity and thermal propagation under overcharge",
+        "report": "First module lost continuity",
+        "quantity": 1,
+        "unit": "module with loss of continuity",
+        "confirmed_cells": null,
+        "note": "The other tests involved a single cell and a liquid-cooled module. The total number of cells that entered thermal runaway remains unverified.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S46",
+    "name": "Xu · All-solid-state lithium metal",
+    "group": "Induced",
+    "batch": "Expansion",
+    "scope": "Three-electrode LTO / LPSC / Li system",
+    "level": "Cell test",
+    "location": "Three-electrode research cell",
+    "signals": "Electrode potentials, pressure and impedance · soft short / ISC",
+    "url": "https://zenodo.org/records/16746041",
+    "reference": "https://zenodo.org/records/16746041",
+    "license": "CC BY 4.0",
+    "evidence": "Experimental observations in the project description",
+    "observations": [
+      {
+        "tags": [
+          "Internal short circuit",
+          "Soft short circuit"
+        ],
+        "fault": "Partial voltage recovery after a soft short",
+        "report": "Observed, count unverified",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "note": "The authors measured pressure and voltage simultaneously. Impedance changes support formation of a conductive path. Only measurements are included. Model estimates are excluded.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S52",
+    "name": "Elsner · RWTH Aachen × CEA",
+    "group": "Induced",
+    "batch": "Expansion",
+    "scope": "Three repeat tests of 51 Ah NMC622 prismatic cells",
+    "level": "Cell test",
+    "location": "Tests #1, #2 and #3",
+    "signals": "Temperature, pressure, voltage, particle size and mass · thermal runaway",
+    "url": "https://zenodo.org/records/15438359",
+    "reference": "https://www.mdpi.com/2313-0105/11/6/225",
+    "license": "CC BY 4.0",
+    "evidence": "Section 3.1 and Tables 4 and 6",
+    "observations": [
+      {
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Thermal runaway and particle ejection after external heating",
+        "report": "3 cells",
+        "quantity": 3,
+        "unit": "cells",
+        "confirmed_cells": 3,
+        "note": "Table 4 reports thermal runaway outcomes and mass losses for three individual cells. Counts refer to cells in the study, irrespective of how many particles they ejected.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S53",
+    "name": "TUM · NMC811 and LFP",
+    "group": "Induced",
+    "batch": "Expansion",
+    "scope": "Two chemistries with five prismatic cells per stack",
+    "level": "Module and cell",
+    "location": "Cell position within a stack",
+    "signals": "Voltage, temperature, venting and video · thermal runaway",
+    "url": "https://doi.org/10.14459/2023mp1717758",
+    "reference": "https://www.sciencedirect.com/science/article/pii/S2590116823000802",
+    "license": "The authors offer free access. Data license unverified.",
+    "evidence": "Section 2.2, Figure 7 and data availability statement",
+    "observations": [
+      {
+        "tags": [
+          "Thermal runaway",
+          "Thermal propagation"
+        ],
+        "fault": "Thermal runaway propagation after overheating",
+        "report": "Failed cell count unverified",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "note": "Five cells per stack describes the setup. The initiating cells and those affected by propagation require separate confirmation.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S54",
+    "name": "Lithium–sulfur · Overcharge",
+    "group": "Induced",
+    "batch": "Expansion",
+    "scope": "Li–S research cells, count unverified",
+    "level": "Unverified",
+    "location": "Sample IDs unverified",
+    "signals": "Overcharge and electrochemical characterization · Li-S / soft short / ISC",
+    "url": "https://zenodo.org/records/17903166",
+    "reference": "https://zenodo.org/records/17903166",
+    "license": "CC BY 4.0",
+    "evidence": "Experimental findings in the project description",
+    "observations": [
+      {
+        "tags": [
+          "Internal short circuit",
+          "Soft short circuit"
+        ],
+        "fault": "Lithium dendrites cause soft internal shorts during overcharge",
+        "report": "Observed, count unverified",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "note": "The authors report an experimentally observed failure mechanism and use simulations. Only the experimental evidence is included.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S55",
+    "name": "Preisler · Particles from cell fires",
+    "group": "Induced",
+    "batch": "Expansion",
+    "scope": "Particles collected after cell fires",
+    "level": "Unverified",
+    "location": "Particle samples with unverified cell mapping",
+    "signals": "Particle size, morphology and elemental composition · CSV / TXT",
+    "url": "https://zenodo.org/records/14733050",
+    "reference": "https://zenodo.org/records/14733050",
+    "license": "CC BY 4.0",
+    "evidence": "Project and file descriptions",
+    "observations": [
+      {
+        "tags": [
+          "Fire",
+          "Thermal runaway"
+        ],
+        "fault": "Fine particles released in fires during thermal runaway",
+        "report": "Cell count unverified",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "note": "The study characterizes the aftermath of a fire. Particle samples and files cannot establish the number of distinct failed cells.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S38",
+    "name": "OSF · Fresh and aged cells and modules",
+    "group": "Induced",
+    "batch": "Expansion",
+    "scope": "Six cell and two module thermal runaway tests",
+    "level": "Module and cell",
+    "location": "Cell and module tests distinguished",
+    "signals": "NMC pouch and 2170 cylindrical cells · multimodal measurements · thermal runaway",
+    "url": "https://doi.org/10.17605/OSF.IO/C2HNQ",
+    "reference": "https://www.nature.com/articles/s41597-026-07857-1",
+    "license": "Data license unverified",
+    "evidence": "Technical Validation section",
+    "observations": [
+      {
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Thermal runaway induced by external heating",
+        "report": "6 cell and 2 module tests",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "note": "Only thermal runaway experiments are included. State of health defines sample groups. Module tests do not establish counts of individual failed cells.",
+        "category": "Battery",
+        "locator": "Lab sample",
+        "record": "",
+        "access": "Lab source",
+        "window": "During test",
+        "phase": "Lab test"
+      }
+    ],
+    "kind": "Dataset"
+  },
+  {
+    "id": "S56",
+    "name": "FDA MAUDE",
+    "group": "Field",
+    "batch": "Field update",
+    "kind": "Registry",
+    "scope": "Selected medical device reports, indexed by FDA report key. Each position is local to one device.",
+    "signals": "Field alarms, return inspections, manufacturer findings and spot voltages",
+    "url": "https://open.fda.gov/data/maude/",
+    "license": "CC0 1.0 via openFDA, subject to exceptions for separately protected material.",
+    "evidence": "Selected manufacturer reports and supplements. Log summaries do not provide the raw device records.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "20976279",
+        "locator": "Indexed failure",
+        "level": "Impella controller",
+        "location": "Battery 2 · cell 4",
+        "tags": [
+          "Cell failure"
+        ],
+        "fault": "Single-cell failure at 0 V",
+        "report": "1 reported cell",
+        "quantity": 1,
+        "unit": "reported cell",
+        "confirmed_cells": 1,
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20976279&pc=OZD",
+        "note": "The manufacturer traced a low-voltage alarm to cell 4 in the logs and measured 0 V on the same cell after return. Report 1220648-2024-24952. The evaluation checkbox conflicts with the narrative. No internal-short diagnosis.",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "phase": "Field review"
+      },
+      {
+        "category": "Battery",
+        "record": "20914545",
+        "locator": "Indexed failure",
+        "level": "Impella controller",
+        "location": "Battery 1 · cell 1",
+        "tags": [
+          "Cell failure"
+        ],
+        "fault": "Cell failure with low-voltage alarms",
+        "report": "1 reported cell",
+        "quantity": 1,
+        "unit": "reported cell",
+        "confirmed_cells": 1,
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20914545&pc=OZD",
+        "note": "The manufacturer identifies cell 1 in the long-term power log. Alarms occurred at startup and in operation. Report 1220648-2024-24728. No individual can serial or physical cause is disclosed.",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "phase": "In operation"
+      },
+      {
+        "category": "Battery",
+        "record": "20976136",
+        "locator": "Indexed channel",
+        "level": "Impella controller",
+        "location": "Battery 1 · cell 1",
+        "tags": [
+          "Pack failure"
+        ],
+        "fault": "Pack failure with persistent imbalance",
+        "report": "1 affected channel",
+        "quantity": 1,
+        "unit": "channel",
+        "confirmed_cells": null,
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20976136&pc=OZD",
+        "note": "Found at a service startup. A return test located the imbalance, but the power log for the event day was missing. No independent physical cell failure assigned. Report 1220648-2024-24947.",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "phase": "Service or update"
+      },
+      {
+        "category": "Battery",
+        "record": "8941874",
+        "locator": "Indexed damage",
+        "level": "NOMAD Pro",
+        "location": "Upper pack · cells 4, 5, 6",
+        "tags": [
+          "Electrolyte leakage",
+          "Swelling"
+        ],
+        "fault": "Leaking and swollen pouches",
+        "report": "3 damaged cells",
+        "quantity": 3,
+        "unit": "damaged pouches",
+        "confirmed_cells": 3,
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=8941874&pc=EHD",
+        "note": "Inspection found leakage and swelling at all three numbered pouches. The sequence relative to PCB damage is unknown. Internal thermal runaway was ruled out. Report 1017522-2019-00012.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Field review"
+      },
+      {
+        "category": "Battery",
+        "record": "9820640",
+        "locator": "Indexed channel",
+        "level": "NOMAD Pro",
+        "location": "Upper pack · cells 4, 5, 6",
+        "tags": [
+          "Electrolyte leakage",
+          "Swelling"
+        ],
+        "fault": "Low voltage after a thermal event",
+        "report": "3 voltage readings",
+        "quantity": 3,
+        "unit": "readings",
+        "confirmed_cells": null,
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=9820640&pc=EHD",
+        "note": "Inspection reported leakage and swelling in the upper pack. Three voltages were given, but the affected pouches were not individually assigned. Cell 6 may have supplied energy to a board fault. Report 1017522-2020-00003.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Field review"
+      },
+      {
+        "category": "Battery",
+        "record": "22108202",
+        "locator": "Unindexed cell",
+        "level": "Flex Focus",
+        "location": "One Li-ion cell · index withheld",
+        "tags": [
+          "Internal short circuit",
+          "Thermal runaway"
+        ],
+        "fault": "Internal short and thermal runaway",
+        "report": "1 initiating cell",
+        "quantity": 1,
+        "unit": "initiating cell",
+        "confirmed_cells": 1,
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=22108202&pc=IYN",
+        "note": "An external inspection identified a single-cell failure. No cell number is stated. Report 3003705156-2025-00002.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "In operation"
+      },
+      {
+        "category": "Battery",
+        "record": "17712371",
+        "locator": "Unindexed cell",
+        "level": "MAC VU360",
+        "location": "One cell · index unavailable",
+        "tags": [
+          "Internal short circuit",
+          "Thermal runaway"
+        ],
+        "fault": "Internal short and thermal runaway",
+        "report": "1 initiating cell",
+        "quantity": 1,
+        "unit": "initiating cell",
+        "confirmed_cells": 1,
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=17712371&pc=DPS",
+        "note": "The manufacturer reports an internal short in a Totex battery cell. The position and extent of propagation are unavailable. Report 3008729547-2023-00008.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Field review"
+      },
+      {
+        "category": "Sensor",
+        "record": "20778765",
+        "locator": "Component",
+        "level": "HeartMate 14 V",
+        "location": "IC U22 · channels 2 and 3",
+        "tags": [
+          "Voltage sensing"
+        ],
+        "fault": "False imbalance from sensing IC",
+        "report": "1 damaged IC",
+        "quantity": 1,
+        "unit": "sensing IC",
+        "confirmed_cells": null,
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20778765&pc=DSQ",
+        "note": "The manufacturer found expected cell charge levels and IC inputs. Damage to U22 distorted two outputs. No physical cell failure is attributed. Report 2916596-2024-07760.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Field review"
+      },
+      {
+        "record": "18256855",
+        "location": "Battery 1 · cell 1",
+        "level": "Impella controller",
+        "category": "Battery",
+        "locator": "Indexed failure",
+        "tags": [
+          "Cell failure"
+        ],
+        "fault": "Single-cell failure at 683 mV",
+        "note": "The long-term log identifies a 600 mV imbalance. Returned-cell testing measured 683 mV against about 4 V on peers. These are different quantities. Report 1220648-2023-05215.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18256855&pc=OZD",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "reported cell",
+        "report": "1 reported cell",
+        "confirmed_cells": 1,
+        "phase": "Field review"
+      },
+      {
+        "record": "17980451",
+        "location": "Battery 1 · cell 3",
+        "level": "Impella controller",
+        "category": "Battery",
+        "locator": "Indexed failure",
+        "tags": [
+          "Cell failure"
+        ],
+        "fault": "Low voltage and pack shutdown",
+        "note": "The long-term log identifies the channel. The returned battery measured 300 mV below peers at that cell. The 0 V value refers to the pack output. Report 1220648-2023-04274.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=17980451&pc=OZD",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "reported cell",
+        "report": "1 reported cell",
+        "confirmed_cells": 1,
+        "phase": "Field review"
+      },
+      {
+        "record": "18011533",
+        "location": "Battery 1 · cell 4",
+        "level": "Impella controller",
+        "category": "Battery",
+        "locator": "Indexed failure",
+        "tags": [
+          "Cell failure"
+        ],
+        "fault": "Single-cell failure at 200 mV",
+        "note": "The long-term imbalance flag and a returned-pack check agree on the position. The test reports an absolute cell voltage. Report 1220648-2023-04591.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18011533&pc=OZD",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "reported cell",
+        "report": "1 reported cell",
+        "confirmed_cells": 1,
+        "phase": "Field review"
+      },
+      {
+        "record": "17906733",
+        "location": "Battery 2 · cell 4",
+        "level": "Impella controller",
+        "category": "Battery",
+        "locator": "Indexed failure",
+        "tags": [
+          "Cell failure"
+        ],
+        "fault": "Cell imbalance with a low pack alarm",
+        "note": "The alarm occurred during an update. A diagnostic check found a 387 mV deficit relative to peers. The manufacturer reproduced the failure. Report 1220648-2023-03941.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=17906733&pc=OZD",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "reported cell",
+        "report": "1 reported cell",
+        "confirmed_cells": 1,
+        "phase": "Service or update"
+      },
+      {
+        "record": "18551572",
+        "location": "Battery 1 · cell 3",
+        "level": "Impella controller",
+        "category": "Battery",
+        "locator": "Indexed failure",
+        "tags": [
+          "Cell failure"
+        ],
+        "fault": "Startup battery alarm",
+        "note": "The later supplement reports reproduction and a matching logged imbalance. Startup detection gives no onset time. Report 1220648-2024-06169.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18551572&pc=OZD",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "reported cell",
+        "report": "1 reported cell",
+        "confirmed_cells": 1,
+        "phase": "Startup or preparation"
+      },
+      {
+        "record": "18822651",
+        "location": "Battery 2 · cell 1",
+        "level": "Impella controller",
+        "category": "Battery",
+        "locator": "Indexed failure",
+        "tags": [
+          "Cell failure"
+        ],
+        "fault": "Zero reading with pack shutdown",
+        "note": "Two logged alarms were reported. Battery diagnostics showed 0 mV at the indicated position and the bench reproduced the failure. The alarm was seen at startup. Report 1220648-2024-07301.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18822651&pc=OZD",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "reported cell",
+        "report": "1 reported cell",
+        "confirmed_cells": 1,
+        "phase": "Startup or preparation"
+      },
+      {
+        "record": "20008097",
+        "location": "Battery 2 · cell 4",
+        "level": "Impella controller",
+        "category": "Battery",
+        "locator": "Indexed failure",
+        "tags": [
+          "Cell failure"
+        ],
+        "fault": "Low output during preparation",
+        "note": "Long-term logs localized an imbalance. The bench reproduced the alarm and measured zero pack output. The report does not give a zero cell voltage. Report 1220648-2024-15880.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20008097&pc=OZD",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "reported cell",
+        "report": "1 reported cell",
+        "confirmed_cells": 1,
+        "phase": "Startup or preparation"
+      },
+      {
+        "record": "18642334",
+        "location": "Battery 2 · cell 1",
+        "level": "Impella controller",
+        "category": "Battery",
+        "locator": "Indexed failure",
+        "tags": [
+          "Cell failure"
+        ],
+        "fault": "Cell failure found in console review",
+        "note": "Long-term logs and return testing identified a failed cell. A separate communication error was traced to corrosion near C69 and C70. Do not assign that error to this cell. Report 1220648-2024-06582.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=18642334&pc=OZD",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "reported cell",
+        "report": "1 reported cell",
+        "confirmed_cells": 1,
+        "phase": "Field review"
+      },
+      {
+        "record": "20095962",
+        "location": "U22 · channels 2 and 3",
+        "level": "HeartMate 14 V",
+        "category": "Sensor",
+        "locator": "Component",
+        "tags": [
+          "Voltage sensing"
+        ],
+        "fault": "False B0003 imbalance alarm",
+        "note": "All charger slots indicated trouble. Circuit checks found normal inputs and charged cells. The manufacturer identified damaged U22 outputs on channels 2 and 3. Report 2916596-2024-05807.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20095962&pc=DSQ",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "report",
+        "report": "1 report",
+        "confirmed_cells": null,
+        "phase": "Charging"
+      },
+      {
+        "record": "21414705",
+        "location": "U22 · channel unspecified",
+        "level": "HeartMate 14 V",
+        "category": "Sensor",
+        "locator": "Component",
+        "tags": [
+          "Voltage sensing"
+        ],
+        "fault": "Abnormal outputs during B0003 investigation",
+        "note": "The charger reproduced the alarm. Measurements showed nominal inputs and abnormal U22 outputs. The manufacturer did not establish the final cause or the affected channel numbers. Report 2916596-2025-01279.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=21414705&pc=DSQ",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "report",
+        "report": "1 report",
+        "confirmed_cells": null,
+        "phase": "Charging"
+      },
+      {
+        "record": "23892073",
+        "location": "Battery thermistor · PCU 8015",
+        "level": "Alaris System",
+        "category": "Sensor",
+        "locator": "Component",
+        "tags": [
+          "Temperature sensing"
+        ],
+        "fault": "Thermistor failure at service",
+        "note": "Service logs contained code 120.4610. The technician diagnosed the battery thermistor. Detection during service provides no in-use onset or sensor trace. Report 2016493-2025-145792.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=23892073&pc=FRN",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "report",
+        "report": "1 report",
+        "confirmed_cells": null,
+        "phase": "Service or update"
+      },
+      {
+        "record": "10319497",
+        "location": "Battery connector and ZVCHG switch",
+        "level": "HeartWare 1650DE",
+        "category": "Actuator",
+        "locator": "Component",
+        "tags": [
+          "Power switching"
+        ],
+        "fault": "Charge and discharge paths inhibited",
+        "note": "Testing found the zero-volt charge FET unintentionally enabled. The follow-up favored connector geometry for the field disconnect. The FET state is a test finding. No logs were available. Report 3007042319-2020-05057.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10319497&pc=DSQ",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "quantity": 1,
+        "unit": "report",
+        "report": "1 report",
+        "confirmed_cells": null,
+        "phase": "Return test"
+      },
+      {
+        "record": "10183726",
+        "location": "ZVCHG switch and battery connector",
+        "level": "HeartWare controller",
+        "category": "Actuator",
+        "locator": "Component",
+        "tags": [
+          "Power switching"
+        ],
+        "fault": "Returned battery could not supply power",
+        "note": "A returned battery showed an unintended ZVCHG state. The supplement favored a connector issue for recognition errors. Pre-loss log entries involved different sources. The FET is not established as the cause of the two controller events. Report 3007042319-2020-03698.",
+        "reference": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=10183726&pc=DSQ",
+        "access": "Log summary",
+        "window": "Unlinked pre-event data",
+        "quantity": 1,
+        "unit": "report",
+        "report": "1 report",
+        "confirmed_cells": null,
+        "phase": "Return test"
+      }
+    ]
+  },
+  {
+    "id": "S59",
+    "name": "NASA · Terra",
+    "group": "Field",
+    "batch": "Field update",
+    "kind": "Investigation",
+    "scope": "Two 54-cell nickel–hydrogen batteries in orbit. The anomaly began on 13 October 2009.",
+    "signals": "Flight status, temperature and heater pulse-width summaries",
+    "url": "https://ntrs.nasa.gov/citations/20100021395",
+    "license": "NASA public report. Check individual credits and reuse terms.",
+    "evidence": "NASA mission status and engineering report. Only flight observations are included.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "BBAT-50",
+        "locator": "Indexed failure",
+        "level": "Physical cell",
+        "location": "Hex bay BBAT · cell 50",
+        "tags": [
+          "Cell failure"
+        ],
+        "fault": "In-orbit cell failure",
+        "report": "1 failed cell",
+        "quantity": 1,
+        "unit": "cell",
+        "confirmed_cells": 1,
+        "reference": "https://terra.nasa.gov/wp-content/uploads/2014/03/ESMO_TerraWebStatus_June2014.pdf#page=4",
+        "note": "The anomaly began on 13 October. The status report records cell 50 out of service on 15 October. One event, independent of the simultaneous heater faults. The physical cause remains uncertain.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "In operation"
+      },
+      {
+        "category": "Actuator",
+        "record": "BBAT-QHTR",
+        "locator": "Component",
+        "level": "Heater control",
+        "location": "Heater groups 4, 5, 8, 9",
+        "tags": [
+          "Heater control"
+        ],
+        "fault": "Loss of heater control",
+        "report": "4 affected groups",
+        "quantity": 4,
+        "unit": "heater groups",
+        "confirmed_cells": null,
+        "reference": "https://ntrs.nasa.gov/api/citations/20100021395/downloads/20100021395.pdf#page=4",
+        "note": "Table 2 gives the pre-anomaly baseline. Appendix 3 (pp. 10–11) shows flight pulse widths around heater saturation. Groups 4, 5, 8 and 9 are identified by the engineering assessment. Saturation is not proof of actual heater output. No simulated curves included.",
+        "access": "Published plots",
+        "window": "Before event",
+        "phase": "In operation"
+      }
+    ]
+  },
+  {
+    "id": "S58",
+    "name": "Japan · Boeing 787",
+    "group": "Field",
+    "batch": "Field update",
+    "kind": "Investigation",
+    "scope": "Two separate operational main-battery investigations. No standalone BMS dataset was verified.",
+    "signals": "Aircraft event records, voltage checks and teardown",
+    "url": "https://www.mlit.go.jp/common/001064275.pdf",
+    "license": "Public report. Reuse terms unverified.",
+    "evidence": "JCAB Narita assessment and JTSB report AI2014-4. Laboratory reconstructions excluded.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "JA834J",
+        "locator": "Indexed failure",
+        "level": "Physical cell",
+        "location": "Main battery 00001586 · cell 5",
+        "tags": [
+          "Venting",
+          "Overheating"
+        ],
+        "fault": "Overheated cell with ruptured vent",
+        "report": "1 damaged cell",
+        "quantity": 1,
+        "unit": "cell",
+        "confirmed_cells": 1,
+        "reference": "https://www.mlit.go.jp/common/001064275.pdf#page=7",
+        "note": "Narita, 14 January 2014, on the ground before flight. The other seven cells retained voltage. Root cause unresolved. See pages 3 and 7.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Startup or preparation"
+      },
+      {
+        "category": "Battery",
+        "record": "JA804A",
+        "locator": "Probable origin",
+        "level": "Probable cell",
+        "location": "Main battery · cell 6",
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Thermal runaway in flight",
+        "report": "1 probable origin",
+        "quantity": 1,
+        "unit": "suspected origin",
+        "confirmed_cells": null,
+        "reference": "https://www.mlit.go.jp/jtsb/eng-air_report/JA804A.pdf#page=4",
+        "note": "Takamatsu, 16 January 2013. The board considered cell 6 the very likely initiator. The internal short was probable. Excluded from the confirmed count.",
+        "access": "Published plots",
+        "window": "Timing unknown",
+        "phase": "In operation"
+      }
+    ]
+  },
+  {
+    "id": "S61",
+    "name": "US NRC · FitzPatrick",
+    "group": "Field",
+    "batch": "Field update",
+    "kind": "Investigation",
+    "scope": "Standby battery A, December 2022.",
+    "signals": "Surveillance voltages and corrective action",
+    "url": "https://adamswebsearch2.nrc.gov/webSearch2/main.jsp?AccessionNumber=ML23123A168",
+    "license": "Public report. Reuse terms unverified.",
+    "evidence": "Inspection ML23123A168, p. 11. Corrective action IR 04540528.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "IR 04540528",
+        "locator": "Indexed failure",
+        "level": "Physical cell",
+        "location": "Battery A · cell 171",
+        "tags": [
+          "Undervoltage"
+        ],
+        "fault": "Undervoltage and cell replacement",
+        "report": "1 replaced cell",
+        "quantity": 1,
+        "unit": "cell",
+        "confirmed_cells": 1,
+        "reference": "https://adamswebsearch2.nrc.gov/webSearch2/main.jsp?AccessionNumber=ML23123A168#page=11",
+        "note": "Voltage fell from 2.08 V to 2.06 V on consecutive days. The operator replaced this cell on 4 December. This is a functional failure with no assigned electrochemical cause.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Field review"
+      }
+    ]
+  },
+  {
+    "id": "S47",
+    "name": "RWTH · M5BAT Pb1",
+    "group": "Field",
+    "batch": "Field update",
+    "kind": "Dataset",
+    "scope": "Flooded lead–acid grid storage, 2017–2025. One second sampling.",
+    "signals": "String current, voltage, energy and temperature",
+    "url": "https://publications.rwth-aachen.de/record/1038622",
+    "license": "CC BY 4.0",
+    "evidence": "The companion paper describes the bypass. The repository lists a 4.33 GB archive. File contents have not been independently checked.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "2023-08-10",
+        "locator": "Unindexed cell",
+        "level": "String",
+        "location": "Pb1 · 300S changed to 299S",
+        "tags": [
+          "High resistance"
+        ],
+        "fault": "High-resistance cell tripped protection",
+        "report": "1 bypassed cell",
+        "quantity": 1,
+        "unit": "cell",
+        "confirmed_cells": 1,
+        "reference": "https://www.mdpi.com/1996-1073/19/17/4141",
+        "note": "The operator bypassed a defective cell after recurring trips. Monitoring used three-cell groups. Neither a public cell index nor per-cell fault labels were verified. Capacity fade alone is excluded.",
+        "access": "Series listed",
+        "window": "Before repair",
+        "phase": "In operation"
+      }
+    ]
+  },
+  {
+    "id": "S34",
+    "name": "AGV · Pre-incident BMS",
+    "group": "Field",
+    "batch": "Field update",
+    "kind": "Dataset",
+    "scope": "One accident file and two warning-case files.",
+    "signals": "Accident CSV has time, BMS ID, V1–V8 per ID, current, three temperature fields, SOC and SOH",
+    "url": "https://zenodo.org/records/22731857",
+    "license": "CC BY 4.0",
+    "evidence": "Accident CSV header and row audit. The repository description refers to V1–V16.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "Accident AGV",
+        "locator": "Aggregate",
+        "level": "Pack",
+        "location": "BMS IDs 0 and 1 · eight voltage columns each",
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Before reported thermal runaway",
+        "report": "1 accident file",
+        "quantity": 1,
+        "unit": "file",
+        "confirmed_cells": null,
+        "reference": "https://zenodo.org/records/22731857",
+        "note": "2,506,116 rows. Both streams contain time reversals, duplicate timestamps and long gaps. The two IDs do not establish pack topology. No incident timestamp or initiating position inferred.",
+        "access": "Series available",
+        "window": "Pre-incident file",
+        "phase": "Field dataset"
+      }
+    ]
+  },
+  {
+    "id": "S57",
+    "name": "NHTSA · US vehicles",
+    "group": "Field",
+    "batch": "Field update",
+    "kind": "Registry",
+    "scope": "Two campaigns in NHTSA recalls and complaints. Counts refer to distinct reporting systems.",
+    "signals": "Campaign documents, manufacturer chronology and ODI complaint IDs",
+    "url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+    "license": "Public federal data. Check original manufacturer document terms.",
+    "evidence": "NHTSA campaign records and attached manufacturer reports.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "17V418000",
+        "locator": "Component",
+        "level": "Honda Accord",
+        "location": "12 V battery sensor · negative cable",
+        "tags": [
+          "Sensor electronics"
+        ],
+        "fault": "Moisture shorted the sensor PCB",
+        "report": "4 US thermal reports",
+        "quantity": 4,
+        "unit": "thermal reports",
+        "confirmed_cells": null,
+        "reference": "https://static.nhtsa.gov/odi/rcl/2017/RMISC-17V418-5009.pdf",
+        "note": "Honda reported four US thermal events by 22 June 2017. The 3,826 warranty claims and the recall population are separate denominators. No cell failure is assigned.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Fleet reports"
+      },
+      {
+        "category": "Actuator",
+        "record": "RQ23-004",
+        "locator": "Component",
+        "level": "Ford Mustang Mach-E",
+        "location": "HV junction box · main contactors",
+        "tags": [
+          "Contactor"
+        ],
+        "fault": "Contactor overheating or sticking",
+        "report": "12 complaints",
+        "quantity": 12,
+        "unit": "complaints",
+        "confirmed_cells": null,
+        "reference": "https://static.nhtsa.gov/odi/inv/2023/INOA-RQ23004-4752.PDF#page=2",
+        "note": "ODI IDs 11472202, 11475350, 11477025, 11479095, 11479421, 11485995, 11493140, 11510437, 11511316, 11517977, 11525550, 11526050. Allegations after the earlier remedy. Do not combine with Ford’s event count.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Fleet reports"
+      },
+      {
+        "category": "Actuator",
+        "record": "23V687000",
+        "locator": "Component",
+        "level": "Ford Mustang Mach-E",
+        "location": "HV junction box · main contactors",
+        "tags": [
+          "Contactor"
+        ],
+        "fault": "Overheating with propulsion loss",
+        "report": "107 reported events",
+        "quantity": 107,
+        "unit": "events",
+        "confirmed_cells": null,
+        "reference": "https://static.nhtsa.gov/odi/rcl/2023/RMISC-23V687-5070.pdf",
+        "note": "Ford recorded 107 instances after action 22S41 through 4 October 2023. This count can overlap the 12 complaints and cannot be converted to a number of switches or cells.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Fleet reports"
+      },
+      {
+        "record": "25V690000",
+        "location": "Pack contactor 1089334-01-K",
+        "level": "Tesla traction battery",
+        "category": "Actuator",
+        "locator": "Component",
+        "tags": [
+          "Contactor"
+        ],
+        "fault": "High coil resistance and failure to engage",
+        "note": "Service records document inability to enter drive. Poor coil termination can also cause opening in motion. The 36 warranty claims may overlap the field reports. See pp. 2–3.",
+        "reference": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V690-9693.pdf#page=3",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "quantity": 26,
+        "unit": "field reports",
+        "report": "26 field reports",
+        "confirmed_cells": null,
+        "phase": "Fleet reports"
+      },
+      {
+        "record": "26E023000",
+        "location": "Sensata GV351RPXX main contactor",
+        "level": "Proliance T400 94 kWh",
+        "category": "Actuator",
+        "locator": "Component",
+        "tags": [
+          "Contactor"
+        ],
+        "fault": "Stuck open from coil terminal fault",
+        "note": "ABS traced loss of actuation to an out-of-spec terminal bend. Three reported packs and five additional packs appear on p. 3. The decision year conflicts with the chronology. No exact event timeline is inferred.",
+        "reference": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E023-4127.pdf#page=3",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "quantity": 8,
+        "unit": "reported packs",
+        "report": "8 reported packs",
+        "confirmed_cells": null,
+        "phase": "Fleet reports"
+      },
+      {
+        "record": "24V560000",
+        "location": "Junction box current sensing path",
+        "level": "Nissan Ariya",
+        "category": "Sensor",
+        "locator": "Component",
+        "tags": [
+          "Current sensing"
+        ],
+        "fault": "False fault detection during high-speed operation",
+        "note": "Nissan reports a ripple-related diagnostic error. Seven returned parts showed no abnormality. The remedy changes software. No physical sensor failure is established. See p. 4.",
+        "reference": "https://static.nhtsa.gov/odi/rcl/2024/RMISC-24V560-1690.pdf#page=4",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "quantity": 16,
+        "unit": "warranty reports",
+        "report": "16 warranty reports",
+        "confirmed_cells": null,
+        "phase": "Fleet reports"
+      }
+    ]
+  },
+  {
+    "id": "S60",
+    "name": "NASA · STS-68",
+    "group": "Field",
+    "batch": "Field update",
+    "kind": "Investigation",
+    "scope": "Prelaunch monitoring during an aborted countdown.",
+    "signals": "Battery temperature, current and voltage",
+    "url": "https://ntrs.nasa.gov/citations/19960001493",
+    "license": "NASA public report. Check individual credits and reuse terms.",
+    "evidence": "Mission report NSTS-08294, printed pages 16–17.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "STS-68",
+        "locator": "Component",
+        "level": "Thermistor channel",
+        "location": "Left System A battery",
+        "tags": [
+          "Temperature sensing"
+        ],
+        "fault": "Intermittent open indication",
+        "report": "1 suspect channel",
+        "quantity": 1,
+        "unit": "channel",
+        "confirmed_cells": null,
+        "reference": "https://ntrs.nasa.gov/api/citations/19960001493/downloads/19960001493.pdf#page=21",
+        "note": "A step to 18 °F with stable voltage and current suggested an intermittent open in the measurement path. It did not cause the launch abort. Sensor element failure remains unconfirmed.",
+        "access": "Log summary",
+        "window": "Timing unknown",
+        "phase": "In operation"
+      }
+    ]
+  },
+  {
+    "id": "S62",
+    "name": "NTSB · Boston 787",
+    "group": "Field",
+    "batch": "Incident review",
+    "kind": "Investigation",
+    "scope": "JA829J on the ground in Boston on 7 January 2013.",
+    "signals": "Flight records, teardown and damage patterns",
+    "url": "https://www.ntsb.gov/investigations/Pages/DCA13IA037.aspx",
+    "license": "Public report. Reuse terms unverified.",
+    "evidence": "AIR-14/01, printed p. 78, finding 2.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "DCA13IA037",
+        "locator": "Probable origin",
+        "level": "Aircraft APU",
+        "location": "APU battery · cell 5 or 6",
+        "tags": [
+          "Internal short circuit",
+          "Thermal runaway"
+        ],
+        "fault": "Internal short with propagation",
+        "report": "1 incident",
+        "quantity": 1,
+        "unit": "incident",
+        "confirmed_cells": null,
+        "reference": "https://www.ntsb.gov/investigations/AccidentReports/Reports/AIR1401.pdf#page=91",
+        "note": "One initiating cell among two alternatives. The finding does not distinguish them. Separate from JA804A and JA834J. Exemplar tests are excluded.",
+        "access": "Published plots",
+        "window": "Timing unknown",
+        "phase": "Parked"
+      }
+    ]
+  },
+  {
+    "id": "S63",
+    "name": "Merseyside · Liverpool BESS",
+    "group": "Field",
+    "batch": "Incident review",
+    "kind": "Investigation",
+    "scope": "Carnegie Road, Liverpool, 15 September 2020.",
+    "signals": "Scene observations and CCTV",
+    "url": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=Appendix+2++-+Liverpool+BESS+Significant+Investigation+Report+%281%29.pdf&imageId=30&isPlan=False&module=PLA&planId=1951104&recordNumber=154109",
+    "license": "Public report. Reuse terms unverified.",
+    "evidence": "MFRS Significant Incident Report v1.2, section 6, printed p. 25.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "018965",
+        "locator": "Aggregate",
+        "level": "BESS",
+        "location": "Container · cell unspecified",
+        "tags": [
+          "Thermal runaway",
+          "Fire"
+        ],
+        "fault": "Deflagration and fire",
+        "report": "1 incident",
+        "quantity": 1,
+        "unit": "incident",
+        "confirmed_cells": null,
+        "reference": "https://planningregister.cherwell.gov.uk/Document/Download?fileName=Appendix+2++-+Liverpool+BESS+Significant+Investigation+Report+%281%29.pdf&imageId=30&isPlan=False&module=PLA&planId=1951104&recordNumber=154109#page=26",
+        "note": "Investigators attributed the deflagration to gas ignition and initially suspected thermal runaway. The summary gives no unique initiating cell.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Field review"
+      }
+    ]
+  },
+  {
+    "id": "S64",
+    "name": "Energy Safe Victoria · Big Battery",
+    "group": "Field",
+    "batch": "Incident review",
+    "kind": "Investigation",
+    "scope": "Commissioning, 30 July 2021. One fire spread to a second Megapack.",
+    "signals": "Incident telemetry, video and scene inspection",
+    "url": "https://www.energysafe.vic.gov.au/sites/default/files/2022-12/VBB_StatementOfFindings_FINAL_28Sep2021.pdf",
+    "license": "Public report. Reuse terms unverified.",
+    "evidence": "ESV Statement of Technical Findings, p. 1.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "VBB 2021-07-30",
+        "locator": "Aggregate",
+        "level": "BESS",
+        "location": "Cooling system and adjacent battery compartment",
+        "tags": [
+          "Thermal runaway",
+          "Coolant leakage",
+          "Fire"
+        ],
+        "fault": "Probable coolant leak and electrical fire",
+        "report": "2 Megapacks",
+        "quantity": 2,
+        "unit": "Megapacks",
+        "confirmed_cells": null,
+        "reference": "https://www.energysafe.vic.gov.au/sites/default/files/2022-12/VBB_StatementOfFindings_FINAL_28Sep2021.pdf#page=1",
+        "note": "The regulator considers a coolant leak followed by a short in electronics the most likely sequence. The two destroyed units belong to one commissioning incident. No internal cell short is inferred.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Commissioning"
+      }
+    ]
+  },
+  {
+    "id": "S65",
+    "name": "APS · McMicken BESS",
+    "group": "Field",
+    "batch": "Incident review",
+    "kind": "Investigation",
+    "scope": "Surprise, Arizona, 19 April 2019.",
+    "signals": "Rack voltage, minimum channel voltage, air temperature and teardown",
+    "url": "https://www.aps.com/-/media/APS/APSCOM-PDFs/About/Our-Company/Newsroom/McMickenFinalTechnicalReport.pdf?hash=37F06DD16761765FD61DDA9AE7C9C4EF&la=en",
+    "license": "Public report. Reuse terms unverified.",
+    "evidence": "DNV GL 10209302-HOU-R-01, pp. 24–26, Figs. 14–16. See the counterassessment in the screening log.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "BN-X115",
+        "locator": "Probable origin",
+        "level": "BESS",
+        "location": "Rack 15 · module 2 · pair 7",
+        "tags": [
+          "Thermal runaway",
+          "Fire"
+        ],
+        "fault": "Propagation and explosion",
+        "report": "1 incident",
+        "quantity": 1,
+        "unit": "incident",
+        "confirmed_cells": null,
+        "reference": "https://www.aps.com/-/media/APS/APSCOM-PDFs/About/Our-Company/Newsroom/McMickenFinalTechnicalReport.pdf?hash=37F06DD16761765FD61DDA9AE7C9C4EF&la=en#page=32",
+        "note": "DNV GL proposed cell 7-2. The voltage channel spans a pair. The cell was too damaged for direct confirmation of the proposed deposit mechanism. LG Chem disputed the initiating cause. Keep the report attribution separate from verified positions.",
+        "access": "Published plots",
+        "window": "Before event",
+        "phase": "In operation"
+      }
+    ]
+  },
+  {
+    "id": "S66",
+    "name": "Yang et al. · Shenzhen charging",
+    "group": "Field",
+    "batch": "Field evidence review",
+    "kind": "Dataset",
+    "scope": "30 public charging stations in Shenzhen, 2020–2023. Records were preprocessed and normal data downsampled.",
+    "signals": "Minute-level charging V, A, power, SOC and two connector temperatures. No individual cell voltages.",
+    "url": "https://data.mendeley.com/datasets/c7gg94tmvz/3",
+    "evidence": "Mendeley v3. Count distinct transaction_id by label in processed_data.xlsx. The longer-than-30 file is an overlapping subset.",
+    "license": "CC BY 4.0",
+    "observations": [
+      {
+        "record": "Autosun v3",
+        "location": "Charging session · component unknown",
+        "level": "Charger side",
+        "category": "Mixed",
+        "locator": "Aggregate",
+        "tags": [
+          "Charging anomaly"
+        ],
+        "fault": "Mixed fault and protection labels",
+        "note": "5,680 of 31,449 transaction IDs carry label 1. This combines engineering reports and temperature-triggered interruptions. The flag does not distinguish failure modes or indicate a failed actuator. No vehicle-level rate is valid. The filtered workbook has 18,531 overlapping sessions, fewer than the 21,175 in the description.",
+        "reference": "https://doi.org/10.17632/c7gg94tmvz.3",
+        "access": "Charger series",
+        "window": "Timing unknown",
+        "quantity": 5680,
+        "unit": "flagged sessions",
+        "report": "5,680 flagged sessions",
+        "confirmed_cells": null,
+        "phase": "Charging"
+      }
+    ]
+  },
+  {
+    "id": "S67",
+    "name": "Wu et al. · EV discharge",
+    "group": "Field",
+    "batch": "Field evidence review",
+    "kind": "Investigation",
+    "scope": "Two affected vehicles in a three-vehicle study. Nominal interval 10 s.",
+    "signals": "Discharge voltage by position, sample index and alarm narrative",
+    "url": "https://doi.org/10.1021/acsomega.2c04991",
+    "evidence": "ACS Omega, Table 1 and Figures 2–3. The authors assign faults. Independent teardown and numeric downloads were not located.",
+    "license": "Public article. Check terms before reuse.",
+    "observations": [
+      {
+        "record": "C2",
+        "location": "C2 · cell 47",
+        "level": "95 series positions",
+        "category": "Battery",
+        "locator": "Indexed channel",
+        "tags": [
+          "Internal short circuit"
+        ],
+        "fault": "Reported weak internal short",
+        "note": "Figure 2 shows the first drop at sample 425 and further changes around 900 and 1100 before the reported BMS alarm. Table 1 uses potential fault labels. No hardware confirmation was verified.",
+        "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9648163/#fig2",
+        "access": "Published plots",
+        "window": "Before event",
+        "quantity": 1,
+        "unit": "reported position",
+        "report": "1 reported position",
+        "confirmed_cells": null,
+        "phase": "In operation"
+      },
+      {
+        "record": "C3",
+        "location": "C3 · cell 31",
+        "level": "96 series positions",
+        "category": "Battery",
+        "locator": "Indexed channel",
+        "tags": [
+          "Internal short circuit"
+        ],
+        "fault": "Reported weak internal short",
+        "note": "Figure 3 shows the first drop at sample 350 and further changes around 1960 before the reported BMS alarm. Table 1 uses potential fault labels. No hardware confirmation was verified.",
+        "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9648163/#fig3",
+        "access": "Published plots",
+        "window": "Before event",
+        "quantity": 1,
+        "unit": "reported position",
+        "report": "1 reported position",
+        "confirmed_cells": null,
+        "phase": "In operation"
+      },
+      {
+        "record": "C3",
+        "location": "C3 · voltage channel 31",
+        "level": "Acquisition path",
+        "category": "Sensor",
+        "locator": "Indexed channel",
+        "tags": [
+          "Voltage sensing"
+        ],
+        "fault": "Transient positive acquisition error",
+        "note": "The authors identify the upward excursion at sample 3600 as a measurement error. Earlier drops in this same record were attributed to the cell. No failed IC or wiring location was isolated. Event here refers to the spike, not the earlier cell voltage drop.",
+        "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9648163/#fig3",
+        "access": "Published plots",
+        "window": "Before event",
+        "quantity": 1,
+        "unit": "reported spike",
+        "report": "1 reported spike",
+        "confirmed_cells": null,
+        "phase": "In operation"
+      }
+    ]
+  },
+  {
+    "id": "S68",
+    "name": "Liu et al. · EV thermal events",
+    "group": "Field",
+    "batch": "Field evidence review",
+    "kind": "Investigation",
+    "scope": "Operating EVs. Figures 5–8 and 18 in China Journal of Highway and Transport.",
+    "signals": "Voltage histories by position and operating state",
+    "url": "https://zgglxb.chd.edu.cn/CN/10.19721/j.cnki.1001-7372.2024.10.020",
+    "evidence": "DOI 10.19721/j.cnki.1001-7372.2024.10.020. Positions from the paper. No downloadable source series or teardown key verified.",
+    "license": "Public article. Check terms before reuse.",
+    "observations": [
+      {
+        "record": "Vehicle 1",
+        "location": "Vehicle 1 · 59, 60, 61, 63, 65",
+        "level": "EV pack",
+        "category": "Battery",
+        "locator": "Probable origin",
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Multiple voltage changes at runaway",
+        "note": "Figures 5–8. The authors propose position 65 as a possible origin. Five positions first showed changes at sample 825. A 10 s reporting interval limits ordering.",
+        "reference": "https://zgglxb.chd.edu.cn/CN/10.19721/j.cnki.1001-7372.2024.10.020",
+        "access": "Published plots",
+        "window": "Before event",
+        "quantity": 1,
+        "unit": "vehicle",
+        "report": "1 vehicle",
+        "confirmed_cells": null,
+        "phase": "In operation"
+      },
+      {
+        "record": "Vehicle 5",
+        "location": "Vehicle 5 · 92",
+        "level": "EV pack",
+        "category": "Battery",
+        "locator": "Indexed channel",
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Progressive divergence during charging",
+        "note": "Figure 18a. Maximum spread increased from about 13 to 33 mV and then 105 mV by sample 1249 before thermal runaway. No teardown cause inferred.",
+        "reference": "https://zgglxb.chd.edu.cn/CN/10.19721/j.cnki.1001-7372.2024.10.020",
+        "access": "Published plots",
+        "window": "Before event",
+        "quantity": 1,
+        "unit": "vehicle",
+        "report": "1 vehicle",
+        "confirmed_cells": null,
+        "phase": "Charging"
+      },
+      {
+        "record": "Vehicle 6",
+        "location": "Vehicle 6 · 21",
+        "level": "EV pack",
+        "category": "Battery",
+        "locator": "Indexed channel",
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Abrupt drop while driving",
+        "note": "Figure 18b. A drop of about 70 mV at sample 652 partially recovered and recurred 11 samples later before thermal runaway. The physical mechanism remains uncertain.",
+        "reference": "https://zgglxb.chd.edu.cn/CN/10.19721/j.cnki.1001-7372.2024.10.020",
+        "access": "Published plots",
+        "window": "Before event",
+        "quantity": 1,
+        "unit": "vehicle",
+        "report": "1 vehicle",
+        "confirmed_cells": null,
+        "phase": "In operation"
+      }
+    ]
+  },
+  {
+    "id": "S69",
+    "name": "Liu et al. · Haikou electric bus",
+    "group": "Field",
+    "batch": "Field evidence review",
+    "kind": "Investigation",
+    "scope": "Charging fire on 27 August 2023. Only the field case is indexed.",
+    "signals": "Cloud BMS voltage and temperature histories, pack inspection",
+    "url": "https://www.mdpi.com/2571-6255/9/5/211",
+    "evidence": "Fire 9, 211. Figure 9 and the case discussion. The field case and abuse experiments are separate.",
+    "license": "Public article. Check terms before reuse.",
+    "observations": [
+      {
+        "record": "Haikou 2023-08-27",
+        "location": "Series positions 147 and 165",
+        "level": "Electric bus",
+        "category": "Battery",
+        "locator": "Indexed channel",
+        "tags": [
+          "External short circuit",
+          "Thermal runaway"
+        ],
+        "fault": "Paired voltage drops before a charging fire",
+        "note": "At about minute 54 the traces show voltage collapse and rising temperature. Investigators proposed external shorts. Metal debris was found, but its bridging role was inferred. The paper uses conflicting chemistry descriptions.",
+        "reference": "https://doi.org/10.3390/fire9050211",
+        "access": "Published plots",
+        "window": "Before event",
+        "quantity": 2,
+        "unit": "reported positions",
+        "report": "2 reported positions",
+        "confirmed_cells": null,
+        "phase": "Charging"
+      }
+    ]
+  },
+  {
+    "id": "S70",
+    "name": "South Korea · ESS investigations",
+    "group": "Field",
+    "batch": "Field evidence review",
+    "kind": "Investigation",
+    "scope": "Second-phase investigations. The aggregate and measurement-path observations may overlap.",
+    "signals": "Cell voltage and module temperature logs, site damage",
+    "url": "https://www.mdpi.com/2571-6255/6/10/389",
+    "evidence": "Fire 6, 389. Sections 3.2.4, 4.2 and 4.4. No site-specific raw files verified.",
+    "license": "Public article. Check terms before reuse.",
+    "observations": [
+      {
+        "record": "Phase 2",
+        "location": "Yesan, Pyeongchang, Gunwi, Gimhae",
+        "level": "Stationary storage",
+        "category": "Battery",
+        "locator": "Aggregate",
+        "tags": [
+          "Thermal runaway"
+        ],
+        "fault": "Cell voltage drops with module heating",
+        "note": "Investigators describe specific cells in the BMS logs at four sites. Figure 9 illustrates a voltage collapse. The paper does not supply a reusable mapping of each site to a numbered cell.",
+        "reference": "https://www.mdpi.com/2571-6255/6/10/389",
+        "access": "Published plots",
+        "window": "Timing unknown",
+        "quantity": 4,
+        "unit": "sites",
+        "report": "4 sites",
+        "confirmed_cells": null,
+        "phase": "In operation"
+      },
+      {
+        "record": "BMS connector",
+        "location": "BMS connector · pins unspecified",
+        "level": "Voltage measurement path",
+        "category": "Sensor",
+        "locator": "Component",
+        "tags": [
+          "Voltage sensing"
+        ],
+        "fault": "Fire damage distorted voltage readings",
+        "note": "Sections 4.2 and 4.4, Figures 11–12. Shorting between damaged connector pins can produce module-scale spikes. Treat this as secondary damage after runaway. A spike does not imply a new cell fault.",
+        "reference": "https://www.mdpi.com/2571-6255/6/10/389",
+        "access": "Published plots",
+        "window": "After onset",
+        "quantity": 1,
+        "unit": "reported mechanism",
+        "report": "1 reported mechanism",
+        "confirmed_cells": null,
+        "phase": "In operation"
+      }
+    ]
+  }
+]

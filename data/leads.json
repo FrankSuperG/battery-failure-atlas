@@ -1,0 +1,80 @@
+[
+  [
+    "Review",
+    "Makita 18 V · Repair reports",
+    "A repairer reported 67 faulty packs. Cell faults need to be separated from circuit failures and lockouts. No independent data license was identified.",
+    "https://github.com/mnh-jansson/open-battery-information/issues/110"
+  ],
+  [
+    "Review",
+    "UW–Madison · Five pouch cell chemistries",
+    "Propane flame tests covered four cells per chemistry, 20 in total, plus four controls. Individual failure outcomes remain unverified.",
+    "https://doi.org/10.5061/dryad.pk0p2nh4d"
+  ],
+  [
+    "Review",
+    "Beijing Institute of Technology · Ultrasound under mechanical abuse",
+    "The ultrasound data are public under CC BY 4.0. The description does not identify which cells failed.",
+    "https://data.mendeley.com/datasets/8ypghhg8bj/1"
+  ],
+  [
+    "Review",
+    "Tianjin Fire Research Institute · 314 Ah LFP",
+    "Gas release during thermal runaway after overheating. Access terms, data license and sample count require verification.",
+    "https://nbsdc.cn/general/dataDetail?id=6acbb28ef175605f4140a786&type=1"
+  ],
+  [
+    "Review",
+    "USTC · 280 Ah LFP",
+    "Combustible gas concentrations during thermal runaway. Access terms require verification. Eight files do not establish a count of eight cells.",
+    "https://www.nbsdc.cn/general/dataDetail?id=6acbb291f175605f4140a78a&type=1"
+  ],
+  [
+    "Excluded",
+    "BattGP · Stationary storage in service",
+    "The type and timing of any fault in the outlier channels are unknown. Algorithmic flags alone cannot establish a fault.",
+    "https://web.mit.edu/braatzgroup/Schaeffer_CellRepPhysSci_2024.pdf#page=14"
+  ],
+  [
+    "Excluded",
+    "Changan IVST · EV telemetry",
+    "The cell voltage data lack verified fault labels. Telemetry alone is insufficient.",
+    "https://ivstskl.changan.com.cn/?p=2697"
+  ],
+  [
+    "Excluded",
+    "Grid-connected BESS · 25 faulty groups",
+    "The authors have no permission to share the 25 module records. Each fault maps to a parallel group.",
+    "https://www.sciencedirect.com/science/article/pii/S2352152X26044245"
+  ],
+  [
+    "Excluded",
+    "CH-BatteryGen",
+    "Artificially generated cell IDs do not qualify as field evidence.",
+    "https://github.com/CH-BatteryGen/dataset-warehouse"
+  ],
+  [
+    "Context",
+    "McMicken · competing explanations",
+    "LG Chem disputed an internal defect and raised external heating as an alternative. This is the same S65 event.",
+    "https://spectrum.ieee.org/dispute-erupts-over-what-sparked-an-explosive-liion-energy-storage-accident"
+  ],
+  [
+    "Context",
+    "BattGP · 28 returned packs",
+    "The return cohort is selected. Returns and model outliers do not establish physical failures. Release size 1,668,437,817 bytes.",
+    "https://zenodo.org/records/13715694"
+  ],
+  [
+    "Excluded",
+    "Proterra · foil sensing harness",
+    "The filing describes risk but reports no known field or service cases as of 25 July 2022.",
+    "https://static.nhtsa.gov/odi/rcl/2022/RCLRPT-22E065-5664.PDF#page=3"
+  ],
+  [
+    "Excluded",
+    "NASA · simulated orbit",
+    "Internal shorts at positions 12, 17 and 21 occurred during simulated orbits in a life test.",
+    "https://ntrs.nasa.gov/api/citations/19810015632/downloads/19810015632.pdf#page=7"
+  ]
+]

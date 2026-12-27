@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Failure Atlas · Field evidence</title>
+<link rel="icon" type="image/svg+xml" href="__ICON__"><style>
+*{box-sizing:border-box}body{margin:0;color:#153333;background:#f4f6f3;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+:root{--ink:#123433;--soft:#516965;--green:#00695c;--line:#d7e1dc;--orange:#a0491c}
+header{background:#102f30;color:white}main,.wrap{margin:auto;max-width:1280px;padding:0 4.5%}
+nav,.flex,.bar,.title,.controls,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,.bar,footer,.title{justify-content:space-between}nav{padding:18px 0;border-bottom:1px solid #ffffff24;font-size:13px}
+nav svg{width:37px;vertical-align:middle;margin-right:10px}nav span,.mono{font:12px ui-monospace,Menlo,monospace;letter-spacing:.04em}
+nav span{color:#a7d8c8}.title{padding:28px 0 32px}.title p{margin:7px 0 0;color:#c5dcd5}h1{font-size:clamp(29px,3.8vw,48px);font-weight:600;line-height:1.15;letter-spacing:-.043em;margin:0}
+a{color:var(--green);text-underline-offset:4px}button,input,select{color:inherit;font:inherit;border:1px solid #c9d6d1;border-radius:7px;padding:9px 12px;background:white;min-height:42px}
+button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--green);background:#eff7f3}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #38b99b}
+#export{color:#123d37;background:#a5e8ce;border:0;padding:10px 18px;font-weight:600}#export:disabled{opacity:.6;cursor:default}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0;gap:12px}
+.metric{display:block;text-align:left;padding:15px 19px 16px;border:1px solid var(--line);border-radius:11px;background:white}
+.metric b{font-size:30px;line-height:1.3;font-weight:600;margin-right:7px;letter-spacing:-.03em}.metric span{display:block;color:var(--soft);font-size:13px}
+.metric[data-c="Field"] b,.field h2{color:var(--green)}.metric[data-c="Induced"] b,.lab h2{color:var(--orange)}
+.metric[aria-pressed=true]{border-color:#408977;box-shadow:inset 0 0 0 1px #408977}
+.controls{gap:8px;display:grid;grid-template-columns:2fr repeat(4,auto) auto}
+.controls>*{min-width:0;width:100%;height:43px}#q{padding-left:36px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23516965' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15L22 22'/%3E%3C/svg%3E") no-repeat 12px center/15px}
+.bar{margin:18px 0 10px}.bar output{font-weight:600}.bar span,footer,small{color:var(--soft);font-size:13px}
+h2{font-size:17px;margin:0 0 8px;display:flex;gap:12px;align-items:center}h2 small{font-weight:400}
+section{margin:22px 0}.box,.sheet{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}
+.grid{display:grid;grid-template-columns:1.38fr 1.2fr 1.12fr 1fr .73fr 20px;align-items:center;gap:14px;padding:14px 18px}
+.head{font-size:12px;background:#e8efeb;color:#455f58;padding-top:10px;padding-bottom:10px}
+.lab .head{background:#f3ece4;color:#785237}details{border-top:1px solid var(--line)}summary{list-style:none}summary::-webkit-details-marker{display:none}
+summary:hover,details[open] summary{background:#f7faf8}summary strong{font-size:15px;font-weight:600}summary i{font-style:normal;font-size:21px;color:#57746d;text-align:center}details[open] summary i{transform:rotate(45deg)}
+summary small{display:block;font-size:12px;margin-top:3px}summary .mono{margin-right:8px}summary .yes{font-size:17px;font-weight:650;color:var(--green)}
+summary .dim{color:#657771}.info{padding:4px 18px 18px;display:grid;grid-template-columns:1.1fr 1.8fr;gap:12px 30px;background:#f7faf8;font-size:14px}
+.info p{margin:0}.info small{display:block;margin:6px 0 1px}.info a{margin-right:16px;display:inline-block;font-weight:600}
+.sheet{margin:12px 0;padding:0 18px}.sheet summary{font-weight:600;padding:14px 0}.sheet summary:before{content:'＋';color:var(--green);margin-right:10px}.sheet[open] summary:before{content:'−'}.sheet[open] summary{background:white}
+#leadList p{display:grid;grid-template-columns:54px 1fr 2fr;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+#empty{text-align:center;padding:36px 0}footer{margin:22px 0 32px}.grid>*{overflow-wrap:anywhere}
+@media(max-width:1000px){.controls{grid-template-columns:repeat(4,1fr) auto}#q{grid-column:1/-1}.metric{padding:12px}.metric b{font-size:24px}.grid{gap:9px;padding:12px}}
+@media(max-width:760px){.title{padding:22px 0}.metrics{grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.controls{grid-template-columns:1fr 1fr}#reset{grid-column:1/-1}.bar{gap:4px}.grid{grid-template-columns:1fr 1fr;align-items:start;gap:10px 14px;padding:15px}.head{display:none}.grid>div:first-child{grid-column:1/-1;padding-right:24px}.grid>div[data-label]:before{display:block;content:attr(data-label);font-size:12px;color:var(--soft);font-weight:400}.grid i{position:absolute;right:16px;top:11px}summary{position:relative}.box details:first-of-type{border-top:0}.info,#leadList p{grid-template-columns:1fr;gap:4px}.metric span{font-size:12px}.metric{font-size:13px;padding:10px}nav{gap:6px}nav span{font-size:11px}#export{font-size:13px;padding:8px 14px}.title p{font-size:13px}}
+.controls{grid-template-columns:1.55fr 1fr 1fr 1fr;gap:10px}
+.controls :is(input,select){text-overflow:ellipsis}.grid{grid-template-columns:1.23fr 1.15fr 1.05fr 1.06fr .7fr 20px}
+.metric b{display:block;font-size:31px}.metric{font-size:15px;font-weight:600}.metric span{font-weight:400}
+nav b{letter-spacing:.11em;font:600 12px ui-monospace,Menlo,monospace}
+#guide{font-size:13px;color:#425853;margin:10px 0 16px}
+#guide button,.bar button{font-size:13px;font-weight:550;min-height:32px;padding:5px 12px}
+#guide button[aria-pressed=true]{color:white;background:#096c59}#guide{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;background:#dceee8;color:#075c50}
+.Sensor{color:#345e95;background:#e5effb}.Actuator{color:#7b4511;background:#fff0d9}
+.sheet p,.info p{max-width:90ch}.info>*{overflow-wrap:anywhere}
+#leadList p{grid-template-columns:85px 1fr 2fr}
+.grid small{line-height:1.45}.grid strong{line-height:1.4;display:block}
+@media(max-width:1020px){.controls{grid-template-columns:1fr 1fr 1fr}#q{grid-column:auto}.metric span{font-size:12px}}
+@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}#q{grid-column:1/-1}.grid{grid-template-columns:1fr 1fr}.grid>[data-label]:before{margin-bottom:4px}#leadList p{grid-template-columns:1fr}.metric{font-size:14px}.metric b{font-size:23px}.info{padding:10px 14px}.bar{align-items:flex-start}.title p{max-width:43ch}#leadList p{max-width:100%}.sheet summary{line-height:1.4}}
+.files{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px}
+.files summary{font-weight:600;color:var(--green)}
+.files summary:before{content:'▸ ';font-size:15px}.files[open] summary:before{content:'▾ '}
+.files li{margin:5px 0}.files ol{padding-left:22px}
+#guide #reset{color:var(--green);margin-left:auto;background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+#guide button[aria-pressed=true]{background:var(--ink);color:white}
+@media(max-width:760px){#guide #reset{margin-left:0}#budget{grid-column:1/-1}}
+:root{--ink:#081c38;--green:#356862;--soft:#516478;--line:#d6e0e7}
+body{background:#f5f8fa;color:var(--ink)}
+header{background:white;color:var(--ink);border-bottom:1px solid var(--line)}
+header .title{padding:14px 0;display:grid;grid-template-columns:245px 1fr auto;gap:24px}
+header .title img{width:245px;max-width:100%;display:block}
+header .title p{margin:4px 0;color:var(--soft);font-size:14px;max-width:59ch}
+header .title h1{font-size:24px;letter-spacing:-.03em}
+#export{color:white;background:#123755}#export:hover{background:#305d6d}
+#guide{gap:7px}.controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+#q{grid-column:span 2}.evidence{color:#356862;font-weight:600}.Mixed{background:#e8ebee;color:#4f5765}
+@media(max-width:1020px){header .title{grid-template-columns:190px 1fr auto;gap:12px}.controls{grid-template-columns:repeat(3,minmax(0,1fr))}#q{grid-column:span 2}}
+@media(max-width:760px){header .title{grid-template-columns:1fr auto;gap:6px;padding:8px 0 16px}header .title img{width:190px}header .title div{grid-row:2;grid-column:1/-1}header .title h1{font-size:19px}#export{font-size:12px;padding:8px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}#q{grid-column:1/-1}#budget{grid-column:auto}.controls select{font-size:13px;padding:7px}}
+</style></head>
+<body><header><div class="wrap"><div class="title"><img src="__LOGO__" alt="BatFA · Battery Failure Atlas"><div><h1>Field evidence and controlled tests</h1><p>Find the affected component, check when it was observed and see which measurements are public. <span class="mono">v0.4</span></p></div><button id="export">↓　Export selection</button></div></div></header>
+<main><div class="metrics" id="metrics" aria-label="Filter by setting or evidence"></div>
+<div class="controls">
+<input type="search" id="q" placeholder="Search reports, IDs or signals" aria-label="Search">
+<select id="category" aria-label="Fault class"><option value="">All fault classes</option><option>Battery</option><option>Sensor</option><option>Actuator</option><option>Mixed</option></select>
+<select id="access" aria-label="Public evidence"><option value="">All evidence types</option></select>
+<select id="window" aria-label="Time coverage"><option value="">All time windows</option></select>
+<select id="phase" aria-label="Operating context"><option value="">All operating contexts</option></select>
+<select id="type" aria-label="Failure mode"><option value="">All failure modes</option></select>
+<select id="locator" aria-label="Identification"><option value="">All locations</option></select>
+<select id="kind" aria-label="Evidence format"><option value="">All formats</option></select>
+<select id="batch" aria-label="Collection"><option value="">All collections</option></select>
+<select id="rights" aria-label="Data terms"><option value="">All data terms</option><option value="by">CC BY 4.0</option><option value="cc0">CC0 with exceptions</option><option value="gov">NASA reports</option><option value="other">Other or unverified</option></select>
+<select id="budget" aria-label="File sizes"><option value="">All listed sizes</option><option value="small">Listed files ≤ 50 MiB</option><option value="medium">Listed files ≤ 500 MiB</option><option value="large">Listed files &gt; 500 MiB</option><option value="none">Size unknown</option></select>
+</div>
+<div id="guide"><button data-mode="before">Before event</button><button data-mode="repair">Before repair</button><button data-mode="battery">Battery faults</button><button data-mode="bess">Storage</button><button data-mode="dataset">Field datasets</button><button data-mode="sensor">Sensor faults</button><button data-mode="actuator">Actuator faults</button><button data-mode="damage">Damage</button><button data-mode="six">First six</button><button id="reset">Reset filters</button></div>
+<div class="bar"><output id="count" aria-live="polite"></output><span>Expand a finding to see evidence, files and sizes.</span></div>
+<div id="list"></div>
+<details class="sheet"><summary>What can I use for early warning?</summary>
+<p><strong>Before event</strong> includes published curves leading up to an event and the AGV file described as pre-incident. The label does not guarantee a precise fault onset or a downloadable series. <strong>Before repair</strong> may show an existing fault. Unknown timing applies when no usable anchor was verified.</p>
+<p><strong>S66</strong> records mixed charger-side flags. Cell faults and temperature-triggered interruptions are not individually distinguishable.</p>
+<p><strong>S26</strong> The full tables agree on 262 micro-short labels. The predefined CSV and JSON disagree at four positions. Select the file version before training.</p>
+<p><strong>S27</strong> The archive has 3,407 paired snapshots. Numeric codes remain unmapped. A snapshot ID cannot identify a vehicle.</p>
+<p><strong>S34</strong> The accident file has 2,506,116 rows. Each BMS ID has eight voltage columns. Inspect gaps and duplicate timestamps before resampling.</p></details>
+<details class="sheet"><summary>How to interpret cell counts and locations</summary>
+<p><strong>Indexed failure</strong> means a field source explicitly identifies a failed cell by its position. The location is valid within its device or report. Physical serial numbers and internal parallel topology are often missing. The main four cards show source counts, except the indexed card, which counts findings.</p>
+<p><strong>Indexed damage</strong> means direct evidence of damage to a numbered cell, with causality unresolved. <strong>Indexed channel</strong> includes voltage labels and measurements that may cover multiple physical cells. <strong>Unindexed cell</strong> means a specific cell was reported to have failed but its position was omitted. Probable origins are excluded from confirmed counts.</p>
+<p><strong>Battery</strong> includes cells, packs and passive connections. <strong>Sensor</strong> covers measurement electronics and sensing paths. <strong>Actuator</strong> covers contactors, power-switch states and heater controls. Test findings may differ from the final field cause. No sensor or actuator record contributes to cell totals. An unresolved cause, a model residual or ordinary capacity loss alone cannot establish a failed cell.</p>
+<p>Registry entries summarize selected reports. Investigations can include measured values without a public time series. The same vehicle or event can appear under multiple labels. Source counts overlap across filters. Data terms apply to the individual release. See the linked evidence before reuse.</p></details>
+<details class="sheet"><summary id="leadTitle"></summary><div id="leadList"></div></details>
+<footer><span>Battery Failure Atlas · Offline edition</span><span>One row per finding · English CSV and SQLite</span></footer>
+</main><script>
+'use strict';
+const {rows,columns,leads,files}=__ATLAS_DATA__;
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const unique=a=>new Set(a.map(r=>r.id)).size;
+const split=r=>r.tags.split(' / ');
+for(const key of ['type','locator','kind','batch','access','window','phase']){
+ const values=new Set(key==='type'?rows.flatMap(split):rows.map(r=>r[key]));
+ for(const label of [...values].sort())$(key).add(new Option(label,label));
+}
+const assets=id=>files.filter(f=>f.path.startsWith(id+'/'));
+const mib=id=>assets(id).reduce((a,f)=>a+Number(f.bytes),0)/1048576;
+const formatSize=n=>n>=1024?(n/1024).toFixed(2)+' GiB':n<0.01?'&lt; 0.01 MiB':n.toFixed(2)+' MiB';
+function within(id){
+ const v=$('budget').value,n=mib(id);
+ return !v || (v==='none' ? n===0 : n>0 && (v==='large'?n>500:n<=(v==='small'?50:500)));
+}
+function resources(r){
+ const group=assets(r.id).filter(f=>r.id==='S56'?f.path==='S56/'+r.record+'.json':r.id==='S57'?f.url===r.reference.split('#')[0]:true);
+ if(!group.length)return '';
+ return '<details class="files"><summary>Source files · '+group.length+' · '+formatSize(group.reduce((sum,f)=>sum+Number(f.bytes),0)/1048576)+'</summary><small>External links can start a download. Sizes cover listed files only. Check terms before use.</small><ol>'+
+ group.map(f=>'<li>'+link(f.url,f.path.slice(4))+' '+formatSize(Number(f.bytes)/1048576)+'</li>').join('')+'</ol></details>';
+}
+const verified=r=>r.confirmed_cells!=null;
+const indexed=r=>r.group==='Field'&&r.locator==='Indexed failure';
+const metrics=[['','All sources','Datasets, registries & reports',unique(rows)],['Field','Field sources','Service & return inspections',unique(rows.filter(r=>r.group==='Field'))],['Induced','Lab sources','Controlled physical tests',unique(rows.filter(r=>r.group==='Induced'))],['known','Indexed failures','Field findings with cell IDs',rows.filter(indexed).length]];
+let scene='',filtered=[];
+for(const [k,label,desc,count] of metrics){
+ const b=document.createElement('button');b.className='metric';b.dataset.c=k;
+ b.innerHTML='<b>'+count+'</b>'+label+'<span>'+desc+'</span>';b.onclick=()=>{scene=k;render()};$('metrics').append(b);
+}
+function link(url,label){return '<a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+esc(label)+' ↗</a>'}
+function item(r){
+ const x=Object.fromEntries(Object.entries(r).map(([k,v])=>[k,esc(v)]));
+ const links=link(r.url,'Source')+(r.url===r.reference?'':link(r.reference,'Evidence'));
+ const cells=r.category!=='Battery'?'N/A':verified(r)?x.confirmed_cells:'Unknown';
+ return '<details><summary class="grid"><div><strong>'+x.name+'</strong><small><span class="mono">'+x.id+'</span>'+x.kind+'</small><small>'+x.record+'</small><small class="evidence">'+x.access+' · '+x.window+'</small></div>'+
+ '<div data-label="Finding"><span class="chip '+x.category+'">'+x.category+'</span><br>'+x.fault+'</div>'+
+ '<div data-label="Location">'+x.location+'<small>'+x.locator+'</small></div><div data-label="Reported amount">'+x.report+'</div>'+
+ '<div data-label="Documented cells" class="'+(verified(r)?'yes':'dim')+'">'+cells+'</div><i aria-hidden="true">＋</i></summary>'+
+ '<div class="info"><p><small>System / scope</small>'+x.phase+' · '+x.level+' · '+x.scope+'<small>Measurements</small>'+x.signals+'</p><p><small>Interpretation</small>'+x.note+'<small>Evidence</small>'+x.evidence+'</p><div>'+links+'</div><div><small>Data terms</small>'+x.license+'</div>'+resources(r)+'</div></details>';
+}
+function terms(r){return r.license==='CC BY 4.0'?'by':r.license.startsWith('CC0')?'cc0':r.license.startsWith('NASA public')?'gov':'other'}
+function render(){
+ document.querySelectorAll('.metric').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===scene)));
+ document.querySelector('[data-mode="bess"]').setAttribute('aria-pressed',String(scene==='storage'));
+ document.querySelector('[data-mode="before"]').setAttribute('aria-pressed',String(scene==='before'));
+ const words=$('q').value.trim().toLowerCase().split(/\s+/);
+ filtered=rows.filter(r=>within(r.id)&&(!scene||(scene==='known'?indexed(r):scene==='before'?['Before event','Pre-incident file'].includes(r.window):scene==='storage'?['S30','S47','S61','S63','S64','S65','S70'].includes(r.id):scene===r.group))&&
+ (!$('type').value||split(r).includes($('type').value))&&['category','locator','kind','batch','access','window','phase'].every(k=>!$(k).value||r[k]===$(k).value)&&
+ (!$('rights').value||terms(r)===$('rights').value)&&words.every(w=>Object.values(r).join(' ').toLowerCase().includes(w)));
+ $('count').textContent=unique(filtered)+' sources　/　'+filtered.length+' findings　/　'+filtered.filter(indexed).length+' indexed field failures';
+ $('export').disabled=!filtered.length;
+ const priority=['Indexed failure','Indexed damage','Indexed channel','Component','Unindexed cell','Probable origin','Reported unit','Group','Aggregate','Lab sample'];
+ $('list').innerHTML=['Field','Induced'].map(g=>{
+ const a=filtered.filter(r=>r.group===g).sort((a,b)=>priority.indexOf(a.locator)-priority.indexOf(b.locator));
+ return a.length?'<section class="'+(g==='Field'?'field':'lab')+'"><h2>'+(g==='Field'?'Field evidence':'Induced failures')+'<small>'+unique(a)+' sources · '+a.length+' findings</small></h2><div class="box"><div class="head grid"><span>Source / ID</span><span>Fault class / finding</span><span>Location</span><span>Reported amount</span><span>Documented cells</span></div>'+a.map(item).join('')+'</div></section>':'';
+ }).join('')||'<p id="empty">No results. Try a broader search or reset the filters.</p>';
+}
+const controls=[...document.querySelectorAll('.controls input,.controls select')];
+controls.forEach(e=>e.addEventListener('input',render));
+function clearFilters(){controls.forEach(e=>e.value='');scene=''}
+$('reset').onclick=()=>{clearFilters();render()};
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{
+ clearFilters();const m=b.dataset.mode;
+ if(m==='before')scene='before';
+ if(m==='repair')$('window').value='Before repair';
+ if(['battery','sensor','actuator'].includes(m)){scene='Field';$('category').value=m[0].toUpperCase()+m.slice(1)}
+ if(m==='bess')scene='storage';
+ if(m==='dataset'){scene='Field';$('kind').value='Dataset'}
+
+ if(m==='damage')$('locator').value='Indexed damage';
+ if(m==='six')$('batch').value='Original six';
+ render();
+};
+$('export').onclick=()=>{
+ const q=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+ const csv=[Object.values(columns),...filtered.map(r=>Object.keys(columns).map(k=>r[k]))].map(row=>row.map(q).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+ a.download='Battery-Failure-Atlas.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$('leadTitle').textContent='Screening log · '+leads.filter(l=>l[0]==='Review').length+' under review, '+leads.filter(l=>l[0]==='Excluded').length+' excluded, '+leads.filter(l=>l[0]==='Context').length+' context notes';
+$('leadList').innerHTML=leads.map(([status,name,note,url])=>'<p><small>'+esc(status)+'</small>'+link(url,name)+'<span>'+esc(note)+'</span></p>').join('');
+render();
+</script></body></html>
