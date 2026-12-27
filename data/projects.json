@@ -403,7 +403,7 @@
     "location": "One TestID per cell",
     "signals": "Internal temperature, gas pressure and voltage · MAT · thermal runaway",
     "url": "https://data.mendeley.com/datasets/rgfhdhcd9k/2",
-    "reference": "https://wrap.warwick.ac.uk/id/eprint/187152/7/1-s2.0-S0378775324010991-main.pdf#page=8",
+    "reference": "https://doi.org/10.1016/j.jpowsour.2024.235147",
     "license": "CC BY 4.0",
     "evidence": "Original study, pages 7–8, and dataset version 2",
     "observations": [
@@ -2022,6 +2022,774 @@
         "window": "Before signal change",
         "phase": "Integration test",
         "raw_path": "S72/canlog.txt"
+      }
+    ]
+  },
+  {
+    "id": "S73",
+    "name": "BYD HVS · Expanded storage tower",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Dataset",
+    "scope": "A three-module home storage tower after expansion. Two findings share one thread and history export.",
+    "signals": "96 cell voltages, SOC, pack voltage and current, temperature limits, native event log and a community conversion",
+    "url": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Logger and native history from one poster. A second participant converted the event table. Event codes and times were cross-checked at the cited rows.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "C01",
+        "tier": "Log review",
+        "locator": "Indexed channel",
+        "level": "Storage",
+        "location": "Storage · Ucell58",
+        "tags": [
+          "Cell overvoltage"
+        ],
+        "fault": "Four voltage peaks match overvoltage records",
+        "report": "4 candidate matches",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431786#post4431786",
+        "note": "10,222 samples on 21 August 2025, median interval 5 s. Ucell58 peaked at 3.673 V. Four records identify position 58. Pairing by order implies a 6,759–6,762 s clock difference. No inverter fault reported that day. No failed cell or repair verified.",
+        "access": "Raw BMS log",
+        "window": "Before alarm",
+        "phase": "In operation",
+        "links": {
+          "Continuous log": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4430793#post4430793",
+          "Native history": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431741#post4431741",
+          "Converted history": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431786#post4431786"
+        },
+        "raw_path": "S73/PV-525315.zip"
+      },
+      {
+        "category": "Sensor",
+        "record": "C02",
+        "tier": "Log review",
+        "locator": "Component",
+        "level": "Storage",
+        "location": "Storage · Temperature and BIC communication",
+        "tags": [
+          "Temperature sensing"
+        ],
+        "fault": "Temperature fault flags coincide with communication loss",
+        "report": "6 rows with both flags",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431786#post4431786",
+        "note": "Historical event rows 24–25, 93–94 and 97–98. Row 98 also reports a voltage sampling cable flag. The minimum temperature field exceeds the maximum. Clock corrections occur nearby. No probe ID or wiring failure established. These events predate the continuous August recording.",
+        "access": "Event snapshots",
+        "window": "At alarm",
+        "phase": "Operating state unknown",
+        "links": {
+          "Native history": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431741#post4431741",
+          "Converted history": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431786#post4431786"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S74",
+    "name": "Tesla Model 3 · Deye integration",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Repurposed 82 kWh pack. Separate controller log and comment excerpt.",
+    "signals": "Contactors, interlock and low-voltage supply as reported by an external controller",
+    "url": "https://github.com/dalathegreat/Battery-Emulator/issues/2257",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "C03",
+        "tier": "Log review",
+        "locator": "Component",
+        "level": "Switching",
+        "location": "Switching · Positive contactor indication",
+        "tags": [
+          "Closure inhibited"
+        ],
+        "fault": "Positive side reported stuck open",
+        "report": "2 disjoint excerpts",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://github.com/dalathegreat/Battery-Emulator/issues/2257#issuecomment-4355109625",
+        "note": "38 status samples in the attachment. Eight of 11 samples in a separate post indicate a stuck-open positive side. The operator reported closure after replacing the PCS. Interlock and supply changes confound localization. No verified coil or contact failure.",
+        "access": "Controller log",
+        "window": "During symptom",
+        "phase": "Integration test",
+        "links": {
+          "Log post": "https://github.com/dalathegreat/Battery-Emulator/issues/2257#issuecomment-4318440299",
+          "Status excerpt": "https://github.com/dalathegreat/Battery-Emulator/issues/2257#issuecomment-4318548139",
+          "PCS follow-up": "https://github.com/dalathegreat/Battery-Emulator/issues/2257#issuecomment-4355109625"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S75",
+    "name": "BMW i3 · HV fuse",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Dataset",
+    "scope": "First of two used packs in one thread. All three captures precede the report of obtaining the second pack.",
+    "signals": "Short CAN captures, RX0 0x112 battery status and a subsequent repair account",
+    "url": "https://github.com/dalathegreat/Battery-Emulator/issues/2313",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "C04",
+        "tier": "Log review",
+        "locator": "Component",
+        "level": "Pack protection",
+        "location": "Pack protection · High-voltage fuse",
+        "tags": [
+          "Fuse open"
+        ],
+        "fault": "Contactors would not close on a used pack",
+        "report": "3 short captures",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://github.com/dalathegreat/Battery-Emulator/issues/2313#issuecomment-5127765762",
+        "note": "Each 0x112 stream covers less than one second. The operator reported a blown fuse in the first pack, recovery with a donor safety box and successful fuse replacement in the original box. Fuse opening time and cause unknown. Exclude the second pack’s module imbalance.",
+        "access": "Raw CAN log",
+        "window": "During symptom",
+        "phase": "Integration test",
+        "links": {
+          "Initial logs": "https://github.com/dalathegreat/Battery-Emulator/issues/2313",
+          "Third capture": "https://github.com/dalathegreat/Battery-Emulator/issues/2313#issuecomment-4612227591",
+          "Second pack": "https://github.com/dalathegreat/Battery-Emulator/issues/2313#issuecomment-4740992450",
+          "Repair": "https://github.com/dalathegreat/Battery-Emulator/issues/2313#issuecomment-5127765762"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S76",
+    "name": "BYD · Four-module storage tower",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Dataset",
+    "scope": "One operating storage system. An earlier module replacement predates this log by about ten months.",
+    "signals": "128 voltage channels, SOC, pack voltage and current, temperature limits",
+    "url": "https://www.photovoltaikforum.com/thread/229480-byd-hvs-hvm-ladungs-balancing-sammelthread/?postID=4156635#post4156635",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "C05",
+        "tier": "Log review",
+        "locator": "Indexed channel",
+        "level": "Storage",
+        "location": "Storage · Ucell27 and Ucell39",
+        "tags": [
+          "Voltage spread"
+        ],
+        "fault": "High and low extremes on different channels",
+        "report": "5,905 samples",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://www.photovoltaikforum.com/thread/229480-byd-hvs-hvm-ladungs-balancing-sammelthread/?postID=4156686#post4156686",
+        "note": "On 6 February 2025 Ucell27 reached 3.657 V at line 2460. Ucell39 reached 2.701 V at line 5119. No matching fault code or subsequent repair was verified. The module diagnosis in a reply is speculative.",
+        "access": "Raw BMS log",
+        "window": "Before voltage extreme",
+        "phase": "In operation",
+        "links": {
+          "Logger attachment": "https://www.photovoltaikforum.com/thread/229480-byd-hvs-hvm-ladungs-balancing-sammelthread/?postID=4156635#post4156635",
+          "Interpretation by respondent": "https://www.photovoltaikforum.com/thread/229480-byd-hvs-hvm-ladungs-balancing-sammelthread/?postID=4156686#post4156686"
+        },
+        "raw_path": "S76/PV-473787.zip"
+      }
+    ]
+  },
+  {
+    "id": "S77",
+    "name": "Mitsubishi i-MiEV · CMU12",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "2012 vehicle with restricted charging.",
+    "signals": "Reported cell voltages, temperature channels and direct voltage checks",
+    "url": "https://myimiev.com/threads/cmu-reporting-battery-cell-temp-of-57-deg-solved.5045/",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "C06",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Measurement",
+        "location": "Measurement · CMU12, V85–86 and T64–66",
+        "tags": [
+          "Acquisition board"
+        ],
+        "fault": "Divergent voltages and temperature readings",
+        "report": "1 board serviced",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://myimiev.com/threads/cmu-reporting-battery-cell-temp-of-57-deg-solved.5045/#post-44806",
+        "note": "The operator reported 4.095 and 3.695 V against direct measurements around 3.88 V. Three temperature readings were 57 °C against about 7 °C elsewhere. Operation reportedly recovered after fuse and LTC chip work on CMU12. Multiple interventions prevent single-part attribution.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "Symptoms": "https://myimiev.com/threads/cmu-reporting-battery-cell-temp-of-57-deg-solved.5045/#post-44708",
+          "Meter check": "https://myimiev.com/threads/cmu-reporting-battery-cell-temp-of-57-deg-solved.5045/#post-44718",
+          "Repair": "https://myimiev.com/threads/cmu-reporting-battery-cell-temp-of-57-deg-solved.5045/#post-44806"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S78",
+    "name": "Peugeot iOn · CMU01",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Vehicle brought in with a load-dependent shutdown.",
+    "signals": "P1A52, reported voltage channels and board substitution",
+    "url": "https://myimiev.com/threads/help-for-peugeot-ion-2012-that-doesnt-work-solved.5761/",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "C07",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Measurement",
+        "location": "Measurement · Module 1 board, channels 4, 6 and 8",
+        "tags": [
+          "Acquisition board"
+        ],
+        "fault": "Load-dependent implausible voltage readings",
+        "report": "1 board replaced",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://myimiev.com/threads/help-for-peugeot-ion-2012-that-doesnt-work-solved.5761/page-3#post-52680",
+        "note": "The owner reported recovery after replacing the module 1 board. Some intermediate readings were deliberately altered during troubleshooting. No pristine pre-fault series or separate cell diagnoses.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "Service / return",
+        "links": {
+          "Diagnostic scan": "https://myimiev.com/threads/help-for-peugeot-ion-2012-that-doesnt-work-solved.5761/#post-51838",
+          "Channel discussion": "https://myimiev.com/threads/help-for-peugeot-ion-2012-that-doesnt-work-solved.5761/page-3#post-52546",
+          "Board replacement": "https://myimiev.com/threads/help-for-peugeot-ion-2012-that-doesnt-work-solved.5761/page-3#post-52680"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S79",
+    "name": "BYD HVS · Temperature reports",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Two distinct operators in one thread. The replacement outcome applies to C08 alone.",
+    "signals": "Inverter code and reported temperature readings",
+    "url": "https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "C08",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Storage",
+        "location": "Storage · Top controller",
+        "tags": [
+          "Temperature sensing"
+        ],
+        "fault": "Fronius code 29 during charging",
+        "report": "1 controller replaced",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115931#post4115931",
+        "note": "The original poster reported no recurrence after the top controller was replaced. No failed sensor identified. A different owner reported high readings on channel 19.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "Initial alarm": "https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=3733075#post3733075",
+          "Recurrence": "https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=3893570#post3893570",
+          "Outcome": "https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115878#post4115878",
+          "Part clarification": "https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115931#post4115931"
+        }
+      },
+      {
+        "category": "Sensor",
+        "record": "C14",
+        "tier": "Context only",
+        "locator": "Indexed channel",
+        "level": "Storage",
+        "location": "Storage · Channel 19, module 2 local channel 7",
+        "tags": [
+          "Temperature sensing"
+        ],
+        "fault": "One high temperature reading",
+        "report": "1 channel reported",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115888#post4115888",
+        "note": "The second poster reported about 45 °C versus 18–20 °C elsewhere. Surface observations do not exclude internal heating. No repair follow-up from this operator.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "Report": "https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115817#post4115817",
+          "Channel details": "https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115888#post4115888"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S80",
+    "name": "Toyota RAV4 EV · Resistance check",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Vehicle already inoperative when acquired.",
+    "signals": "BMS_f073 and an owner-reported resistance measurement",
+    "url": "https://www.myrav4ev.com/threads/how-to-test-hv-contactors-bms_f073.2871/",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "C09",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Switching",
+        "location": "Switching · One of two HV contactors",
+        "tags": [
+          "Contactor resistance"
+        ],
+        "fault": "Low resistance reported in open state",
+        "report": "1 suspect contactor",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://www.myrav4ev.com/threads/how-to-test-hv-contactors-bms_f073.2871/#post-34767",
+        "note": "The owner reported 1.3 ohms in the nominally open state and later drove the vehicle after work on the contactors and service disconnect. Polarity, measurement conditions and welding were not verified.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "Service / return",
+        "links": {
+          "Alert": "https://www.myrav4ev.com/threads/how-to-test-hv-contactors-bms_f073.2871/#post-33871",
+          "Measurement and outcome": "https://www.myrav4ev.com/threads/how-to-test-hv-contactors-bms_f073.2871/#post-34767"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S81",
+    "name": "Toyota RAV4 EV · Restart failure",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "2012 vehicle unable to restart shortly after parking.",
+    "signals": "Diagnostic screen, BMS_f073 interpretation and substitution",
+    "url": "https://www.myrav4ev.com/threads/1063-check-ev-but-no-tpd-alerts.2918/",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "C10",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Switching",
+        "location": "Switching · HV contactor pair",
+        "tags": [
+          "Closure inhibited"
+        ],
+        "fault": "Restart failure followed by contactor replacement",
+        "report": "1 repair account",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://www.myrav4ev.com/threads/1063-check-ev-but-no-tpd-alerts.2918/#post-34429",
+        "note": "Respondents identified BMS_f073. The owner reported normal operation after replacing the contactors. No pole-level inspection. A welding image in a reply is not evidence from this vehicle.",
+        "access": "Diagnostic screen",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "Symptoms": "https://www.myrav4ev.com/threads/1063-check-ev-but-no-tpd-alerts.2918/#post-34290",
+          "Screen": "https://www.myrav4ev.com/threads/1063-check-ev-but-no-tpd-alerts.2918/#post-34301",
+          "Code interpretation": "https://www.myrav4ev.com/threads/1063-check-ev-but-no-tpd-alerts.2918/#post-34302",
+          "Repair": "https://www.myrav4ev.com/threads/1063-check-ev-but-no-tpd-alerts.2918/#post-34429"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S82",
+    "name": "Toyota RAV4 EV · Charging alert",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Charging noise followed by a check-EV alert.",
+    "signals": "BMS_f038 thread, owner diagnosis and driving follow-up",
+    "url": "https://www.myrav4ev.com/threads/my-new-check-ev-message-pop-up-bms_f038.2825/",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "C11",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Switching",
+        "location": "Switching · HV contactors",
+        "tags": [
+          "Switching anomaly"
+        ],
+        "fault": "Charging alert and repeated contactor sounds",
+        "report": "1 repair account",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://www.myrav4ev.com/threads/my-new-check-ev-message-pop-up-bms_f038.2825/page-4#post-34011",
+        "note": "The owner reported driving regularly for five to six weeks after replacement. An odor was reported separately. No complete diagnostic time series or individual pole identification.",
+        "access": "Diagnostic screen",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "First report": "https://www.myrav4ev.com/threads/my-new-check-ev-message-pop-up-bms_f038.2825/#post-33396",
+          "Diagnostic discussion": "https://www.myrav4ev.com/threads/my-new-check-ev-message-pop-up-bms_f038.2825/#post-33400",
+          "Replacement": "https://www.myrav4ev.com/threads/my-new-check-ev-message-pop-up-bms_f038.2825/page-3#post-33774",
+          "Follow-up": "https://www.myrav4ev.com/threads/my-new-check-ev-message-pop-up-bms_f038.2825/page-4#post-34011"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S83",
+    "name": "Mitsubishi i-MiEV · Terminal 53",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Road reproduction after a cell replacement.",
+    "signals": "P1A71, T40 and a subsequent connection inspection",
+    "url": "https://myimiev.com/threads/tech-help-needed-with-battery-temp-sensor-solved.5159/",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "C12",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Connection",
+        "location": "Connection · Terminal 53, T40",
+        "tags": [
+          "Loose terminal"
+        ],
+        "fault": "Load-dependent heating indication and shutdown",
+        "report": "1 loose fastener reported",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://myimiev.com/threads/tech-help-needed-with-battery-temp-sensor-solved.5159/#post-45515",
+        "note": "T40 reportedly rose from 2 to 30 °C over 200 m and shutdown followed at 60 °C. The operator found a loose nut at terminal 53 and reported resolution. No independent temperature reference. Neither probe damage nor cell failure is established.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "After service",
+        "links": {
+          "Reproduction": "https://myimiev.com/threads/tech-help-needed-with-battery-temp-sensor-solved.5159/#post-45467",
+          "Inspection": "https://myimiev.com/threads/tech-help-needed-with-battery-temp-sensor-solved.5159/#post-45515"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S84",
+    "name": "BYD B-Box HV · Module 4",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Seven-module system described by a respondent, distinct from the original poster’s HVS system.",
+    "signals": "Error 6009, module voltage check and reduced-stack operation",
+    "url": "https://www.photovoltaikforum.com/thread/251567-batterie-byd-hvs-10-2-pl%C3%B6tzlich-aus/?postID=4439368#post4439368",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "C13",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Storage",
+        "location": "Storage · Module 4 of 7",
+        "tags": [
+          "Module output loss"
+        ],
+        "fault": "No voltage reported on module 4",
+        "report": "1 module isolated",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://www.photovoltaikforum.com/thread/251567-batterie-byd-hvs-10-2-pl%C3%B6tzlich-aus/?postID=4520404#post4520404",
+        "note": "The owner reported recovery with the other six modules and later receipt of a replacement. No full post-installation check or internal root cause verified.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "Owner report": "https://www.photovoltaikforum.com/thread/251567-batterie-byd-hvs-10-2-pl%C3%B6tzlich-aus/?postID=4439368#post4439368",
+          "Isolation": "https://www.photovoltaikforum.com/thread/251567-batterie-byd-hvs-10-2-pl%C3%B6tzlich-aus/?postID=4444364#post4444364",
+          "Replacement received": "https://www.photovoltaikforum.com/thread/251567-batterie-byd-hvs-10-2-pl%C3%B6tzlich-aus/?postID=4520404#post4520404"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S85",
+    "name": "SMA SBS 2.5 · Pairing trace",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Inverter integration using an emulated BYD interface.",
+    "signals": "Inverter-side PCAN trace and later contactor report",
+    "url": "https://github.com/dalathegreat/Battery-Emulator/issues/1959",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "C15",
+        "tier": "Context only",
+        "locator": "Component",
+        "level": "Switching",
+        "location": "Switching · Pack contactors",
+        "tags": [
+          "Reported opening"
+        ],
+        "fault": "Later report of isolation-related opening",
+        "report": "1 pairing trace",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://github.com/dalathegreat/Battery-Emulator/issues/1959#issuecomment-3797011480",
+        "note": "The pairing trace contains 726 frames and no 0x610 frame. Pairing succeeded after a firmware change. A later account of contactor opening cannot be assigned to this file.",
+        "access": "Inverter log",
+        "window": "Timing unknown",
+        "phase": "Integration test",
+        "links": {
+          "Pairing capture": "https://github.com/dalathegreat/Battery-Emulator/issues/1959#issuecomment-3765903788",
+          "Later symptom": "https://github.com/dalathegreat/Battery-Emulator/issues/1959#issuecomment-3797011480"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S86",
+    "name": "Pylontech US2000C · Attachment lead",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Two different batteries discussed in one thread.",
+    "signals": "BatteryView history and event files mentioned by the owner",
+    "url": "https://powerforum.co.za/topic/18343-pylontech-us2000c-doesnt-charge-neither-produces-output/",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "C16",
+        "tier": "Context only",
+        "locator": "Aggregate",
+        "level": "Storage",
+        "location": "Storage · Two separate packs",
+        "tags": [
+          "Unverified shutdown"
+        ],
+        "fault": "No charge or output reported",
+        "report": "2 attachment links",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://powerforum.co.za/topic/18343-pylontech-us2000c-doesnt-charge-neither-produces-output/",
+        "note": "Comments discuss high voltage in the first pack and short-circuit flags in the second. Attachment access returned HTTP 403. Values, timing, damage and repair remain unverified.",
+        "access": "Attachment unverified",
+        "window": "Timing unknown",
+        "phase": "Operating state unknown",
+        "links": {
+          "Discussion": "https://powerforum.co.za/topic/18343-pylontech-us2000c-doesnt-charge-neither-produces-output/"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S87",
+    "name": "Toyota RAV4 EV · Separate teardown",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "A respondent describes another vehicle’s part.",
+    "signals": "Description of contact condition",
+    "url": "https://www.myrav4ev.com/threads/hv-battery-contactor-actuation.2533/#post-30185",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "C17",
+        "tier": "Context only",
+        "locator": "Component",
+        "level": "Switching",
+        "location": "Switching · Moving contact",
+        "tags": [
+          "Reported welding"
+        ],
+        "fault": "Welding to one fixed contact described",
+        "report": "1 separate description",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://www.myrav4ev.com/threads/hv-battery-contactor-actuation.2533/#post-30185",
+        "note": "Only the respondent’s description was checked. No matched vehicle telemetry. Do not assign this example to the other RAV4 threads or use it to count vehicles.",
+        "access": "Report only",
+        "window": "Timing unknown",
+        "phase": "Service / return",
+        "links": {
+          "Reply": "https://www.myrav4ev.com/threads/hv-battery-contactor-actuation.2533/#post-30185"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S88",
+    "name": "BYD HVS · Replacement module",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Home storage tower. A replacement from an earlier intervention became module 1.",
+    "signals": "Reported low-voltage position, balance behavior and charging energy",
+    "url": "https://www.photovoltaikforum.com/thread/238666-byd-hvs-modul1-tanzt-aus-der-reihe/",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "C18",
+        "tier": "Repair follow-up",
+        "locator": "Indexed channel",
+        "level": "Storage",
+        "location": "Storage · Module 1, reported cell 12",
+        "tags": [
+          "Voltage spread"
+        ],
+        "fault": "Repeated low readings at position 12",
+        "report": "1 module exchange",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://www.photovoltaikforum.com/thread/238666-byd-hvs-modul1-tanzt-aus-der-reihe/?postID=4179833#post4179833",
+        "note": "The owner reported a channel below 3 V, later replacement by support and more regular balancing with about 9 kWh from 10 to 100% SOC. Short follow-up and competing imbalance explanations. No isolated failure of cell 12 proven.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "Initial observations": "https://www.photovoltaikforum.com/thread/238666-byd-hvs-modul1-tanzt-aus-der-reihe/?postID=4040195#post4040195",
+          "Alternative interpretation": "https://www.photovoltaikforum.com/thread/238666-byd-hvs-modul1-tanzt-aus-der-reihe/?postID=4042062#post4042062",
+          "Replacement outcome": "https://www.photovoltaikforum.com/thread/238666-byd-hvs-modul1-tanzt-aus-der-reihe/?postID=4179833#post4179833"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S89",
+    "name": "i-MiEV community · CALB conversion",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Pack conversion and repair. Keep subsequent board identification problems separate.",
+    "signals": "Owner inspection of surface-mount fuses and communication status",
+    "url": "https://myimiev.com/threads/calb128-upgrade-cmu-problems-solved.6328/",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Operator account and replies. No independent hardware inspection by BatFA.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "C19",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Measurement",
+        "location": "Measurement · CMU board fuse",
+        "tags": [
+          "Acquisition board"
+        ],
+        "fault": "One blown fuse reported during pack conversion",
+        "report": "1 fuse reported",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://myimiev.com/threads/calb128-upgrade-cmu-problems-solved.6328/page-2#post-58866",
+        "note": "The poster suspected CMU12 and found one burnt fuse. Board repair and reconnection were reported, followed by additional measurement and board mapping problems. Overall recovery cannot be attributed to this fuse alone. No in-service baseline.",
+        "access": "Report only",
+        "window": "During service",
+        "phase": "Integration test",
+        "links": {
+          "Initial incident": "https://myimiev.com/threads/calb128-upgrade-cmu-problems-solved.6328/#post-58765",
+          "Fuse check": "https://myimiev.com/threads/calb128-upgrade-cmu-problems-solved.6328/#post-58777",
+          "Board repair": "https://myimiev.com/threads/calb128-upgrade-cmu-problems-solved.6328/#post-58828",
+          "Later mapping issue": "https://myimiev.com/threads/calb128-upgrade-cmu-problems-solved.6328/page-2#post-58866"
+        }
+      }
+    ]
+  },
+  {
+    "id": "S90",
+    "name": "Chevrolet Bolt EV · Standalone pack",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Dataset",
+    "scope": "Standalone 96S3P pack operated without the vehicle BECM. Three overlapping files from one repository snapshot.",
+    "signals": "Pack telemetry, indexed min/max voltages, deep-discharge recovery and PID responses",
+    "url": "https://github.com/finepos/bolt-bicm-empirical-data",
+    "license": "CC0 1.0",
+    "evidence": "Three CSVs at commit 25eeb0fb9f64f35867adcc65f268625c9b1b78a7. Positions are monitored groups.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "C20",
+        "tier": "Context only",
+        "locator": "Indexed channel",
+        "level": "Pack",
+        "location": "Pack · Minimum position 49 in selected events",
+        "tags": [
+          "Voltage spread"
+        ],
+        "fault": "Position recurrence during large voltage spread",
+        "report": "1,980 selected samples",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://github.com/finepos/bolt-bicm-empirical-data/blob/25eeb0fb9f64f35867adcc65f268625c9b1b78a7/README.md",
+        "note": "Position 49 is the minimum in every selected event row and 107 of 242 recovery rows. Recovery spread moves from 148 to 36 mV using the endpoints. This is a selected subset and the pack lacks its vehicle controller. No failed cell, failed sensor or repair inferred.",
+        "access": "Series subset",
+        "window": "During recovery",
+        "phase": "Standalone operation",
+        "links": {
+          "Source snapshot": "https://github.com/finepos/bolt-bicm-empirical-data/tree/25eeb0fb9f64f35867adcc65f268625c9b1b78a7",
+          "Data notes": "https://github.com/finepos/bolt-bicm-empirical-data/blob/25eeb0fb9f64f35867adcc65f268625c9b1b78a7/README.md"
+        }
       }
     ]
   }

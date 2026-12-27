@@ -1,78 +1,79 @@
-<p align="center"><img src="assets/batfa.svg" width="460" alt="BatFA · Battery Failure Atlas"></p>
+<p align="center"><img src="assets/batfa.svg" width="424" alt="BatFA · Battery Failure Atlas"></p>
 
 # Battery Failure Atlas
 
-**Which component failed, and what was recorded before it happened?** BatFA links battery system observations to source data, investigations and manufacturer reports. It separates battery faults from measurement errors, switching failures and controlled tests.
+[简体中文](README.zh-CN.md) · [Raw BMS windows](data/raw-bms-windows.csv) · [Community cases](data/community.csv) · [Full catalog](data/catalog.csv) · [Verification](VERIFICATION.md)
 
-**v0.5** · 39 sources · 73 findings · 27 field sources · 12 laboratory sources
+**What did the battery management system record before the problem, and what did inspection or repair establish?** BatFA connects measurements to the affected component, operating conditions, time coverage and source evidence. It covers electric vehicles, stationary storage, industrial equipment and controlled battery tests.
 
-[Raw BMS windows](data/raw-bms-windows.csv) · [Field evidence](data/field-evidence.csv) · [All findings](data/catalog.csv) · [Indexed cell reports](data/indexed-field-failures.csv) · [Source files and sizes](data/files.csv) · [Methods](METHODS.md)
+**v0.6** includes 57 source records and 93 findings. Of these, 81 findings come from field, service or integration settings and 12 from controlled tests. The 20 community entries are included in those totals. Multiple entries can describe one device.
 
-Open [index.html](index.html) after downloading the repository for offline search, filters and CSV export. The source links need internet access. This repository distributes the index, artwork and utilities. The original measurements, per-position label extracts and report files stay outside Git.
+## Start with a question
 
-## Downloadable BMS windows
-
-These four files contain measurements leading up to a reported incident or an observable change. **None confirms the physical failure of a particular sensor or actuator.** The two vehicle packs were connected to external controllers during integration. In each CAN log, only incoming battery messages were used for the checks.
-
-| Raw file | What to look for | Interpretation |
+| Research question | Best starting point | What to check |
 |---|---|---|
-| [AGV Case 2 · 327.57 MiB](https://zenodo.org/records/22731857/files/AGV_Anomaly_Detection_Case2_Battery_Raw_Dataset.csv?download=1) | CELL TEMP on both BMS IDs, 23 July 2024, 10:28–10:55 | Eight paired steps. The first pair exceeds 9 °C in 30 s. No individual probe mapping. |
-| [BMW i3 · 4.42 MiB](https://github.com/user-attachments/files/33763238/can_log.txt) | Three segments with a controller restart between captures | Engaged before restart, open and precharge blocked afterwards. The transition itself is missing. |
-| [BYD Dolphin · 9.71 MiB](https://github.com/user-attachments/files/19631289/canlog.txt) | Main contactor feedback clears at 1116.227 s | Continuous status frames. Intentional shutdown remains possible. |
-| [AGV accident · 282.66 MiB](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1) | Two BMS IDs and eight voltage channels per ID | The source describes pre-incident data. The event timestamp and initiating cell are unknown. |
+| Can I see the voltage before a cell alarm? | [BYD HVS · C01](https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4430793#post4430793) | 96 voltage channels. Four peaks on channel 58 match the order of four alarms. The two clocks differ by about 6,760 s. |
+| Is the temperature sensor really faulty? | [BYD event history · C02](https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431786#post4431786) · [i-MiEV terminal · C12](https://myimiev.com/threads/tech-help-needed-with-battery-temp-sensor-solved.5159/#post-45515) | Communication faults accompany the temperature flags in C02. In C12 a loose terminal was found after a rapid temperature rise. |
+| Can I observe contactor operation? | [BMW i3 · S71](https://github.com/dalathegreat/Battery-Emulator/issues/3126#issuecomment-6313462727) · [BYD Dolphin · S72](https://github.com/dalathegreat/Battery-Emulator/issues/1043#issuecomment-2783028176) | The BMW logger restarts. The Dolphin status frames cover a falling feedback edge. Both are integration tests. |
+| What did the repair change? | [Tesla PCS · C03](https://github.com/dalathegreat/Battery-Emulator/issues/2257#issuecomment-4355109625) · [BMW fuse · C04](https://github.com/dalathegreat/Battery-Emulator/issues/2313#issuecomment-5127765762) · [CMU12 · C06](https://myimiev.com/threads/cmu-reporting-battery-cell-temp-of-57-deg-solved.5045/#post-44806) | Follow the original poster from symptom to repair. Check for simultaneous interventions and different packs in the same thread. |
+| Where can I find a pre-incident file? | [AGV · S34](https://zenodo.org/records/22731857) | The accident CSV contains two BMS IDs with eight voltage columns each. The incident time and initiating cell are unknown. |
+| Which positions have supporting inspection evidence? | [E-bike · S29](https://zenodo.org/records/24138446) · [Stationary storage · S30](https://zenodo.org/records/22281621) | Group 8 before replacement and the busbar positions P1M6C1 and P3M5C12. A defect may already be present before service. |
 
-Use the [audit procedure](METHODS.md#raw-bms-windows) to check line numbers, source clocks and decoder assumptions. The two CAN files are public attachments with unverified reuse terms.
+**Evidence limit.** None of the six raw windows establishes both a continuous pre-failure trace in normal service and a subsequently confirmed failure of a specific sensor or actuator. A BMS flag, a physical fault and a successful repair answer different questions.
 
-## Other evidence
+## Browse the atlas
 
-| Question | Source | What is available |
-|---|---|---|
-| Can I read the BMS channels before a reported accident? | [S34 · AGV](https://zenodo.org/records/22731857) | The accident CSV has two BMS IDs and eight voltage columns per ID. The exact initiating position and event clock time are unverified. |
-| Can I pair a position with a repair? | [S29 · e-bike](https://zenodo.org/records/24138446) · [S30 · storage](https://zenodo.org/records/22281621) | Group 8 before replacement and the two busbar contact locations P1M6C1 and P3M5C12. The fault may already be present in the traces. |
-| Can one trace contain both a cell issue and a measurement error? | [S67 · EV C3, Fig. 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC9648163/#fig3) | Cell 31 shows two drops attributed to a weak short. The upward spike at sample 3600 is attributed to acquisition. Only plots were verified. |
-| Which positions changed before thermal runaway? | [S68 · vehicles 5 and 6, Fig. 18](https://doi.org/10.19721/j.cnki.1001-7372.2024.10.020) · [S69 · Haikou bus, Fig. 9](https://doi.org/10.3390/fire9050211) | Positions 92 and 21 on separate EVs, and 147 and 165 in a charging bus. The proposed mechanisms differ in certainty. |
-| Did the measurement path misreport healthy cells? | [S56 · U22](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20095962&pc=DSQ) | Normal inputs and erroneous outputs for channels 2 and 3. Manufacturer circuit tests. |
-| Is the switch fault tied to a part? | [S57 · Sensata GV351RPXX](https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26E023-4127.pdf#page=3) · [Tesla 1089334-01-K](https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V690-9693.pdf#page=3) | Returned contactors and reports of actuation or coil problems. No per-event waveforms verified. |
-| Are there operational plots for a heater control failure? | [S59 · Terra, Appendix 3](https://ntrs.nasa.gov/api/citations/20100021395/downloads/20100021395.pdf#page=10) | Flight telemetry shows saturation around the anomaly. Heater command and delivered heat are different quantities. |
-| Which data come from the charger? | [S66 · Shenzhen](https://data.mendeley.com/datasets/c7gg94tmvz/3) | The broader workbook contains 31,449 sessions. Labels pool multiple reasons for interruption. |
+Download the repository using **Code → Download ZIP**, extract it and open [index.html](index.html) locally. Search by source ID, case ID, signal, location or diagnostic code. Select a filter, expand a row to inspect the supporting links, then export the selection as CSV. The interface works offline. Opening external sources requires an internet connection.
 
-## How to read the counts
+| File | Contents |
+|---|---|
+| [Raw BMS windows](data/raw-bms-windows.csv) | Six numeric files with observations before an incident, alarm, restart, signal change or voltage extreme. The **Raw window URL** column points to each file. |
+| [Community evidence](data/community.csv) | C01–C20. Five log reviews, ten repair follow-ups and five context-only entries. The **Follow-up links** column gives the post sequence. |
+| [Field evidence](data/field-evidence.csv) | 49 battery or connection findings, 16 measurement findings, 15 switching or actuator findings and one mixed charging entry. |
+| [Indexed field failures](data/indexed-field-failures.csv) | 13 findings with a failed position identified by the source. These include returned equipment and service cases. |
+| [File manifest](data/files.csv) | Selected download URLs, byte lengths and available integrity checks. |
+| [SQLite database](data/atlas.sqlite) | Searchable metadata, linked evidence and file references. |
+| [Methods](METHODS.md) · [Verification](VERIFICATION.md) | Inclusion rules, time alignment, reproducibility checks, discrepancies and access limitations. |
 
-Among 61 field findings, 41 concern the battery or pack, 10 concern measurement, 9 concern actuation or switching and 1 covers mixed charging labels. The 13 indexed cell findings include startup, service and return investigations. A report, a signal channel and a physical cell are different counting units. The atlas supplies no population denominator for estimating incidence.
+Use the source ID together with the record and finding. Cell numbers are local to the monitored system. An indexed channel can represent a parallel group. Counts have no population denominator and cannot estimate failure rates.
 
-Use **Raw BMS windows** to exclude plots and reports. **Before event** also includes curves. Use **Before repair** for records preceding service. Check **Operating context** to exclude commissioning or service cases. Combine with **Public evidence** to distinguish numeric files from plots and log summaries. The full catalog includes laboratory sources for comparison.
+## Reproduce the results
 
-## Reproduce the index
-
-Python 3.10+ and the standard library are sufficient for an offline build.
+Python 3.10+ and the standard library are enough to rebuild and test the index. Run these commands at the repository root.
 
 ```sh
 python3 scripts/build.py
 python3 scripts/check.py
 ```
 
-[SQLite](data/atlas.sqlite) contains catalog metadata only. For example, query the evidence with a pre-event time reference.
+For example, join community observations to the original posts in SQLite.
 
 ```sql
-SELECT id, record, category, location, access, coverage, phase, reference
-FROM pre_event ORDER BY category, id, record;
+SELECT c.case_id, c.category, c.coverage, c.fault, e.label, e.url
+FROM community_evidence AS c
+JOIN evidence_links AS e USING (oid)
+WHERE c.category IN ('Sensor', 'Actuator')
+ORDER BY c.case_id, e.rowid;
 ```
 
-Optional local checks use a separate archive. Read the source terms before downloading. The first call previews sizes. The second downloads only the named files using curl.
+### Optional local data checks
+
+The repository contains metadata, source links, artwork and code. Measurements, reports and individual label extracts stay with their respective providers. Check their terms before use. The first collection command previews the size. Adding `--fetch` downloads the selected files with curl to a separate directory.
 
 ```sh
 mkdir -p ../battery-data
-python3 scripts/collect_field.py ../battery-data S29 S30 S34/Accident_AGV_Battery_Raw_Dataset.csv
-python3 scripts/collect_field.py ../battery-data S29 S30 S34/Accident_AGV_Battery_Raw_Dataset.csv --fetch
-python3 scripts/collect_field.py ../battery-data S71 S72 S34/AGV_Anomaly_Detection_Case2_Battery_Raw_Dataset.csv --fetch
-python3 scripts/audit_windows.py ../battery-data
-python3 scripts/inventory.py ../battery-data > inventory.csv
+python3 scripts/collect_field.py ../battery-data S73 S76 S90
+python3 scripts/collect_field.py ../battery-data S73 S76 S90 --fetch
+python3 scripts/audit_community.py ../battery-data S73 S76 S90
+python3 scripts/inventory.py ../battery-data
 ```
 
-Default limits are 500 MiB per selection from one source and 1,024 MiB of missing files per invocation. Larger releases are indexed for planning. For S26, S27 and S34, the optional [audit](scripts/audit_field.py) uses bsdtar with RAR support. Run e.g. `python3 scripts/audit_field.py ../battery-data ../private-audit --only S34`. Keep derived rows outside the repository.
+For the contactor logs, select S71 and S72, then run `python3 scripts/audit_windows.py ../battery-data`. The collector limits a selection to 500 MiB per source and 1,024 MiB of new data per invocation. Use individual manifest paths for larger sources such as S34. The optional [archive audit](scripts/audit_field.py) requires bsdtar with RAR support for S26.
 
-## Reuse
+## Citation and reuse
 
-[MIT](LICENSE) covers original code and documentation. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers original catalog descriptions and compilation where rights are held. External material retains its own terms. Cite each primary source and version, plus *Battery Failure Atlas contributors, BatFA v0.5*, the commit and the source IDs you used.
+Cite the original source, version and observation first. For the index, cite *Battery Failure Atlas contributors, Battery Failure Atlas (BatFA), v0.6*, the Git commit and the relevant source or case IDs.
 
-[Contribute](CONTRIBUTING.md) · [Screening decisions](data/leads.json) · [Original six sources](data/original-six.csv)
+The [MIT license](LICENSE) covers original code and documentation. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers original catalog descriptions and compilation where rights are held. These permissions do not extend to external datasets, forum attachments or third-party reports.
+
+[Contribute or correct a finding](CONTRIBUTING.md) · [Screening log](data/leads.json) · [Original six sources](data/original-six.csv)

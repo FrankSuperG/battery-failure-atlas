@@ -1,0 +1,43 @@
+# Verification record · v0.6
+
+Reviewed 27 December 2026. This is a targeted review of source provenance, internal consistency and selected numerical claims. No equipment was physically inspected by the project. A matching file digest establishes byte identity. A diagnosis still needs independent evidence.
+
+## What was checked
+
+| Check | Result | Scope |
+|---|---|---|
+| Local inventory vs [manifest](data/files.csv) | 69 complete snapshots, 1,681,817,446 bytes. Six incomplete transfers excluded. | Other listed files can be metadata only. |
+| Repository metadata | File sizes and published checksums matched for 51 entries across 15 source IDs on Zenodo and Figshare. | Includes large files checked using metadata only. |
+| Community attachments | Repeat downloads of eight attachments from S73, S75, S76 and S85 matched SHA-256. Three S90 files are tied to a Git commit. | The C03 controller log is referenced via its post. C16 attachment contents remain unverified. |
+| S56 openFDA | Report numbers and narrative fields matched saved responses for 21 selected MDR keys. | Multiple accounts can refer to one event. Reports alone cannot demonstrate causation. |
+| Signal calculations | Repeated the S34, S71 and S72 analysis. Separately checked selected BYD and Bolt values with a second implementation. | Independent calculations use the same underlying files. |
+| Link availability | Of 175 distinct source, evidence, follow-up and screening URLs, 153 returned HTTP 200 or 206, two returned 202, 14 returned 403, three returned 503 and three timed out. | Limited range requests, with fragment variants counted separately. File-manifest URLs were outside this probe. A successful response need not contain the expected evidence. |
+
+The groups overlap. These are counts of checks, files or records, never counts of independent failures. Publisher restrictions, session requirements and transient errors can affect retrieval. Unresolved links remain visible for follow-up. The S03 publication link uses the [DOI](https://doi.org/10.1016/j.jpowsour.2024.235147) after a repository PDF timed out.
+
+## BYD HVS · S73
+
+The [logger](https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4430793#post4430793) and [native history](https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431741#post4431741) came from one operator. A participant posted a [converted history](https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431786#post4431786). The native tabular file has 8,400 rows and the conversion has 8,398 data rows. Only the timestamps and codes on the cited event and position lines were matched across exports. Line numbers start at one and include headers.
+
+**C01.** The 21 August 2025 log contains 10,222 samples of 96 named cell channels at a median interval of 5 s. Select rows where Ucell58 is a maximum among those channels and reaches at least 3,650 mV. This is an exploratory screen chosen after inspection. Pair the four rows in file order with that day's four code 2 cell overvoltage warnings. Require a code 21 record at the same event time naming position 58.
+
+| Logger line | Ucell58 (mV) | Warning line | Position line | Logger time minus event time (s) |
+|---:|---:|---:|---:|---:|
+| 3672 | 3650 | 8374 | 8376 | 6759 |
+| 3686 | 3660 | 8379 | 8380 | 6760 |
+| 3702 | 3673 | 8383 | 8384 | 6762 |
+| 3789 | 3664 | 8389 | 8392 | 6760 |
+
+The consistent offsets support a **candidate** alignment. Neither the absolute clock reference nor the onset of a physical failure is established. The channel maximum uses Ucell columns, excluding the separate controller summary. Do not equate these events with an inverter outage.
+
+**C02.** Six temperature fault rows (24–25, 93–94, 97–98) also contain a BIC communication fault. Line 98 adds a voltage sampling cable flag. These historical snapshots precede the August log. No corresponding continuous pre-alarm series or failed probe ID was verified. C02 is excluded from both pre-event and raw-window selections.
+
+## Additional cross-checks
+
+- **C05 / S76.** In 5,905 rows with 128 voltage channels, Ucell27 reaches 3.657 V at line 2460 and Ucell39 reaches 2.701 V at line 5119. They occur at different times. Their difference would not be a simultaneous pack spread.
+- **C20 / S90.** In the [pinned Bolt release](https://github.com/finepos/bolt-bicm-empirical-data/tree/25eeb0fb9f64f35867adcc65f268625c9b1b78a7), position 49 is the minimum in all 1,980 selected extreme rows and 107 of 242 recovery rows. Subtracting cell_min_mv from cell_max_mv gives 148 mV at the start and 36 mV at 12:59:32 UTC (3,525 − 3,489). The preceding sample at 12:59:02 gives 35 mV, the value in the source summary. The author's choice of endpoint is unknown. The standalone pack lacked its vehicle controller.
+- **Repair reports.** C08 and C14 come from different operators in one thread. C04 concerns multiple packs. C15's pairing trace and later opening cannot be synchronized. C17 is a separate teardown account. C18 supports module replacement. C19 concerns a retrofit. None of these accounts establishes a failed numbered cell.
+
+## Reproduction
+
+Follow the [collection example](README.md#optional-local-data-checks). Run [audit_community.py](scripts/audit_community.py) for S73, S76 and S90 and [audit_windows.py](scripts/audit_windows.py) for S34, S71 and S72. Check which inputs are present. The [offline checks](scripts/check.py) validate the published metadata, view membership, links between tables, packaging and download guards. They do not retrieve third-party materials or repeat the clinical, engineering or forum assessments.

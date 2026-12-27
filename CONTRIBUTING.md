@@ -7,3 +7,9 @@
 5. Run both offline commands in the README. Check the resulting CSV and HTML diff. Add checks and update version counts when changing the release. In your pull request identify what changed, how you verified it and which questions remain.
 
 Report mistakes with a source ID, row or event key and the evidence for the correction. Omit personal details and third-party attachments.
+
+## Community submissions
+
+Preserve existing C-numbers. For a new case use the next unused C-number, the Community collection and a tier from [Methods](METHODS.md). Add named HTTPS links to the initial report, relevant attachment post and any follow-up. Specify whether the same operator and equipment can be traced through those posts. Keep unrelated accounts separate. State the time anchor and give a reproducible row or frame selection. Include conflicting observations. Remove personal identifiers, precise locations and private links.
+
+Only add a raw_path when a numeric file has been assessed, its digest is pinned and the observation has an identified time anchor. Update the release checks and evidence notes accordingly. Never commit extracted traces.

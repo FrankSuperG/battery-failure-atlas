@@ -53,9 +53,9 @@ Each ID has 1,253,058 rows and 109 backward steps in file order. Repeated times 
 
 ## Raw BMS windows
 
-The SQLite view `raw_bms_windows` and the [CSV](data/raw-bms-windows.csv) require a checked numeric file with data preceding an identifiable signal change, a reported restart or a source-described incident. The broader `pre_event` view also covers published plots. The category describes which signal path is under study. A transition alone does not identify a failed part. Operator tests of real equipment are marked **Integration test**. Exclude these from estimates of failures in normal service.
+The SQLite view `raw_bms_windows` and the [CSV](data/raw-bms-windows.csv) require a checked numeric file with data preceding an identifiable signal change, an alarm, a voltage extreme, a reported restart or a source-described incident. The broader `pre_event` view also covers published plots. The category describes which signal path is under study. A transition alone does not identify a failed part. Operator tests of real equipment are marked **Integration test**. Exclude these from estimates of failures in normal service.
 
-Run [audit_windows.py](scripts/audit_windows.py) with the archive path. The script verifies file sizes and digests before analysis. It skips missing files and reports their names. Line numbers start at 1 and include headers. CAN times are logger-relative. Only well-formed eight-byte RX0 frames with the specified IDs are used. Mappings come from a pinned community implementation. They have no independent OEM validation.
+For S34, S71 and S72, run [audit_windows.py](scripts/audit_windows.py) with the archive path. The script verifies file sizes and digests before analysis. It skips missing files and reports their names. Line numbers start at 1 and include headers. CAN times are logger-relative. Only well-formed eight-byte RX0 frames with the specified IDs are used. Mappings come from a pinned community implementation. They have no independent OEM validation.
 
 ### Temperature channel · S34
 
@@ -68,6 +68,18 @@ The [operator](https://github.com/dalathegreat/Battery-Emulator/issues/3126#issu
 ### Main contactor feedback · S72
 
 The [operator](https://github.com/dalathegreat/Battery-Emulator/issues/1043#issuecomment-2783028176) reports logger refreshes and used an Atto 3 profile. Use the [profile's bit definition](https://github.com/dalathegreat/Battery-Emulator/blob/fa587267c16976ebf477fdbf35f504a378abf7c2/Software/src/battery/BYD-ATTO-3-BATTERY.h#L402-L425) with caution on a Dolphin. For each RX0 0x344 frame require the eight bytes to sum to 255 modulo 256. Track bit 7 of byte 0 in file order. All 11,139 frames passed. The two edges occur at 2.609 s and 1116.227 s. The falling edge follows a closed indication at 1116.127 s. No direct auxiliary contact or coil measurement establishes mechanical position. The late change cannot be assigned to the short cycling described by the operator.
+
+### Community windows · S73 and S76
+
+Run [audit_community.py](scripts/audit_community.py) with the archive path and source IDs. The two BYD logs use tab delimiters and decimal commas. Identify voltage columns by name, convert volts to millivolts and retain file order. An extreme is relative to that file and its named channels. A five-second median sample interval does not guarantee uninterrupted coverage. See the [verification record](VERIFICATION.md) for line numbers, the candidate clock alignment and the separate historical events.
+
+## Community evidence
+
+[Community records](data/community.csv) have persistent C-numbers and a **primary** evidence type. **Log review** means a numeric attachment or event export was examined and can also include a repair account. **Repair follow-up** tracks a reported intervention or inspection without a comparable log. **Context only** retains separate equipment, uncertain alignment, unverified attachments and other leads. A type describes the material available. It gives no probability of a diagnosis.
+
+Match author, device, timing and intervention separately. A respondent can supply a conversion of an earlier attachment or discuss a different pack entirely. Preserve gaps, diagnostic-code ambiguity, changes in firmware and simultaneous interventions. A replacement followed by recovery does not isolate a mechanism. Neither repeated position numbers nor a shared thread establish device identity.
+
+The field grouping includes retrofit and commissioning work, user accounts and context-only leads. Filter by operating context and read the note before selecting a cohort. Reported readings, event snapshots and controller logs can lack pre-event samples. Only the two community entries C01 and C05 qualify for the raw-window view.
 
 ## Investigations added in v0.3
 

@@ -23,7 +23,14 @@ def table(name):
 assert query('PRAGMA integrity_check') == 'ok'
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
 catalog = table('catalog.csv')
-assert query('SELECT count(*) FROM catalog') == len(catalog)
+assert query('SELECT count(*) FROM catalog') == len(catalog) == 93
+assert query('SELECT count(*) FROM projects') == 57
+assert query("SELECT count(*) FROM projects WHERE scenario='Field'") == 45
+assert query('SELECT count(*) FROM indexed_field_failures') == 13
+assert dict(db.execute('SELECT category,count(*) FROM field_evidence GROUP BY category')) == {
+    'Battery':49,'Sensor':16,'Actuator':15,'Mixed':1}
+assert dict(db.execute('SELECT tier,count(*) FROM community GROUP BY tier')) == {
+    'Log review':5,'Repair follow-up':10,'Context only':5}
 assert table('indexed-field-failures.csv') == [r for r in catalog if r['Identification']=='Indexed failure']
 assert query('SELECT count(*) FROM indexed_field_failures') == len(table('indexed-field-failures.csv'))
 assert not query("SELECT count(*) FROM catalog WHERE category != 'Battery' AND confirmed_cells IS NOT NULL")
@@ -31,7 +38,7 @@ assert query('SELECT count(*) FROM files') == len(manifest())
 field = table('field-evidence.csv')
 assert field == [r for r in catalog if r['Setting']=='Field']
 assert query('SELECT count(*) FROM field_evidence') == len(field)
-assert query('SELECT count(*) FROM pre_event') == sum(r['Time coverage'] in ('Before event','Pre-incident file','Before restart','Before signal change') for r in field)
+assert query('SELECT count(*) FROM pre_event') == sum(r['Time coverage'] in ('Before event','Pre-incident file','Before restart','Before signal change','Before alarm','Before voltage extreme') for r in field)
 assert not query("SELECT count(*) FROM sqlite_master WHERE name IN ('field_positions','snapshot_codes','snapshot_positions','agv_coverage')")
 assert all(r['Operating context'] and r['Time coverage'] and r['Public evidence'] for r in field)
 assert len({r['Record ID'] for r in field if r['Source ID']=='S56'}) == sum(r['Source ID']=='S56' for r in field)
@@ -39,18 +46,30 @@ assert {r['Fault class'] for r in field if r['Source ID']=='S67' and r['Record I
 assert not any(r['Source ID']=='S66' and r['Fault class']!='Mixed' for r in field)
 assert len({r['Source ID'] for r in table('original-six.csv')}) == 6
 windows=table('raw-bms-windows.csv')
+assert len(windows) == len({r["Raw window URL"] for r in windows}) == 6
 assert windows == [r for r in field if r['Raw window URL']]
-assert {(r['Source ID'],r['Fault class']) for r in windows} == {('S34','Battery'),('S34','Sensor'),('S71','Actuator'),('S72','Actuator')}
+assert {(r['Source ID'],r['Fault class']) for r in windows} == {('S34','Battery'),('S34','Sensor'),('S71','Actuator'),('S72','Actuator'),('S73','Battery'),('S76','Battery')}
 assert all(not r['Documented cells'] and r['Raw window URL'].startswith('https://') for r in windows)
 assert sorted(db.execute('SELECT id,record,raw_url FROM raw_bms_windows'))==sorted((r['Source ID'],r['Record ID'],r['Raw window URL']) for r in windows)
 page = (ROOT / 'index.html').read_text(encoding='utf8')
-payload = json.JSONDecoder().raw_decode(page.split('const {rows,columns,leads,files}=',1)[1])[0]
+payload = json.JSONDecoder().raw_decode(page.split('const {rows,columns,leads,files,followups}=',1)[1])[0]
 assert all(token not in page for token in ['__ICON__','__LOGO__','__ATLAS_DATA__'])
 assert not any((data/name).exists() for name in ['snapshot-positions.csv','field-positions.csv','agv-coverage.csv','snapshot-codes.csv'])
+community=table('community.csv')
+assert community==sorted((r for r in field if r['Community evidence']),key=lambda r:r['Record ID'])
+assert {r['Record ID'] for r in community}=={f'C{i:02}' for i in range(1,21)}
+assert query('SELECT count(*) FROM community_evidence')==len(community)
+assert not query("SELECT count(*) FROM community_evidence WHERE confirmed_cells IS NOT NULL")
+assert sorted(db.execute('SELECT case_id,label,url FROM community JOIN evidence_links USING(oid)'))==sorted(
+    (case,label,url) for case,links in payload['followups'].items() for label,url in links.items())
+assert {r['Record ID'] for r in community if r['Raw window URL']}=={'C01','C05'}
+assert {r['Record ID'] for r in community if r['Community evidence']=='Context only'}=={'C14','C15','C16','C17','C20'}
+assert all(r['Source ID']=='S73' for r in community if r['Record ID'] in ('C01','C02'))
+assert not query("SELECT count(*) FROM pre_event WHERE id='S73' AND record='C02'")
 assert payload['files'] == list(manifest().values())
 assert [{label: str(row[k]) if row[k] is not None else '' for k,label in payload['columns'].items()}
         for row in payload['rows']] == catalog
-with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.5.zip') as archive:
+with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.6.zip') as archive:
     assert not archive.testzip()
     for entry in archive.namelist():
         relative = Path(entry).relative_to('battery-failure-atlas')
@@ -59,7 +78,7 @@ with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.5.zip') as archive:
         assert relative.name not in ('storage.csv','START_HERE.md','agv-coverage.csv','snapshot-codes.csv')
         assert not relative.name.endswith(('-positions.csv','.receipt.json','.xlsx','.pkl'))
         if relative.parts[0]=='data':
-            assert relative.name in ('raw-bms-windows.csv','catalog.csv','field-evidence.csv','files.csv','indexed-field-failures.csv','original-six.csv','projects.json','leads.json','atlas.sqlite')
+            assert relative.name in ('community.csv','raw-bms-windows.csv','catalog.csv','field-evidence.csv','files.csv','indexed-field-failures.csv','original-six.csv','projects.json','leads.json','atlas.sqlite')
         content = archive.read(entry)
         assert all((b'/' + prefix + b'/') not in content for prefix in (b'Volumes', b'Users'))
         assert content == (ROOT / relative).read_bytes()

@@ -63,12 +63,12 @@ header .title img{width:245px;max-width:100%;display:block}
 header .title p{margin:4px 0;color:var(--soft);font-size:14px;max-width:59ch}
 header .title h1{font-size:24px;letter-spacing:-.03em}
 #export{color:white;background:#123755}#export:hover{background:#305d6d}
-#rawGuide{margin:0 0 16px;padding:12px 16px;border-left:3px solid #d6402c;background:white;color:#314944}#guide{gap:7px}.controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+#rawGuide,#communityGuide{margin:0 0 16px;padding:12px 16px;border-left:3px solid #d6402c;background:white;color:#314944}#guide{gap:7px}.controls{grid-template-columns:repeat(4,minmax(0,1fr))}
 #q{grid-column:span 2}.evidence{color:#356862;font-weight:600}.Mixed{background:#e8ebee;color:#4f5765}
 @media(max-width:1020px){header .title{grid-template-columns:190px 1fr auto;gap:12px}.controls{grid-template-columns:repeat(3,minmax(0,1fr))}#q{grid-column:span 2}}
 @media(max-width:760px){header .title{grid-template-columns:1fr auto;gap:6px;padding:8px 0 16px}header .title img{width:190px}header .title div{grid-row:2;grid-column:1/-1}header .title h1{font-size:19px}#export{font-size:12px;padding:8px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}#q{grid-column:1/-1}#budget{grid-column:auto}.controls select{font-size:13px;padding:7px}}
 </style></head>
-<body><header><div class="wrap"><div class="title"><img src="__LOGO__" alt="BatFA · Battery Failure Atlas"><div><h1>Field evidence and controlled tests</h1><p>Find the affected component, check when it was observed and see which measurements are public. <span class="mono">v0.5</span></p></div><button id="export">↓　Export selection</button></div></div></header>
+<body><header><div class="wrap"><div class="title"><img src="__LOGO__" alt="BatFA · Battery Failure Atlas"><div><h1>Battery Failure Atlas</h1><p>Find the affected component, check when it was observed and see which measurements are public. <span class="mono">v0.6</span></p></div><button id="export">↓　Export selection</button></div></div></header>
 <main><div class="metrics" id="metrics" aria-label="Filter by setting or evidence"></div>
 <div class="controls">
 <input type="search" id="q" placeholder="Search reports, IDs or signals" aria-label="Search">
@@ -83,18 +83,19 @@ header .title h1{font-size:24px;letter-spacing:-.03em}
 <select id="rights" aria-label="Data terms"><option value="">All data terms</option><option value="by">CC BY 4.0</option><option value="cc0">CC0 with exceptions</option><option value="gov">NASA reports</option><option value="other">Other or unverified</option></select>
 <select id="budget" aria-label="File sizes"><option value="">All listed sizes</option><option value="small">Listed files ≤ 50 MiB</option><option value="medium">Listed files ≤ 500 MiB</option><option value="large">Listed files &gt; 500 MiB</option><option value="none">Size unknown</option></select>
 </div>
-<div id="guide"><button data-mode="raw">Raw BMS windows</button><button data-mode="before">Before event</button><button data-mode="repair">Before repair</button><button data-mode="battery">Battery faults</button><button data-mode="bess">Storage</button><button data-mode="dataset">Field datasets</button><button data-mode="sensor">Sensor signals</button><button data-mode="actuator">Actuator signals</button><button data-mode="damage">Damage</button><button data-mode="six">First six</button><button id="reset">Reset filters</button></div>
+<div id="guide"><button data-mode="raw">Raw BMS windows</button><button data-mode="community">Community cases</button><button data-mode="repairs">Repair follow-ups</button><button data-mode="before">Before event</button><button data-mode="repair">Before repair</button><button data-mode="battery">Battery faults</button><button data-mode="bess">Storage</button><button data-mode="dataset">Field datasets</button><button data-mode="sensor">Sensor signals</button><button data-mode="actuator">Actuator signals</button><button data-mode="damage">Damage</button><button data-mode="six">First six</button><button id="reset">Reset filters</button></div>
 <div class="bar"><output id="count" aria-live="polite"></output><span>Expand a finding to see evidence, files and sizes.</span></div>
-<div id="rawGuide" hidden><strong>Raw BMS windows</strong> · Measurements before a reported incident, temperature step, restart or switch transition. None of these windows identifies a failed sensor or actuator. Times follow each logger. Expand a row for direct downloads and limitations.</div>
+<div id="rawGuide" hidden><strong>Raw BMS windows</strong> · Measurements before a reported incident, alarm, extreme reading, restart or switch transition. None of these windows identifies a failed sensor or actuator. Times follow each logger. Expand a row for direct downloads and limitations.</div>
+<div id="communityGuide" hidden><strong>Community evidence</strong> · Follow the linked posts from the symptom to the reported outcome. Repairs are self-reported. Context-only entries include unresolved leads. A shared thread can cover different systems.</div>
 <div id="list"></div>
 <details class="sheet"><summary>What can I use for early warning?</summary>
-<p><strong>Before event</strong> includes published curves, signal changes, a controller restart and the AGV file described as pre-incident. The label does not guarantee a precise fault onset or a downloadable series. <strong>Before repair</strong> may show an existing fault. Unknown timing applies when no usable anchor was verified.</p>
+<p><strong>Before event</strong> includes published curves, alarms, voltage extremes, signal changes, a controller restart and the AGV file described as pre-incident. The label does not guarantee a precise fault onset or a downloadable series. <strong>Before repair</strong> may show an existing fault. Unknown timing applies when no usable anchor was verified.</p>
 <p><strong>S66</strong> records mixed charger-side flags. Cell faults and temperature-triggered interruptions are not individually distinguishable.</p>
 <p><strong>S26</strong> The full tables agree on 262 micro-short labels. The predefined CSV and JSON disagree at four positions. Select the file version before training.</p>
 <p><strong>S27</strong> The archive has 3,407 paired snapshots. Numeric codes remain unmapped. A snapshot ID cannot identify a vehicle.</p>
 <p><strong>S34</strong> The accident file has 2,506,116 rows. Each BMS ID has eight voltage columns. Inspect gaps and duplicate timestamps before resampling.</p></details>
 <details class="sheet"><summary>How to interpret cell counts and locations</summary>
-<p><strong>Indexed failure</strong> means a field source explicitly identifies a failed cell by its position. The location is valid within its device or report. Physical serial numbers and internal parallel topology are often missing. The main four cards show source counts, except the indexed card, which counts findings.</p>
+<p><strong>Indexed failure</strong> means a field source explicitly identifies a failed cell by its position. The location is valid within its device or report. Physical serial numbers and internal parallel topology are often missing. Community repairs rely on operator accounts. Context-only rows do not establish hardware failures. The main four cards show source counts, except the indexed card, which counts findings.</p>
 <p><strong>Indexed damage</strong> means direct evidence of damage to a numbered cell, with causality unresolved. <strong>Indexed channel</strong> includes voltage labels and measurements that may cover multiple physical cells. <strong>Unindexed cell</strong> means a specific cell was reported to have failed but its position was omitted. Probable origins are excluded from confirmed counts.</p>
 <p><strong>Battery</strong> includes cells, packs and passive connections. <strong>Sensor</strong> covers measurement electronics and sensing paths. <strong>Actuator</strong> covers contactors, power-switch states and heater controls. Test findings may differ from the final field cause. No sensor or actuator record contributes to cell totals. An unresolved cause, a model residual or ordinary capacity loss alone cannot establish a failed cell.</p>
 <p>Registry entries summarize selected reports. Investigations can include measured values without a public time series. The same vehicle or event can appear under multiple labels. Source counts overlap across filters. Data terms apply to the individual release. See the linked evidence before reuse.</p></details>
@@ -102,7 +103,7 @@ header .title h1{font-size:24px;letter-spacing:-.03em}
 <footer><span>Battery Failure Atlas · Offline edition</span><span>One row per finding · English CSV and SQLite</span></footer>
 </main><script>
 'use strict';
-const {rows,columns,leads,files}=__ATLAS_DATA__;
+const {rows,columns,leads,files,followups}=__ATLAS_DATA__;
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const unique=a=>new Set(a.map(r=>r.id)).size;
@@ -119,14 +120,14 @@ function within(id){
  return !v || (v==='none' ? n===0 : n>0 && (v==='large'?n>500:n<=(v==='small'?50:500)));
 }
 function resources(r){
- const group=assets(r.id).filter(f=>r.id==='S56'?f.path==='S56/'+r.record+'.json':r.id==='S57'?f.url===r.reference.split('#')[0]:true);
+ const group=assets(r.id).filter(f=>r.id==='S73'&&r.record==='C02'?!f.path.endsWith('/PV-525315.zip'):r.id==='S56'?f.path==='S56/'+r.record+'.json':r.id==='S57'?f.url===r.reference.split('#')[0]:true);
  if(!group.length)return '';
  return '<details class="files"><summary>Source files · '+group.length+' · '+formatSize(group.reduce((sum,f)=>sum+Number(f.bytes),0)/1048576)+'</summary><small>External links can start a download. Sizes cover listed files only. Check terms before use.</small><ol>'+
  group.map(f=>'<li>'+link(f.url,f.path.slice(4))+' '+formatSize(Number(f.bytes)/1048576)+'</li>').join('')+'</ol></details>';
 }
 const verified=r=>r.confirmed_cells!=null;
 const indexed=r=>r.group==='Field'&&r.locator==='Indexed failure';
-const metrics=[['','All sources','Datasets, registries & reports',unique(rows)],['Field','Field sources','Service & return inspections',unique(rows.filter(r=>r.group==='Field'))],['Induced','Lab sources','Controlled physical tests',unique(rows.filter(r=>r.group==='Induced'))],['known','Indexed failures','Field findings with cell IDs',rows.filter(indexed).length]];
+const metrics=[['','All sources','Source records across settings',unique(rows)],['Field','Field sources','In use, service & integration',unique(rows.filter(r=>r.group==='Field'))],['Induced','Lab sources','Controlled physical tests',unique(rows.filter(r=>r.group==='Induced'))],['known','Indexed failures','Field findings with cell IDs',rows.filter(indexed).length]];
 let scene='',filtered=[];
 for(const [k,label,desc,count] of metrics){
  const b=document.createElement('button');b.className='metric';b.dataset.c=k;
@@ -135,9 +136,9 @@ for(const [k,label,desc,count] of metrics){
 function link(url,label){return '<a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+esc(label)+' ↗</a>'}
 function item(r){
  const x=Object.fromEntries(Object.entries(r).map(([k,v])=>[k,esc(v)]));
- const links=(r.raw?link(r.raw,'Raw file · '+formatSize(Number(files.find(f=>f.url===r.raw).bytes)/1048576)):'')+link(r.url,'Source')+(r.url===r.reference?'':link(r.reference,'Evidence'));
+ const links=(r.raw?link(r.raw,'Raw file · '+formatSize(Number(files.find(f=>f.url===r.raw).bytes)/1048576)):'')+(r.tier?Object.entries(followups[r.record]).map(([label,url])=>link(url,label)).join(' '):link(r.url,'Source')+(r.url===r.reference?'':link(r.reference,'Evidence')));
  const cells=r.category!=='Battery'?'N/A':verified(r)?x.confirmed_cells:'Unknown';
- return '<details><summary class="grid"><div><strong>'+x.name+'</strong><small><span class="mono">'+x.id+'</span>'+x.kind+'</small><small>'+x.record+'</small><small class="evidence">'+x.access+' · '+x.window+'</small></div>'+
+ return '<details><summary class="grid"><div><strong>'+x.name+'</strong><small><span class="mono">'+x.id+'</span>'+x.kind+'</small><small>'+x.record+(r.tier?' · '+x.tier:'')+'</small><small class="evidence">'+x.access+' · '+x.window+'</small></div>'+
  '<div data-label="Finding"><span class="chip '+x.category+'">'+x.category+'</span><br>'+x.fault+'</div>'+
  '<div data-label="Location">'+x.location+'<small>'+x.locator+'</small></div><div data-label="Reported amount">'+x.report+'</div>'+
  '<div data-label="Documented cells" class="'+(verified(r)?'yes':'dim')+'">'+cells+'</div><i aria-hidden="true">＋</i></summary>'+
@@ -148,17 +149,19 @@ function render(){
  document.querySelectorAll('.metric').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===scene)));
  document.querySelector('[data-mode="bess"]').setAttribute('aria-pressed',String(scene==='storage'));
  document.querySelector('[data-mode="before"]').setAttribute('aria-pressed',String(scene==='before'));
+ $('communityGuide').hidden=!['community','repairs'].includes(scene);
+ for(const m of ['community','repairs'])document.querySelector('[data-mode="'+m+'"]').setAttribute('aria-pressed',String(scene===m));
  $('rawGuide').hidden=scene!=='raw';
  document.querySelector('[data-mode=raw]').setAttribute('aria-pressed',String(scene==='raw'));
  const words=$('q').value.trim().toLowerCase().split(/\s+/);
- filtered=rows.filter(r=>within(r.id)&&(!scene||(scene==='raw'?Boolean(r.raw):scene==='known'?indexed(r):scene==='before'?['Before event','Pre-incident file','Before signal change','Before restart'].includes(r.window):scene==='storage'?['S30','S47','S61','S63','S64','S65','S70'].includes(r.id):scene===r.group))&&
+ filtered=rows.filter(r=>within(r.id)&&(!scene||(scene==='community'?Boolean(r.tier):scene==='repairs'?r.tier==='Repair follow-up':scene==='raw'?Boolean(r.raw):scene==='known'?indexed(r):scene==='before'?['Before event','Pre-incident file','Before signal change','Before restart','Before alarm','Before voltage extreme'].includes(r.window):scene==='storage'?['S30','S47','S61','S63','S64','S65','S70','S73','S74','S75','S76','S79','S84','S85','S86','S88','S90'].includes(r.id):scene===r.group))&&
  (!$('type').value||split(r).includes($('type').value))&&['category','locator','kind','batch','access','window','phase'].every(k=>!$(k).value||r[k]===$(k).value)&&
- (!$('rights').value||terms(r)===$('rights').value)&&words.every(w=>Object.values(r).join(' ').toLowerCase().includes(w)));
+ (!$('rights').value||terms(r)===$('rights').value)&&words.every(w=>/^c[0-9]{2}$/.test(w)?r.record.toLowerCase()===w:/^s[0-9]{2}$/.test(w)?r.id.toLowerCase()===w:Object.values(r).join(' ').toLowerCase().includes(w)));
  $('count').textContent=unique(filtered)+' sources　/　'+filtered.length+' findings　/　'+filtered.filter(indexed).length+' indexed field failures';
  $('export').disabled=!filtered.length;
  const priority=['Indexed failure','Indexed damage','Indexed channel','Component','Unindexed cell','Probable origin','Reported unit','Group','Aggregate','Lab sample'];
  $('list').innerHTML=['Field','Induced'].map(g=>{
- const a=filtered.filter(r=>r.group===g).sort((a,b)=>priority.indexOf(a.locator)-priority.indexOf(b.locator));
+ const a=filtered.filter(r=>r.group===g).sort((a,b)=>['community','repairs'].includes(scene)?a.record.localeCompare(b.record):priority.indexOf(a.locator)-priority.indexOf(b.locator));
  return a.length?'<section class="'+(g==='Field'?'field':'lab')+'"><h2>'+(g==='Field'?'Field evidence':'Induced failures')+'<small>'+unique(a)+' sources · '+a.length+' findings</small></h2><div class="box"><div class="head grid"><span>Source / ID</span><span>Fault class / finding</span><span>Location</span><span>Reported amount</span><span>Documented cells</span></div>'+a.map(item).join('')+'</div></section>':'';
  }).join('')||'<p id="empty">No results. Try a broader search or reset the filters.</p>';
 }
@@ -168,7 +171,7 @@ function clearFilters(){controls.forEach(e=>e.value='');scene=''}
 $('reset').onclick=()=>{clearFilters();render()};
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{
  clearFilters();const m=b.dataset.mode;
- if(m==='before'||m==='raw')scene=m;
+ if(['before','raw','community','repairs'].includes(m))scene=m;
  if(m==='repair')$('window').value='Before repair';
  if(['battery','sensor','actuator'].includes(m)){scene='Field';$('category').value=m[0].toUpperCase()+m.slice(1)}
  if(m==='bess')scene='storage';
