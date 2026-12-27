@@ -13,3 +13,7 @@ Report mistakes with a source ID, row or event key and the evidence for the corr
 Preserve existing C-numbers. For a new case use the next unused C-number, the Community collection and a tier from [Methods](METHODS.md). Add named HTTPS links to the initial report, relevant attachment post and any follow-up. Specify whether the same operator and equipment can be traced through those posts. Keep unrelated accounts separate. State the time anchor and give a reproducible row or frame selection. Include conflicting observations. Remove personal identifiers, precise locations and private links.
 
 Only add a raw_path when a numeric file has been assessed, its digest is pinned and the observation has an identified time anchor. Update the release checks and evidence notes accordingly. Never commit extracted traces.
+
+## Keep the reader guides in sync
+
+Edit the corresponding table in the main [README](README.md) alongside each catalog change. Preserve the source and record label in the first column and the exact evidence link. Include a direct file link for raw windows in both the raw table and the component table. The build checks these entries and generates the [topic guides](FAULTS/) and compact CSVs from the six sections. Commit the regenerated files with your changes.

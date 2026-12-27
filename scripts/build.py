@@ -1,6 +1,7 @@
 """Rebuild the English atlas offline with Python 3.10+."""
 import csv, json, sqlite3, re
 from collect_field import manifest
+from guides import PAGES, publish
 if not __debug__:
     raise SystemExit("Run without -O to validate all records.")
 from pathlib import Path
@@ -116,14 +117,15 @@ page=(ROOT/'scripts/template.html').read_text(encoding='utf8').replace('__ATLAS_
 assert not re.search('[\u3400-\u9fff]',page)
 (ROOT/'index.html').write_text(page,encoding='utf8')
 print(len(projects),'sources,',len(rows),'observations,',len(leads),'screening decisions')
-release = [
-    'README.md', 'README.zh-CN.md', 'VERIFICATION.md', 'data/community.csv', 'scripts/audit_community.py', 'LICENSE', 'CONTRIBUTING.md', 'METHODS.md', '.gitignore',
+publish(rows, columns, files)
+release = PAGES + [
+    'README.md', 'data/README.md', 'scripts/guides.py', 'VERIFICATION.md', 'data/community.csv', 'scripts/audit_community.py', 'LICENSE', 'CONTRIBUTING.md', 'METHODS.md', '.gitignore',
     '.github/workflows/check.yml', 'index.html', 'scripts/build.py', 'scripts/check.py',
     'scripts/template.html', 'scripts/collect_field.py', 'scripts/inventory.py', 'scripts/audit_field.py', 'scripts/audit_windows.py', 'data/raw-bms-windows.csv',
     'data/projects.json', 'data/leads.json', 'data/atlas.sqlite', 'data/files.csv',
     'assets/batfa-mark.svg', 'assets/batfa.svg', 'assets/batfa.png',
     'data/field-evidence.csv', 'data/catalog.csv', 'data/indexed-field-failures.csv', 'data/original-six.csv'
 ]
-with ZipFile(ROOT/'Battery-Failure-Atlas-v0.6.zip','w',ZIP_DEFLATED) as z:
+with ZipFile(ROOT/'Battery-Failure-Atlas-v0.7.zip','w',ZIP_DEFLATED) as z:
     for name in release:
         z.write(ROOT/name,'battery-failure-atlas/'+name)

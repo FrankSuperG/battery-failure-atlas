@@ -1,5 +1,7 @@
 """Offline publication checks and negative tests of the transfer guards."""
 import csv
+import re
+from guides import PAGES, TOPICS, selected, section, validate_rows
 import json
 import sqlite3
 import subprocess
@@ -69,16 +71,52 @@ assert not query("SELECT count(*) FROM pre_event WHERE id='S73' AND record='C02'
 assert payload['files'] == list(manifest().values())
 assert [{label: str(row[k]) if row[k] is not None else '' for k,label in payload['columns'].items()}
         for row in payload['rows']] == catalog
-with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.6.zip') as archive:
+# Check the reader-facing tables, direct file links and navigation.
+readme = (ROOT / 'README.md').read_text(encoding='utf8')
+for slug, title, group in TOPICS:
+    subset = [r for r in payload['rows'] if selected(r, group)]
+    validate_rows(section(readme, title), subset, group)
+    topic = ROOT / 'FAULTS' / slug
+    guide = (topic / 'README.md').read_text(encoding='utf8')
+    validate_rows(guide, subset, group)
+    with (topic / 'index.csv').open(encoding='utf-8-sig') as f:
+        compact = list(csv.DictReader(f))
+    assert [(r['Source ID'],r['Record ID'],r['Evidence URL']) for r in compact] == [
+        (r['id'],r['record'],r['reference']) for r in subset]
+    assert f'[{len(subset)} ' in next(line for line in readme.splitlines() if f'(FAULTS/{slug}/)' in line)
+    if group == 'Raw':
+        sizes = {f['url']:f['bytes'] for f in payload['files']}
+        assert all(r['Bytes']==sizes[r['Raw window URL']] for r in compact)
+
+for name in ['README.md','data/README.md','CONTRIBUTING.md','METHODS.md','VERIFICATION.md',*PAGES]:
+    if not name.endswith('.md'):
+        continue
+    doc = ROOT / name
+    body = doc.read_text(encoding='utf8')
+    assert not re.search(r'[\u3400-\u9fff]', body), name
+    for target in re.findall(r'\]\(([^)]+)\)|(?:src|href)="([^"]+)"', body):
+        link = target[0] or target[1]
+        if link.startswith('https://'):
+            continue
+        path, _, anchor = link.partition('#')
+        dest = (doc.parent / path).resolve() if path else doc
+        assert dest.is_relative_to(ROOT) and dest.exists(), (name,link)
+        if anchor:
+            headings = re.findall(r'^#+ (.+)$',dest.read_text(encoding='utf8'),re.M)
+            assert anchor in {re.sub(r'[^\w -]', '', h.lower()).replace(' ','-') for h in headings}, (name,link)
+with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.7.zip') as archive:
     assert not archive.testzip()
     for entry in archive.namelist():
         relative = Path(entry).relative_to('battery-failure-atlas')
-        assert relative.parts[0] in ('data','scripts','.github','assets') or len(relative.parts)==1
+        if relative.parts[0] == 'FAULTS':
+            assert relative.as_posix() in PAGES
+        else:
+            assert relative.parts[0] in ('data','scripts','.github','assets') or len(relative.parts)==1
         assert relative.suffix not in ('.rar','.zip','.pdf','.partial')
         assert relative.name not in ('storage.csv','START_HERE.md','agv-coverage.csv','snapshot-codes.csv')
         assert not relative.name.endswith(('-positions.csv','.receipt.json','.xlsx','.pkl'))
         if relative.parts[0]=='data':
-            assert relative.name in ('community.csv','raw-bms-windows.csv','catalog.csv','field-evidence.csv','files.csv','indexed-field-failures.csv','original-six.csv','projects.json','leads.json','atlas.sqlite')
+            assert relative.name in ('README.md','community.csv','raw-bms-windows.csv','catalog.csv','field-evidence.csv','files.csv','indexed-field-failures.csv','original-six.csv','projects.json','leads.json','atlas.sqlite')
         content = archive.read(entry)
         assert all((b'/' + prefix + b'/') not in content for prefix in (b'Volumes', b'Users'))
         assert content == (ROOT / relative).read_bytes()

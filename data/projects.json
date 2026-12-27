@@ -1381,7 +1381,7 @@
     "group": "Field",
     "batch": "Field update",
     "kind": "Registry",
-    "scope": "Two campaigns in NHTSA recalls and complaints. Counts refer to distinct reporting systems.",
+    "scope": "Five NHTSA recall records and one recall query. Complaint and manufacturer event counts can overlap.",
     "signals": "Campaign documents, manufacturer chronology and ODI complaint IDs",
     "url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
     "license": "Public federal data. Check original manufacturer document terms.",

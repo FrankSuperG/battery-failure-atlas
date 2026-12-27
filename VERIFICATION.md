@@ -1,4 +1,8 @@
-# Verification record · v0.6
+# Verification record · v0.7
+
+The v0.7 guide reorganizes the v0.6 evidence without adding cases. Each section is checked against its catalog subset by source, record and evidence link. Raw-file rows also require the corresponding download URL. These checks cover indexing and do not independently confirm physical diagnoses.
+
+## Source review from v0.6
 
 Reviewed 27 December 2026. This is a targeted review of source provenance, internal consistency and selected numerical claims. No equipment was physically inspected by the project. A matching file digest establishes byte identity. A diagnosis still needs independent evidence.
 
