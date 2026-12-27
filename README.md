@@ -14,60 +14,53 @@
   <img alt="93 findings" src="https://img.shields.io/badge/findings-93-2b6cb0" />
 </p>
 
-**Battery Failure Atlas (BatFA)** is a curated guide to **battery management system (BMS) logs, component failures and repair outcomes**. It covers electric vehicles, stationary storage, industrial equipment, medical devices and aerospace systems. Each entry below gives the affected part, the available measurements and the evidence behind the diagnosis.
+**Battery Failure Atlas (BatFA)** is a searchable index of **battery failure data and diagnostic case studies**. Researchers and engineers can find raw battery management system (BMS) logs, compare field failures with controlled experiments, and check which diagnoses were supported by inspection or repair. Each entry links to the original source.
 
-[Raw downloads](#raw-bms-downloads) · [Sensors](#sensors-and-measurement-circuits) · [Actuators](#actuators-and-switching) · [Batteries](#cells-modules-and-connections) · [Charging](#charging-station-faults) · [Lab tests](#laboratory-failure-tests) · [Full CSV](data/catalog.csv)
+**Why did the BMS report a low voltage on one cell?** Compare [cell voltage histories](#overvoltage-imbalance-and-thermal-precursors), [busbar inspections](#repairs-and-connection-faults) and [sensor checks](#voltage-acquisition-and-false-imbalance) to see how a weak cell, a poor connection or a measurement error can produce similar readings.
+
+## What This Atlas Provides
+
+Version 0.8 covers **93 findings from 57 sources**. Of these, 81 describe field operation, service or system integration in vehicles, stationary storage, industrial equipment, medical devices and aerospace systems. The other 12 cover controlled laboratory tests.
+
+| Browse by fault | Examples | Topic guide and CSV |
+|---|---|---|
+| [Cells, modules and connections](#cells-modules-and-connections) | Internal shorts, self-discharge, voltage imbalance, loose terminals, busbar faults and thermal runaway | [49 findings](FAULTS/04-cells-and-connections/) |
+| [Sensors and measurement circuits](#sensors-and-measurement-circuits) | False imbalance alarms, thermistor faults, voltage acquisition errors and lost communication | [16 findings](FAULTS/02-sensors/) |
+| [Actuators and switching](#actuators-and-switching) | Stuck contactors, damaged coils, blocked precharge, power loss and heater control faults | [15 findings](FAULTS/03-actuators/) |
+| [Charging station faults](#charging-station-faults) | Interrupted charging, connector temperatures and protection events | [1 finding](FAULTS/05-charging/) |
+| [Laboratory failure tests](#laboratory-failure-tests) | Penetration, soft shorts, overcharge, heating, propagation, venting and particle ejection | [12 findings](FAULTS/06-lab-tests/) |
+
+**Looking for data to analyze?** Start with [6 downloadable BMS recordings](FAULTS/01-raw-bms/) with samples before a reported incident, an alarm, a voltage extreme, a temperature change, a restart or a switching event. The [download table](#raw-bms-downloads) lists signals, file sizes and time coverage. For studies of repair and diagnosis, browse [20 community cases](data/community.csv) or [13 findings with a failed cell position](data/indexed-field-failures.csv). These selections overlap.
+
+[Full catalog](data/catalog.csv) · [Filter by timing and repair evidence](data/evidence-filter.csv) · [How to read the tables](#screen-by-evidence) · [Offline search](#faq)
+
+## Choose a Dataset
+
+| Research goal | Start with | Why |
+|---|---|---|
+| Study voltage changes before an alarm | [BYD HVS · C01](#raw-bms-downloads) | Compare four voltage peaks with four event records on the same numbered channel. |
+| Separate a sensing fault from cell imbalance | [U22 and CMU12](#voltage-acquisition-and-false-imbalance) | Compare the BMS indication with circuit inputs, outputs or a direct meter reading. |
+| Decode contactor operation | [BMW i3 and BYD Dolphin](#contactor-feedback-and-precharge-logs) | One capture spans a restart with gaps. The other shows adjacent frames across a feedback change. |
+| Study faults identified during maintenance | [E-bike and STABL](#repairs-and-connection-faults) | Compare a parallel group replacement with two inspected busbar repairs. |
+| Train with position labels | [Xie and DeFault](#cell-labels-and-fleet-data) | Xie uses device and position keys. DeFault supplies short windows with column labels. |
+| Investigate thermal propagation | [Field precursors](#overvoltage-imbalance-and-thermal-precursors) and [laboratory tests](#heating-venting-and-propagation) | Compare operating histories with known experimental triggers. |
 
 ## Screen by Evidence
 
-**Looking for both a pre-failure trace and a repair-confirmed cause? No entry currently meets both criteria.** The closest matches are below. Timing links start downloads. For a smaller overview, [filter all 93 findings in one CSV](data/evidence-filter.csv).
+Two columns help you decide whether a record fits your study. **Raw BMS window** tells you when recording took place. **Repair cause** tells you what inspection and repair established. Click a timing label to download the file from its provider.
 
 | System | Raw BMS window | Repair cause | What you can establish |
 |---|---|---|---|
-| [AGV accident](#raw-bms-downloads) · 296 MB | **[Pre-incident](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1)** | — | The source describes data before thermal runaway. The exact onset and initiating cell are unknown. |
+| [Automated guided vehicle (AGV) accident](#raw-bms-downloads) · 296 MB | **[Pre-incident](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1)** | — | The source describes data before thermal runaway. The exact onset and initiating cell are unknown. |
 | [STABL storage](#repairs-and-connection-faults) · 19.5 MB | [Pre-repair](https://zenodo.org/records/22281621/files/martincornejo%2FBatteryRecursiveGPs.jl-v0.1.0.zip?download=1) | **Confirmed** | Field inspection traced two anomalies to busbar contacts. Both were fixed. The recording already shows the anomalies. |
 | [BMW i3 · C04](#repairs-and-connection-faults) | — | **Owner** | Blown high-voltage fuse. The short CAN logs start during the symptom. |
 | [i-MiEV · C12](#repairs-and-connection-faults) | — | **Owner** | Loose nut at terminal 53. The owner reported recovery and provided spot readings. |
 
 - **Raw BMS window** gives the timing of a downloadable recording. **Pre-incident** (1) precedes a reported failure. **Pre-event** (5) precedes an alarm, extreme, signal change or restart. **Pre-repair** (2) may already contain the fault.
 - **Repair cause** distinguishes **Confirmed** (1 documented inspection and targeted repair), **Owner** (2 self-reported physical findings with recovery) and **Action** (19 interventions that do not isolate the cause by repair alone). A bench diagnosis can still identify a component.
-- **—** means the required evidence was not verified. **N/A** marks controlled tests. Counts refer to findings. The six raw-window rows also appear in their component sections.
+- **—** means the required evidence was not verified. **N/A** marks controlled tests. Counts refer to findings. A single system may have several findings.
 
-**Scope and access.** This repository contains the index, documentation, code and artwork. Data remain with the providers. Some sites restrict automated access. Review [source terms](NOTICE.md) before reuse. These research records do not provide repair instructions.
-
-## What This Atlas Provides
-
-| Browse by fault | What you will find | Files |
-|---|---|---|
-| [Raw BMS downloads](#raw-bms-downloads) | Voltage peaks, temperature steps, a pre-incident recording, precharge lockout and contactor feedback | [6 downloads](FAULTS/01-raw-bms/) |
-| [Sensors and measurement circuits](#sensors-and-measurement-circuits) | Voltage sensing ICs, thermistors, current diagnostics, acquisition boards, wiring and communication faults | [16 findings](FAULTS/02-sensors/) |
-| [Actuators and switching](#actuators-and-switching) | Contactors, coils, precharge, charge switches, power loss and heater control | [15 findings](FAULTS/03-actuators/) |
-| [Cells, modules and connections](#cells-modules-and-connections) | Internal shorts, self-discharge, imbalance, loose terminals, fuses, busbars, venting and thermal runaway | [49 findings](FAULTS/04-cells-and-connections/) |
-| [Charging station faults](#charging-station-faults) | Charging interruptions, connector temperatures and mixed protection labels | [1 finding](FAULTS/05-charging/) |
-| [Laboratory failure tests](#laboratory-failure-tests) | Penetration, soft shorts, overcharge, heating, propagation, venting and particles | [12 findings](FAULTS/06-lab-tests/) |
-
-## Choose a Dataset
-
-| Research goal | Start with | Why |
-|---|---|---|
-| Detect an approaching overvoltage alarm | [BYD HVS · C01](#raw-bms-downloads) | Compare four voltage peaks with four event records on the same numbered channel. |
-| Separate a sensing fault from cell imbalance | [U22 and CMU12](#voltage-acquisition-and-false-imbalance) | Compare the BMS indication with circuit inputs, outputs or a direct meter reading. |
-| Decode contactor operation | [BMW i3 and BYD Dolphin](#contactor-feedback-and-precharge-logs) | One capture spans a restart with gaps. The other shows adjacent frames across a feedback change. |
-| Find a maintenance intervention | [E-bike and STABL](#repairs-and-connection-faults) | Compare a parallel group replacement with two inspected busbar repairs. |
-| Train with position labels | [Xie and DeFault](#cell-labels-and-fleet-data) | Xie uses device and position keys. DeFault supplies short windows with column labels. |
-| Investigate thermal propagation | [Field precursors](#overvoltage-imbalance-and-thermal-precursors) and [laboratory tests](#heating-venting-and-propagation) | Compare operating histories with known experimental triggers. |
-
-## Current Snapshot
-
-**v0.8** covers 45 field, service and integration sources with 81 findings, plus 12 laboratory sources with 12 findings. Multiple findings can concern one device. The views below overlap.
-
-| View | Coverage | What it counts |
-|---|---|---|
-| [Raw BMS windows](data/raw-bms-windows.csv) | 6 files | Numeric data before a specified event or change, including two integration tests. |
-| [Community cases](data/community.csv) | 20 entries | Five log reviews, ten repair follow-ups and five context-only leads. Some log reviews also include repairs. |
-| [Numbered cell failures](data/indexed-field-failures.csv) | 13 findings | The original source explicitly identifies a failed position. Its number is local to the device. |
-
-> **Evidence gap.** No case yet combines a continuous in-service recording before failure, a uniquely identified sensor or actuator and a repair confirming the root cause on that same system. For example, S72 records a feedback transition, C09 gives a resistance measurement and S57 documents coil defects on other equipment.
+**Timing matters for prediction.** The AGV file covers operation before a reported incident, but the initiating fault is unknown. The STABL study identifies two faulty busbar contacts, but both anomalies are already visible in the recording. No case in this release combines a verified pre-failure trace with a repair-confirmed cause on the same system.
 
 **How to read the index.** S-numbers identify sources. C01–C20 identify community accounts. Other keys identify reports, vehicles or tests. Follow the links in the first column to the original evidence. A *listed* series has a public description but its contents were not checked. A *plot* or *summary* means no corresponding numeric trace was verified. Owner repairs are self-reported.
 
@@ -283,6 +276,8 @@ Use controlled tests to study a known trigger or a measured physical response. T
 **Can I estimate failure rates?** These are selected cases with overlapping sources, different reporting units and no common population denominator. Counts describe the catalog only.
 
 ## Repository Structure
+
+**Scope and access.** This repository contains the index, documentation, code and artwork. Data remain with the providers. Some sites restrict automated access. Review [source terms](NOTICE.md) before reuse. These research records do not provide repair instructions.
 
 | Path | Contents |
 |---|---|
