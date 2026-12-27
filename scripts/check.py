@@ -106,7 +106,7 @@ for slug, title, group in TOPICS:
         sizes = {f['url']:f['bytes'] for f in payload['files']}
         assert all(r['Bytes']==sizes[r['Raw window URL']] for r in compact)
 
-for name in ['README.md','data/README.md','CONTRIBUTING.md','METHODS.md','VERIFICATION.md',*PAGES]:
+for name in ['README.md','data/README.md','NOTICE.md','CONTRIBUTING.md','METHODS.md','VERIFICATION.md',*PAGES]:
     if not name.endswith('.md'):
         continue
     doc = ROOT / name
@@ -124,6 +124,10 @@ for name in ['README.md','data/README.md','CONTRIBUTING.md','METHODS.md','VERIFI
             assert anchor in {re.sub(r'[^\w -]', '', h.lower()).replace(' ','-') for h in headings}, (name,link)
 with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.8.zip') as archive:
     assert not archive.testzip()
+    released = {str(Path(x).relative_to('battery-failure-atlas')) for x in archive.namelist()}
+    if (ROOT/'.git').exists():
+        tracked = set(subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().split('\0')) - {''}
+        assert released == tracked, f'Review tracked paths and release manifest: {released ^ tracked}'
     for entry in archive.namelist():
         relative = Path(entry).relative_to('battery-failure-atlas')
         if relative.parts[0] == 'FAULTS':

@@ -19,3 +19,16 @@ inventory*.csv
 **/*-positions.csv
 **/snapshot-codes.csv
 **/agv-coverage.csv
+
+# Private review materials and working copies
+/local-audit/
+/storage.csv
+/download-plan.csv
+/START_HERE.md
+*.bundle
+*.trc
+*.log
+.env
+.env.*
+*.pem
+*.key

@@ -33,6 +33,8 @@
 - **Repair cause** distinguishes **Confirmed** (1 documented inspection and targeted repair), **Owner** (2 self-reported physical findings with recovery) and **Action** (19 interventions that do not isolate the cause by repair alone). A bench diagnosis can still identify a component.
 - **—** means the required evidence was not verified. **N/A** marks controlled tests. Counts refer to findings. The six raw-window rows also appear in their component sections.
 
+**Scope and access.** This repository contains the index, documentation, code and artwork. Data remain with the providers. Some sites restrict automated access. Review [source terms](NOTICE.md) before reuse. These research records do not provide repair instructions.
+
 ## What This Atlas Provides
 
 | Browse by fault | What you will find | Files |
@@ -318,4 +320,4 @@ For the contactor logs, select S71 and S72, then run `python3 scripts/audit_wind
 
 Cite the original source and version first. For the index, cite *Feng Guo, Battery Failure Atlas (BatFA), v0.8*, the Git commit and the source or case IDs used.
 
-Original code and documentation use the [MIT license](LICENSE). Original catalog descriptions and compilation use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where rights are held. External measurements, reports and attachments remain with their providers and retain their own terms.
+See [licensing and source attribution](NOTICE.md) for reuse guidance. Original code and documentation use the [MIT license](LICENSE). Original catalog descriptions and compilation use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where rights are held. External measurements, reports and attachments remain with their providers and retain their own terms.

@@ -13,6 +13,7 @@ from collections import Counter
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
+from collect_field import manifest, verify
 
 
 @contextmanager
@@ -183,6 +184,14 @@ if __name__ == '__main__':
     if args.out.resolve().is_relative_to(project):
         parser.error('Choose an output folder outside the public index')
     args.out.mkdir(exist_ok=True, parents=True)
+    files = manifest()
+    inputs = {
+        'S26': ('S26/DataForPub.rar', 'S26/author-code.rar'),
+        'S27': ('S27/Data & Code.rar',),
+        'S34': ('S34/Accident_AGV_Battery_Raw_Dataset.csv',),
+    }
     for code, fn in [('S26', positions), ('S27', snapshots), ('S34', coverage)]:
         if args.only in (None, code):
+            for name in inputs[code]:
+                verify(args.archive / name, files[name])
             fn(args.archive.resolve(), args.out)

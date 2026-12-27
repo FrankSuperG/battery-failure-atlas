@@ -1,5 +1,11 @@
 # Verification record · v0.8
 
+## Release checks
+
+A follow-up check on 27 December 2026 covered all eight raw timing links, including the two pre-repair archives. All eight served partial content over HTTPS. Of 175 source, evidence, follow-up and screening URLs, 156 returned 200 or 206, two returned 202, 14 returned 403 and three returned 503. Fragment variants were counted separately. The limited requests checked server responses only. They do not prove that the linked content is complete, unchanged or reusable.
+
+The local inventory check verified 69 complete files against expected sizes, digests and receipts. The S34, S71, S72, S73, S76 and S90 numerical summaries reproduced the prior results. The release check compares the files tracked in Git against the package manifest. The source archives and per-device extracts stay outside both.
+
 ## Timing and repair review
 
 The [screening table](data/evidence-filter.csv) has one row per finding. All eight linked downloads have a reviewed file size and SHA-256 in the manifest. The six event windows and two pre-repair archives serve different purposes. S47 is a listing and C04 captures an existing symptom. Neither qualifies as verified pre-failure data.
