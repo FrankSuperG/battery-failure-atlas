@@ -10,6 +10,24 @@ One row describes a finding. A source may represent several findings, and differ
 - Null documented-cell counts mean insufficient evidence or an inapplicable unit. Quantities may refer to laboratory samples, affected assets, voltage readings or files. Filters overlap. The original six are retained for continuity.
 - Each source has a persistent ID. Use the source ID, record and finding together. Database row numbers are build-local. Review [openFDA terms](https://open.fda.gov/terms/) before using registry data. No individual narratives are bundled.
 
+## Screening by raw timing and repair outcome
+
+Use [the compact filter](data/evidence-filter.csv) or the SQLite columns `bms`, `repair` and `bms_url` in the catalog view. The two axes are assessed separately for each finding. Keep the event, device and time window together.
+
+| Raw BMS timing | Inclusion rule |
+|---|---|
+| Pre-incident | The source describes an operational recording before a reported failure. The onset time and condition of the earliest sample can remain unknown. |
+| Pre-event | The reviewed file precedes an identified alarm, signal change, restart or voltage extreme. The event has no verified physical failure time. |
+| Pre-repair | Measured BMS channels are available before corrective work. A fault may already be visible. The archive may also include later measurements. |
+
+| Repair cause | Inclusion rule |
+|---|---|
+| Confirmed | A technical source links a specific physical defect to the observed behavior by inspection and reports repair of that defect on the same equipment. This establishes the proximate fault only. |
+| Owner | An operator reports a specific physical finding, corrective work and recovery on the same equipment. The attribution is self-reported. |
+| Action | A replacement, adjustment, bypass or repair is reported. The intervention alone leaves the specific defect unresolved or several changes occurred together. Separate inspection evidence may identify the cause. |
+
+A dash in the guide corresponds to **Not verified** in exports. A listing, plot, snapshot, log during symptoms, unrelated trace or missing time reference cannot establish a qualifying pre-event window. A service recommendation, recall remedy, diagnosis or teardown alone cannot establish completed repair. **N/A** excludes controlled tests from both field questions. Use the complete evidence notes to distinguish a lack of relevant evidence from an unverified outcome.
+
 ## Public evidence and timing
 
 Use the combination of source, record and reported fault. Identical record IDs within a paper can identify different phenomena in one trace. Public evidence refers to the linked material, not the contents of the Git repository.

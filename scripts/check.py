@@ -9,6 +9,7 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+from collections import Counter
 from collect_field import ROOT, manifest, verify
 
 if not __debug__:
@@ -71,6 +72,21 @@ assert not query("SELECT count(*) FROM pre_event WHERE id='S73' AND record='C02'
 assert payload['files'] == list(manifest().values())
 assert [{label: str(row[k]) if row[k] is not None else '' for k,label in payload['columns'].items()}
         for row in payload['rows']] == catalog
+# The pre-incident, pre-event and pre-repair cohorts use distinct time anchors.
+quick = table('evidence-filter.csv')
+keys = list(quick[0])
+assert Counter(tuple(r[k] for k in keys) for r in quick) == Counter(tuple(r[k] for k in keys) for r in catalog)
+assert dict(db.execute('SELECT bms,count(*) FROM catalog GROUP BY bms')) == {
+    'Pre-incident':1,'Pre-event':5,'Pre-repair':2,'Not verified':73,'N/A':12}
+assert dict(db.execute('SELECT repair,count(*) FROM catalog GROUP BY repair')) == {
+    'Confirmed':1,'Owner':2,'Action':19,'Not verified':59,'N/A':12}
+assert db.execute("SELECT id,record FROM catalog WHERE bms='Pre-incident'").fetchall()==[('S34','Accident AGV')]
+assert db.execute("SELECT id,bms FROM catalog WHERE repair='Confirmed'").fetchall()==[('S30','Pre-repair')]
+assert set(db.execute("SELECT record FROM catalog WHERE repair='Owner'"))=={('C04',),('C12',)}
+assert not query("SELECT count(*) FROM catalog WHERE bms='Pre-incident' AND repair IN ('Confirmed','Owner')")
+assert not query("SELECT count(*) FROM catalog WHERE (scenario='Induced') != (bms='N/A' AND repair='N/A')")
+assert not query("SELECT count(*) FROM catalog WHERE bms_url!='' AND NOT EXISTS (SELECT 1 FROM files WHERE source_id=catalog.id AND url=bms_url AND snapshot_sha256!='')")
+assert Counter((r['Source ID'],r['Record ID'],r['Raw BMS timing'],r['Repair cause'],r['Raw BMS download']) for r in quick) == Counter(db.execute('SELECT id,record,bms,repair,bms_url FROM catalog'))
 # Check the reader-facing tables, direct file links and navigation.
 readme = (ROOT / 'README.md').read_text(encoding='utf8')
 for slug, title, group in TOPICS:
@@ -84,6 +100,8 @@ for slug, title, group in TOPICS:
     assert [(r['Source ID'],r['Record ID'],r['Evidence URL']) for r in compact] == [
         (r['id'],r['record'],r['reference']) for r in subset]
     assert f'[{len(subset)} ' in next(line for line in readme.splitlines() if f'(FAULTS/{slug}/)' in line)
+    assert [(r['Raw BMS timing'],r['Repair cause']) for r in compact] == [
+        (r['bms'],r['repair']) for r in subset]
     if group == 'Raw':
         sizes = {f['url']:f['bytes'] for f in payload['files']}
         assert all(r['Bytes']==sizes[r['Raw window URL']] for r in compact)
@@ -104,7 +122,7 @@ for name in ['README.md','data/README.md','CONTRIBUTING.md','METHODS.md','VERIFI
         if anchor:
             headings = re.findall(r'^#+ (.+)$',dest.read_text(encoding='utf8'),re.M)
             assert anchor in {re.sub(r'[^\w -]', '', h.lower()).replace(' ','-') for h in headings}, (name,link)
-with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.7.zip') as archive:
+with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.8.zip') as archive:
     assert not archive.testzip()
     for entry in archive.namelist():
         relative = Path(entry).relative_to('battery-failure-atlas')
@@ -116,7 +134,7 @@ with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.7.zip') as archive:
         assert relative.name not in ('storage.csv','START_HERE.md','agv-coverage.csv','snapshot-codes.csv')
         assert not relative.name.endswith(('-positions.csv','.receipt.json','.xlsx','.pkl'))
         if relative.parts[0]=='data':
-            assert relative.name in ('README.md','community.csv','raw-bms-windows.csv','catalog.csv','field-evidence.csv','files.csv','indexed-field-failures.csv','original-six.csv','projects.json','leads.json','atlas.sqlite')
+            assert relative.name in ('README.md','evidence-filter.csv','community.csv','raw-bms-windows.csv','catalog.csv','field-evidence.csv','files.csv','indexed-field-failures.csv','original-six.csv','projects.json','leads.json','atlas.sqlite')
         content = archive.read(entry)
         assert all((b'/' + prefix + b'/') not in content for prefix in (b'Volumes', b'Users'))
         assert content == (ROOT / relative).read_bytes()

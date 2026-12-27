@@ -4,6 +4,7 @@
 
 | I need | Open |
 |---|---|
+| Raw BMS timing and repair confirmation side by side | [Evidence filter](evidence-filter.csv) · [Column key](../README.md#screen-by-evidence) |
 | A direct link and file size for a pre-event recording | [Six BMS files](../FAULTS/01-raw-bms/index.csv) |
 | The full description of each pre-event recording | [Raw BMS windows](raw-bms-windows.csv) |
 | Findings from a specific component | [Sensors](../FAULTS/02-sensors/index.csv) · [Actuators](../FAULTS/03-actuators/index.csv) · [Cells and connections](../FAULTS/04-cells-and-connections/index.csv) |

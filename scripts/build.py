@@ -14,7 +14,8 @@ columns=dict(id='Source ID',name='Source',group='Setting',kind='Evidence format'
  category='Fault class',access='Public evidence',window='Time coverage',phase='Operating context',record='Record ID',locator='Identification',location='Location',level='System or level',
  tags='Failure modes',fault='Reported fault',scope='Scope',report='Reported amount',quantity='Quantity',unit='Unit',
  confirmed_cells='Documented cells',signals='Measurements',note='Interpretation',license='Data terms',
- evidence='Evidence basis',url='Source URL',reference='Evidence URL',raw='Raw window URL',tier='Community evidence',links='Follow-up links')
+ evidence='Evidence basis',url='Source URL',reference='Evidence URL',raw='Raw window URL',tier='Community evidence',links='Follow-up links',
+ bms='Raw BMS timing',repair='Repair cause',bms_url='Raw BMS download')
 assert len(projects)==len({p['id'] for p in projects})==len({p['url'] for p in projects})
 assert {p['id'] for p in projects if p['batch']=='Original six'}=={'S01','S15','S26','S27','S31','S35'}
 rows=[]
@@ -29,14 +30,15 @@ CREATE TABLE projects(id TEXT PRIMARY KEY,name TEXT,scenario TEXT,kind TEXT,batc
 CREATE TABLE observations(oid INTEGER PRIMARY KEY,project_id TEXT REFERENCES projects,
     category TEXT CHECK(category IN ('Battery','Sensor','Actuator','Mixed')),access TEXT NOT NULL,coverage TEXT NOT NULL,phase TEXT NOT NULL,record TEXT,locator TEXT,
     location TEXT,level TEXT,reference TEXT,fault TEXT,report TEXT,quantity INTEGER,unit TEXT,
-    confirmed_cells INTEGER CHECK(confirmed_cells>0),note TEXT,UNIQUE(project_id,record,fault));
+    confirmed_cells INTEGER CHECK(confirmed_cells>0),note TEXT,
+    bms TEXT NOT NULL,repair TEXT NOT NULL,bms_url TEXT NOT NULL,UNIQUE(project_id,record,fault));
 CREATE TABLE community(oid INTEGER PRIMARY KEY REFERENCES observations, case_id TEXT UNIQUE NOT NULL,
     tier TEXT NOT NULL CHECK(tier IN ('Log review','Repair follow-up','Context only')));
 CREATE TABLE evidence_links(oid INTEGER REFERENCES community, label TEXT, url TEXT, PRIMARY KEY(oid,label));
 CREATE TABLE tags(oid INTEGER REFERENCES observations,tag TEXT,PRIMARY KEY(oid,tag));
 CREATE TABLE leads(status TEXT,name TEXT,note TEXT,url TEXT PRIMARY KEY);
 CREATE VIEW catalog AS SELECT p.*,o.oid,o.category,o.access,o.coverage,o.phase,o.record,o.locator,o.location,o.level,o.reference,
-    o.fault,o.report,o.quantity,o.unit,o.confirmed_cells,o.note FROM projects p JOIN observations o ON p.id=o.project_id;
+    o.fault,o.report,o.quantity,o.unit,o.confirmed_cells,o.note,o.bms,o.repair,o.bms_url FROM projects p JOIN observations o ON p.id=o.project_id;
 CREATE VIEW field_evidence AS SELECT * FROM catalog WHERE scenario='Field';
 CREATE TABLE window_files(oid INTEGER PRIMARY KEY REFERENCES observations, path TEXT REFERENCES files);
 CREATE VIEW raw_bms_windows AS SELECT c.*, f.path, f.url AS raw_url, f.bytes FROM field_evidence c JOIN window_files USING(oid) JOIN files f USING(path);
@@ -64,6 +66,19 @@ for p in projects:
             assert source['path'].startswith(p['id']+'/') and p['group']=='Field'
             assert source['snapshot_sha256'] and o['window'] in ('Pre-incident file','Before signal change','Before restart','Before alarm','Before voltage extreme')
             r['raw']=source['url']
+        fallback = 'N/A' if p['group']=='Induced' else 'Not verified'
+        r['repair'] = o.get('repair', fallback)
+        assert r['repair'] in (fallback,'Confirmed','Owner','Action')
+        if r['repair']=='Owner':
+            assert links and r['tier']!='Context only'
+        r['bms'], r['bms_url'] = fallback, r['raw']
+        if r['raw']:
+            r['bms'] = 'Pre-incident' if r['window']=='Pre-incident file' else 'Pre-event'
+        if 'pre_repair_path' in o:
+            source = files[o['pre_repair_path']]
+            assert not r['raw'] and r['window']=='Before repair' and source['snapshot_sha256']
+            assert source['path'].startswith(p['id']+'/') and p['group']=='Field'
+            r['bms'], r['bms_url'] = 'Pre-repair', source['url']
         assert o['access'] and o['window'] and o['phase']
         assert (o['window']=='During test')==(p['group']=='Induced')
         assert bool(o['unit'])==(o['quantity'] is not None)
@@ -73,7 +88,7 @@ for p in projects:
             assert o['category']=='Battery' and 0<o['confirmed_cells']<=o['quantity']
             assert o['locator'] in ('Lab sample','Indexed failure','Indexed damage','Unindexed cell')
         if o['locator']=='Indexed failure':assert o['confirmed_cells'] and o['record'] and p['group']=='Field' and r['location']
-        oid=db.execute('INSERT INTO observations VALUES(NULL,:id,:category,:access,:window,:phase,:record,:locator,:location,:level,:reference,:fault,:report,:quantity,:unit,:confirmed_cells,:note)',r).lastrowid
+        oid=db.execute('INSERT INTO observations VALUES(NULL,:id,:category,:access,:window,:phase,:record,:locator,:location,:level,:reference,:fault,:report,:quantity,:unit,:confirmed_cells,:note,:bms,:repair,:bms_url)',r).lastrowid
         if links:
             assert re.fullmatch('C[0-9]{2,}',o['record']) and all(url.startswith('https://') for url in links.values())
             db.execute('INSERT INTO community VALUES (?,?,?)',(oid,o['record'],o['tier']))
@@ -102,6 +117,14 @@ def export(name,selected):
         writer.writerow(columns.values())
         writer.writerows(row.values() for row in selected)
 export('catalog.csv',rows)
+filter_keys = ('id','record','bms','repair','category','name','fault','bms_url','reference','note')
+timings = ('Pre-incident', 'Pre-repair', 'Pre-event', 'Not verified', 'N/A')
+causes = ('Confirmed', 'Owner', 'Action', 'Not verified', 'N/A')
+with (DATA/'evidence-filter.csv').open('w',encoding='utf-8-sig',newline='') as f:
+    writer = csv.writer(f,lineterminator='\n')
+    writer.writerow([columns[k] for k in filter_keys])
+    for row in sorted(rows,key=lambda r:(timings.index(r['bms']),causes.index(r['repair']),r['id'])):
+        writer.writerow([row[k] for k in filter_keys])
 community=sorted([r for r in rows if r['tier']],key=lambda r:r['record'])
 export('community.csv',community)
 export('raw-bms-windows.csv',[r for r in rows if r['raw']])
@@ -124,8 +147,8 @@ release = PAGES + [
     'scripts/template.html', 'scripts/collect_field.py', 'scripts/inventory.py', 'scripts/audit_field.py', 'scripts/audit_windows.py', 'data/raw-bms-windows.csv',
     'data/projects.json', 'data/leads.json', 'data/atlas.sqlite', 'data/files.csv',
     'assets/batfa-mark.svg', 'assets/batfa.svg', 'assets/batfa.png',
-    'data/field-evidence.csv', 'data/catalog.csv', 'data/indexed-field-failures.csv', 'data/original-six.csv'
+    'data/field-evidence.csv', 'data/catalog.csv', 'data/evidence-filter.csv', 'data/indexed-field-failures.csv', 'data/original-six.csv'
 ]
-with ZipFile(ROOT/'Battery-Failure-Atlas-v0.7.zip','w',ZIP_DEFLATED) as z:
+with ZipFile(ROOT/'Battery-Failure-Atlas-v0.8.zip','w',ZIP_DEFLATED) as z:
     for name in release:
         z.write(ROOT/name,'battery-failure-atlas/'+name)

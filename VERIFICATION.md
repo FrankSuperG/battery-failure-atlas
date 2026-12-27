@@ -1,4 +1,14 @@
-# Verification record · v0.7
+# Verification record · v0.8
+
+## Timing and repair review
+
+The [screening table](data/evidence-filter.csv) has one row per finding. All eight linked downloads have a reviewed file size and SHA-256 in the manifest. The six event windows and two pre-repair archives serve different purposes. S47 is a listing and C04 captures an existing symptom. Neither qualifies as verified pre-failure data.
+
+The [STABL study, page 14](https://arxiv.org/pdf/2609.04487#page=14) identifies the affected busbar contacts by inspection after the measurements and reports their repair. The recorded deviations are already present. The S29 archive documents group replacement without identifying a failed member. The C04 and C12 repair outcomes come from the operators. Their scopes are fuse opening and a loose terminal, respectively. Neither describes what caused the defect to develop.
+
+In S56, a whole-battery exchange can resolve an alarm while a separate return inspection identifies damaged electronics. Reports 20778765 and 20095962 support U22 attribution. Report 21414705 leaves causation unresolved. These actions have the same repair label because the swap cannot isolate the chip. For 23892073, battery replacement was recommended without documented completion.
+
+## Guide review from v0.7
 
 The v0.7 guide reorganizes the v0.6 evidence without adding cases. Each section is checked against its catalog subset by source, record and evidence link. Raw-file rows also require the corresponding download URL. These checks cover indexing and do not independently confirm physical diagnoses.
 

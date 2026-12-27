@@ -2,7 +2,7 @@
 
 [Full atlas](../README.md) · [All findings](../data/catalog.csv)
 
-Open a guide for the evidence and its limits, or select CSV for the records. The first group overlaps the others. The remaining five partition the catalog.
+Open a guide for the evidence and its limits, or select CSV for the records. See the [column key](../README.md#screen-by-evidence) before filtering. The first group overlaps the others.
 
 | Guide | Records | Export |
 |---|---:|---|

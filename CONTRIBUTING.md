@@ -17,3 +17,5 @@ Only add a raw_path when a numeric file has been assessed, its digest is pinned 
 ## Keep the reader guides in sync
 
 Edit the corresponding table in the main [README](README.md) alongside each catalog change. Preserve the source and record label in the first column and the exact evidence link. Include a direct file link for raw windows in both the raw table and the component table. The build checks these entries and generates the [topic guides](FAULTS/) and compact CSVs from the six sections. Commit the regenerated files with your changes.
+
+Apply the [screening rules](METHODS.md#screening-by-raw-timing-and-repair-outcome) to the same equipment and finding. Use `pre_repair_path` for a verified pre-repair archive and `raw_path` for a verified event window. Set `repair` to Confirmed, Owner or Action only when supported. Omit unsupported fields. Match the two table labels to these classifications, including the direct download URL on the timing label.
