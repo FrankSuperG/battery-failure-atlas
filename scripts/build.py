@@ -43,7 +43,7 @@ CREATE VIEW field_evidence AS SELECT * FROM catalog WHERE scenario='Field';
 CREATE TABLE window_files(oid INTEGER PRIMARY KEY REFERENCES observations, path TEXT REFERENCES files);
 CREATE VIEW raw_bms_windows AS SELECT c.*, f.path, f.url AS raw_url, f.bytes FROM field_evidence c JOIN window_files USING(oid) JOIN files f USING(path);
 CREATE VIEW community_evidence AS SELECT c.*,m.case_id,m.tier FROM catalog c JOIN community m USING(oid);
-CREATE VIEW pre_event AS SELECT * FROM field_evidence WHERE coverage IN ('Before event','Pre-incident file','Before restart','Before signal change','Before alarm','Before voltage extreme');
+CREATE VIEW pre_event AS SELECT * FROM field_evidence WHERE coverage IN ('Before event','Before restart','Before signal change','Before alarm','Before voltage extreme');
 CREATE VIEW by_type AS SELECT scenario,category,tag,COUNT(DISTINCT id) AS sources,
     COUNT(DISTINCT CASE WHEN confirmed_cells IS NOT NULL THEN id END) AS with_cell_counts
     FROM catalog JOIN tags USING(oid) GROUP BY scenario,category,tag;
@@ -64,7 +64,7 @@ for p in projects:
         if 'raw_path' in o:
             source=files[o['raw_path']]
             assert source['path'].startswith(p['id']+'/') and p['group']=='Field'
-            assert source['snapshot_sha256'] and o['window'] in ('Pre-incident file','Before signal change','Before restart','Before alarm','Before voltage extreme')
+            assert source['snapshot_sha256'] and o['window'] in ('Incident time unknown','Before signal change','Before restart','Before alarm','Before voltage extreme')
             r['raw']=source['url']
         fallback = 'N/A' if p['group']=='Induced' else 'Not verified'
         r['repair'] = o.get('repair', fallback)
@@ -73,12 +73,13 @@ for p in projects:
             assert links and r['tier']!='Context only'
         r['bms'], r['bms_url'] = fallback, r['raw']
         if r['raw']:
-            r['bms'] = 'Pre-incident' if r['window']=='Pre-incident file' else 'Pre-event'
+            r['bms'] = 'Incident-linked' if r['window']=='Incident time unknown' else 'Pre-event'
         if 'pre_repair_path' in o:
             source = files[o['pre_repair_path']]
             assert not r['raw'] and r['window']=='Before repair' and source['snapshot_sha256']
             assert source['path'].startswith(p['id']+'/') and p['group']=='Field'
             r['bms'], r['bms_url'] = 'Pre-repair', source['url']
+            r['raw'] = r['bms_url']
         assert o['access'] and o['window'] and o['phase']
         assert (o['window']=='During test')==(p['group']=='Induced')
         assert bool(o['unit'])==(o['quantity'] is not None)
@@ -118,7 +119,7 @@ def export(name,selected):
         writer.writerows(row.values() for row in selected)
 export('catalog.csv',rows)
 filter_keys = ('id','record','bms','repair','category','name','fault','bms_url','reference','note')
-timings = ('Pre-incident', 'Pre-repair', 'Pre-event', 'Not verified', 'N/A')
+timings = ('Pre-event', 'Pre-repair', 'Incident-linked', 'Not verified', 'N/A')
 causes = ('Confirmed', 'Owner', 'Action', 'Not verified', 'N/A')
 with (DATA/'evidence-filter.csv').open('w',encoding='utf-8-sig',newline='') as f:
     writer = csv.writer(f,lineterminator='\n')

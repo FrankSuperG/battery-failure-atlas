@@ -1,5 +1,21 @@
 # Verification record · v0.8
 
+## Source and file review · 28 December 2026
+
+**Timing correction.** The [AGV deposit](https://zenodo.org/records/22731857) names a study of thermal runaway precursors and labels one file *Accident*. Neither the deposit description, its README nor the CSV identifies an accident timestamp. The last sample cannot serve as a failure label. S34 Accident AGV now appears as **Incident-linked** and is excluded from `pre_event`. S34 Case 2 has a separate, measurable temperature change. For C01, the time reference is the voltage peak in the logger. Matching it to a warning in another clock remains provisional.
+
+| Evidence checked | Result and limit |
+|---|---|
+| [Eight downloads](FAULTS/01-raw-bms/) | Each host returned bytes 0–4095 matching the local file and a total length matching the manifest. Full local SHA-256 values matched. A range check cannot detect changes elsewhere in a remote file. |
+| Source metadata and inventory | Sizes and available publisher digests agreed for 51 manifest entries across 15 Zenodo and Figshare sources. Local verification covered 69 complete files. Six partial transfers were excluded. These groups overlap. |
+| S26, S27 and S66 | The full S26 table reproduced 262 labeled positions across 249 filenames. Its predefined CSV has 24 positions, compared with 26 in the JSON and workbook. S27 has 3,407 data and label pairs despite a published count of 3,408. S66 has 5,680 flagged sessions among 31,449. All 18,531 sessions in the longer-duration subset occur in the main workbook. |
+| S29 and S30 | The pre-repair archives contain 1,305 and 3,558 rows respectively with finite readings on the listed channels. Each channel covers a group of cells. Evidence of repair comes from the archive documentation and the STABL study. |
+| S71 and S72 | The uploaders describe two restarts and logger refreshes, respectively. Reprocessing found three BMW segments and 11,139 BYD status frames. Neither case establishes a mechanical failure. |
+| Community history | Eight repeat attachment downloads matched their saved SHA-256 values. Selected posts were matched by account in 12 forum cases and three GitHub issues. This checks authorship continuity only. The C16 thread mentions two packs. Its attachments remain unverified. |
+| S56 and S57 | All 21 selected openFDA report numbers and narratives matched local copies. The [Nissan chronology, PDF p. 4](https://static.nhtsa.gov/odi/rcl/2024/RMISC-24V560-1690.pdf#page=4) reports 16 warranty cases, seven returned parts without an abnormality and a possible false diagnosis under specific conditions. Those counts describe different units. |
+
+Additional spot checks included the [NRC report on cell 171](https://adamswebsearch2.nrc.gov/webSearch2/main.jsp?AccessionNumber=ML23123A168#page=11), the [STS-68 report, PDF pp. 21–22](https://ntrs.nasa.gov/api/citations/19960001493/downloads/19960001493.pdf#page=21), [S67 Figures 2–3](https://pmc.ncbi.nlm.nih.gov/articles/PMC9648163/#fig3) and [S68 Figures 5–8 and 18](https://zgglxb.chd.edu.cn/CN/10.19721/j.cnki.1001-7372.2024.10.020). These checks establish what sources report. They cannot authenticate the original logger, prove that all reported events are independent or confirm a physical cause without inspection evidence.
+
 ## Release checks
 
 A follow-up check on 27 December 2026 covered all eight raw timing links, including the two pre-repair archives. All eight served partial content over HTTPS. Of 175 source, evidence, follow-up and screening URLs, 156 returned 200 or 206, two returned 202, 14 returned 403 and three returned 503. Fragment variants were counted separately. The limited requests checked server responses only. They do not prove that the linked content is complete, unchanged or reusable.
@@ -8,7 +24,7 @@ The local inventory check verified 69 complete files against expected sizes, dig
 
 ## Timing and repair review
 
-The [screening table](data/evidence-filter.csv) has one row per finding. All eight linked downloads have a reviewed file size and SHA-256 in the manifest. The six event windows and two pre-repair archives serve different purposes. S47 is a listing and C04 captures an existing symptom. Neither qualifies as verified pre-failure data.
+The [screening table](data/evidence-filter.csv) has one row per finding. All eight linked downloads have a reviewed file size and SHA-256 in the manifest. There are five pre-event recordings, two pre-repair archives and one incident-linked file with unknown timing. S47 is a listing and C04 captures an existing symptom. Neither qualifies as verified pre-failure data.
 
 The [STABL study, page 14](https://arxiv.org/pdf/2609.04487#page=14) identifies the affected busbar contacts by inspection after the measurements and reports their repair. The recorded deviations are already present. The S29 archive documents group replacement without identifying a failed member. The C04 and C12 repair outcomes come from the operators. Their scopes are fuse opening and a loose terminal, respectively. Neither describes what caused the defect to develop.
 

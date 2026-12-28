@@ -16,8 +16,8 @@ Use [the compact filter](data/evidence-filter.csv) or the SQLite columns `bms`, 
 
 | Raw BMS timing | Inclusion rule |
 |---|---|
-| Pre-incident | The source describes an operational recording before a reported failure. The onset time and condition of the earliest sample can remain unknown. |
-| Pre-event | The reviewed file precedes an identified alarm, signal change, restart or voltage extreme. The event has no verified physical failure time. |
+| Incident-linked | The provider associates a recording with an accident. No timestamp establishes which samples, if any, came before the incident. |
+| Pre-event | The reviewed file includes samples before a signal change, restart or voltage extreme. Alignment to a separate alarm log may be provisional. This does not date a physical failure. |
 | Pre-repair | Measured BMS channels are available before corrective work. A fault may already be visible. The archive may also include later measurements. |
 
 | Repair cause | Inclusion rule |
@@ -39,7 +39,7 @@ Use the combination of source, record and reported fault. Identical record IDs w
 | Published plots / log summary | Curves or descriptions are available. No corresponding numeric source file was verified for that finding. |
 | Report only / lab source | Documentary evidence only, or an induced experiment outside the field scope. |
 
-The pre_event view includes records with a pre-event segment or source-described pre-incident file. Coverage is relative to the row's event. For C3 the acquisition spike and the earlier voltage drops are different targets. Exposure before an alarm or fire may already include a developing fault. Before repair is a different anchor. Do not align a file's final row with the incident unless the source supports that assignment.
+The `pre_event` view requires a segment before an identifiable event. It excludes the S34 accident file. Coverage is relative to the row's event. For C3 the acquisition spike and the earlier voltage drops are different targets. Exposure before an alarm or fire may already include a developing fault. Before repair is a different anchor. Do not align a file's final row with the incident unless the source supports that assignment.
 
 Operating context indicates the reported circumstance, not necessarily the onset. Field review and fleet reports leave the specific operating state unresolved. An in-operation record can also include later return tests. A measured FET state, a diagnostic false trip and thermal damage to a connector do not establish three initiating hardware defects.
 
@@ -71,9 +71,9 @@ Each ID has 1,253,058 rows and 109 backward steps in file order. Repeated times 
 
 ## Raw BMS windows
 
-The SQLite view `raw_bms_windows` and the [CSV](data/raw-bms-windows.csv) require a checked numeric file with data preceding an identifiable signal change, an alarm, a voltage extreme, a reported restart or a source-described incident. The broader `pre_event` view also covers published plots. The category describes which signal path is under study. A transition alone does not identify a failed part. Operator tests of real equipment are marked **Integration test**. Exclude these from estimates of failures in normal service.
+The SQLite view `raw_bms_windows` and the [CSV](data/raw-bms-windows.csv) include all eight checked BMS downloads. The CSV retains both `Raw window URL` and `Raw BMS download` for compatibility. Filter `Raw BMS timing` to `Pre-event` for the five recordings with a signal or restart reference. The separate `pre_event` view also covers published plots. The category describes which signal path is under study. A transition alone does not identify a failed part. Operator tests of real equipment are marked **Integration test**. Exclude these from estimates of failures in normal service.
 
-For S34, S71 and S72, run [audit_windows.py](scripts/audit_windows.py) with the archive path. The script verifies file sizes and digests before analysis. It skips missing files and reports their names. Line numbers start at 1 and include headers. CAN times are logger-relative. Only well-formed eight-byte RX0 frames with the specified IDs are used. Mappings come from a pinned community implementation. They have no independent OEM validation.
+For S29, S30, S34, S71 and S72, run [audit_windows.py](scripts/audit_windows.py) with the archive path. The script verifies file sizes and digests before analysis. It skips missing files and reports their names. Line numbers start at 1 and include headers. CAN times are logger-relative. Only well-formed eight-byte RX0 frames with the specified IDs are used. Mappings come from a pinned community implementation. They have no independent OEM validation.
 
 ### Temperature channel · S34
 
@@ -115,7 +115,7 @@ The [manifest](data/files.csv) records lengths and checksums for selected Zenodo
 
 ## Field checks in v0.4
 
-- **S29 and S30.** The e-bike pre-repair file contains 1,305 rows with a group-8 reading. The STABL archive has 3,558 rows with both reported positions in yuasa/data/cycles/cell_voltages.csv. Their headers are cell_voltage_1_6_1_1 and cell_voltage_3_5_1_12. These counts describe populated columns only. The distinction between a connection defect and a defective cell comes from the authors’ inspection.
+- **S29 and S30.** The e-bike pre-repair file contains 1,305 rows with a group-8 reading. The STABL archive has 3,558 rows with both reported positions in yuasa/data/cycles/cell_voltages.csv. Their headers are cell_voltage_1_6_1_1 and cell_voltage_3_5_1_12. Run `python3 scripts/audit_windows.py ../battery-data --only S29` or substitute S30 to check the file digest, member path, row count and finite readings. These counts describe populated columns only. The distinction between a connection defect and a defective cell comes from the authors’ inspection.
 - **S31.** Only GIS.zip was inspected from the [Cao release](https://zenodo.org/records/10656500). The 41 numbered folders each contain three serialized tensors. Static inspection of pickle operations gave matching leading dimensions within each group and a total of 571,685 leading rows across groups. No pickle objects were loaded. No event-to-cell key was established.
 - **S56.** Screened openFDA manufacturer narratives with phrases including single cell failure, U22, battery thermistor and discharge FET. Matched each selected MDR key against its single-record result and retained the manufacturer report number. Supplemental accounts are read together. A repeated position across different controllers is not a shared device ID. Reports 10319497 and 10183726 describe a switch state in returned batteries. Later accounts favor the connector interface for specific field symptoms. Neither proves a failed transistor caused a field outage.
 - **S57.** Used recall chronologies and component identifiers. The Nissan current path is a diagnostic false trip with no demonstrated physical sensor failure. The reported decision date in 26E023 conflicts with its own chronology. Do not infer a failure date from that field.

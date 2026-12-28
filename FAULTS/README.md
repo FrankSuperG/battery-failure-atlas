@@ -6,7 +6,7 @@ Open a guide for the evidence and its limits, or select CSV for the records. See
 
 | Guide | Records | Export |
 |---|---:|---|
-| [Raw BMS downloads](01-raw-bms/) | 6 | [CSV](01-raw-bms/index.csv) |
+| [Raw BMS downloads](01-raw-bms/) | 8 | [CSV](01-raw-bms/index.csv) |
 | [Sensors and measurement circuits](02-sensors/) | 16 | [CSV](02-sensors/index.csv) |
 | [Actuators and switching](03-actuators/) | 15 | [CSV](03-actuators/index.csv) |
 | [Cells, modules and connections](04-cells-and-connections/) | 49 | [CSV](04-cells-and-connections/index.csv) |

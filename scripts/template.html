@@ -72,7 +72,7 @@ header .title h1{font-size:24px;letter-spacing:-.03em}
 <main><div class="metrics" id="metrics" aria-label="Filter by setting or evidence"></div>
 <div class="controls">
 <input type="search" id="q" placeholder="Search reports, IDs or signals" aria-label="Search">
-<select id="bms" aria-label="Raw BMS timing"><option value="">Raw BMS timing</option><option value="Pre-incident">Pre-incident</option><option value="Pre-event">Pre-event only</option><option value="Pre-repair">Pre-repair</option><option value="Not verified">No verified window</option><option value="N/A">Lab tests</option></select>
+<select id="bms" aria-label="Raw BMS timing"><option value="">Raw BMS timing</option><option value="Incident-linked">Incident-linked</option><option value="Pre-event">Pre-event only</option><option value="Pre-repair">Pre-repair</option><option value="Not verified">No verified window</option><option value="N/A">Lab tests</option></select>
 <select id="repair" aria-label="Repair cause"><option value="">Repair cause</option><option value="Confirmed">Confirmed by repair</option><option value="Owner">Owner-reported cause</option><option value="Action">Action only</option><option value="Not verified">No verified repair</option><option value="N/A">Lab tests</option></select>
 <select id="category" aria-label="Fault class"><option value="">All fault classes</option><option>Battery</option><option>Sensor</option><option>Actuator</option><option>Mixed</option></select>
 <select id="access" aria-label="Public evidence"><option value="">All evidence types</option></select>
@@ -83,16 +83,16 @@ header .title h1{font-size:24px;letter-spacing:-.03em}
 <select id="kind" aria-label="Evidence format"><option value="">All formats</option></select>
 <select id="batch" aria-label="Collection"><option value="">All collections</option></select>
 <select id="rights" aria-label="Data terms"><option value="">All data terms</option><option value="by">CC BY 4.0</option><option value="cc0">CC0 with exceptions</option><option value="gov">NASA reports</option><option value="other">Other or unverified</option></select>
-<select id="budget" aria-label="File sizes"><option value="">All listed sizes</option><option value="small">Listed files ≤ 50 MiB</option><option value="medium">Listed files ≤ 500 MiB</option><option value="large">Listed files &gt; 500 MiB</option><option value="none">Size unknown</option></select>
+<select id="budget" aria-label="File sizes"><option value="">All listed sizes</option><option value="small">Size ≤ 50 MiB</option><option value="medium">Size ≤ 500 MiB</option><option value="large">Size &gt; 500 MiB</option><option value="none">Size unknown</option></select>
 </div>
-<div id="guide"><button data-mode="raw">Raw BMS windows</button><button data-mode="community">Community cases</button><button data-mode="repairs">Repair follow-ups</button><button data-mode="before">Before event</button><button data-mode="repair">Before repair</button><button data-mode="battery">Battery faults</button><button data-mode="bess">Storage</button><button data-mode="dataset">Field datasets</button><button data-mode="sensor">Sensor signals</button><button data-mode="actuator">Actuator signals</button><button data-mode="damage">Damage</button><button data-mode="six">First six</button><button id="reset">Reset filters</button></div>
-<div class="bar"><output id="count" aria-live="polite"></output><span>Expand a finding to see evidence, files and sizes.</span></div>
-<div id="rawGuide" hidden><strong>Raw BMS windows</strong> · Measurements before a reported incident, alarm, extreme reading, restart or switch transition. None of these windows identifies a failed sensor or actuator. Times follow each logger. Expand a row for direct downloads and limitations.</div>
-<div id="filterGuide" hidden><strong>Raw BMS timing</strong> · Only the AGV incident file precedes a reported failure. Pre-event covers a signal change, alarm or restart. Pre-repair may show an existing fault. <strong>Repair cause</strong> · Confirmed requires inspection and repair of the specific defect. Owner means a self-reported finding and recovery. Action means an intervention without that level of confirmation.</div>
+<div id="guide"><button data-mode="raw">BMS downloads</button><button data-mode="community">Community cases</button><button data-mode="repairs">Repair follow-ups</button><button data-mode="before">Before event</button><button data-mode="repair">Before repair</button><button data-mode="battery">Battery faults</button><button data-mode="bess">Storage</button><button data-mode="dataset">Field datasets</button><button data-mode="sensor">Sensor signals</button><button data-mode="actuator">Actuator signals</button><button data-mode="damage">Damage</button><button data-mode="six">First six</button><button id="reset">Reset filters</button></div>
+<div class="bar"><output id="count" aria-live="polite"></output><span>Size filters use the linked BMS file when available, otherwise all files listed for the finding.</span></div>
+<div id="rawGuide" hidden><strong>BMS downloads</strong> · Five recordings cover a signal event or restart, two cover operation before repair and one has no verified incident time. None of these windows identifies a failed sensor or actuator. Times follow each logger. Expand a row for direct downloads and limitations.</div>
+<div id="filterGuide" hidden><strong>Raw BMS timing</strong> · Incident-linked means the AGV file has no verified incident time. Pre-event covers a signal change, voltage extreme or restart. Pre-repair may show an existing fault. <strong>Repair cause</strong> · Confirmed requires inspection and repair of the specific defect. Owner means a self-reported finding and recovery. Action means an intervention without that level of confirmation.</div>
 <div id="communityGuide" hidden><strong>Community evidence</strong> · Follow the linked posts from the symptom to the reported outcome. Repairs are self-reported. Context-only entries include unresolved leads. A shared thread can cover different systems.</div>
 <div id="list"></div>
 <details class="sheet"><summary>What can I use for early warning?</summary>
-<p><strong>Before event</strong> includes published curves, alarms, voltage extremes, signal changes, a controller restart and the AGV file described as pre-incident. The label does not guarantee a precise fault onset or a downloadable series. <strong>Before repair</strong> may show an existing fault. Unknown timing applies when no usable anchor was verified.</p>
+<p><strong>Before event</strong> includes published curves, alarms, voltage extremes, signal changes and a controller restart. The label does not guarantee a precise fault onset or a downloadable series. <strong>Before repair</strong> may show an existing fault. Unknown timing applies when no usable anchor was verified.</p>
 <p><strong>S66</strong> records mixed charger-side flags. Cell faults and temperature-triggered interruptions are not individually distinguishable.</p>
 <p><strong>S26</strong> The full tables agree on 262 micro-short labels. The predefined CSV and JSON disagree at four positions. Select the file version before training.</p>
 <p><strong>S27</strong> The archive has 3,407 paired snapshots. Numeric codes remain unmapped. A snapshot ID cannot identify a vehicle.</p>
@@ -116,14 +116,20 @@ for(const key of ['type','locator','kind','batch','access','window','phase']){
  for(const label of [...values].sort())$(key).add(new Option(label,label));
 }
 const assets=id=>files.filter(f=>f.path.startsWith(id+'/'));
-const mib=id=>assets(id).reduce((a,f)=>a+Number(f.bytes),0)/1048576;
+const rawFile=r=>files.find(f=>f.url===r.bms_url);
 const formatSize=n=>n>=1024?(n/1024).toFixed(2)+' GiB':n<0.01?'&lt; 0.01 MiB':n.toFixed(2)+' MiB';
-function within(id){
- const v=$('budget').value,n=mib(id);
- return !v || (v==='none' ? n===0 : n>0 && (v==='large'?n>500:n<=(v==='small'?50:500)));
+function within(r){
+ const v=$('budget').value;
+ if(!v)return true;
+ const group=r.bms_url?[rawFile(r)]:listedFiles(r);
+ const n=group.reduce((sum,f)=>sum+Number(f.bytes),0)/1048576;
+ return (v==='none' ? n===0 : n>0 && (v==='large'?n>500:n<=(v==='small'?50:500)));
+}
+function listedFiles(r){
+ return assets(r.id).filter(f=>r.id==='S73'&&r.record==='C02'?!f.path.endsWith('/PV-525315.zip'):r.id==='S56'?f.path==='S56/'+r.record+'.json':r.id==='S57'?f.url===r.reference.split('#')[0]:true);
 }
 function resources(r){
- const group=assets(r.id).filter(f=>r.id==='S73'&&r.record==='C02'?!f.path.endsWith('/PV-525315.zip'):r.id==='S56'?f.path==='S56/'+r.record+'.json':r.id==='S57'?f.url===r.reference.split('#')[0]:true);
+ const group=listedFiles(r);
  if(!group.length)return '';
  return '<details class="files"><summary>Source files · '+group.length+' · '+formatSize(group.reduce((sum,f)=>sum+Number(f.bytes),0)/1048576)+'</summary><small>External links can start a download. Sizes cover listed files only. Check terms before use.</small><ol>'+
  group.map(f=>'<li>'+link(f.url,f.path.slice(4))+' '+formatSize(Number(f.bytes)/1048576)+'</li>').join('')+'</ol></details>';
@@ -139,7 +145,7 @@ for(const [k,label,desc,count] of metrics){
 function link(url,label){return '<a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+esc(label)+' ↗</a>'}
 function item(r){
  const x=Object.fromEntries(Object.entries(r).map(([k,v])=>[k,esc(v)]));
- const links=(r.bms_url?link(r.bms_url,'Raw file · '+formatSize(Number(files.find(f=>f.url===r.bms_url).bytes)/1048576)):'')+(r.tier?Object.entries(followups[r.record]).map(([label,url])=>link(url,label)).join(' '):link(r.url,'Source')+(r.url===r.reference?'':link(r.reference,'Evidence')));
+ const links=(r.bms_url?link(r.bms_url,'Raw file · '+formatSize(Number(rawFile(r).bytes)/1048576)):'')+(r.tier?Object.entries(followups[r.record]).map(([label,url])=>link(url,label)).join(' '):link(r.url,'Source')+(r.url===r.reference?'':link(r.reference,'Evidence')));
  const cells=r.category!=='Battery'?'N/A':verified(r)?x.confirmed_cells:'Unknown';
  return '<details><summary class="grid"><div><strong>'+x.name+'</strong><small><span class="mono">'+x.id+'</span>'+x.kind+'</small><small>'+x.record+(r.tier?' · '+x.tier:'')+'</small><small class="evidence">'+x.access+' · '+x.window+'</small>'+
  (r.bms_url?'<small><b>Raw BMS · '+x.bms+'</b></small>':'')+
@@ -160,7 +166,7 @@ function render(){
  $('filterGuide').hidden=!$('bms').value&&!$('repair').value;
  document.querySelector('[data-mode=raw]').setAttribute('aria-pressed',String(scene==='raw'));
  const words=$('q').value.trim().toLowerCase().split(/\s+/);
- filtered=rows.filter(r=>within(r.id)&&(!scene||(scene==='community'?Boolean(r.tier):scene==='repairs'?r.tier==='Repair follow-up':scene==='raw'?Boolean(r.raw):scene==='known'?indexed(r):scene==='before'?['Before event','Pre-incident file','Before signal change','Before restart','Before alarm','Before voltage extreme'].includes(r.window):scene==='storage'?['S30','S47','S61','S63','S64','S65','S70','S73','S74','S75','S76','S79','S84','S85','S86','S88','S90'].includes(r.id):scene===r.group))&&
+ filtered=rows.filter(r=>within(r)&&(!scene||(scene==='community'?Boolean(r.tier):scene==='repairs'?r.tier==='Repair follow-up':scene==='raw'?Boolean(r.raw):scene==='known'?indexed(r):scene==='before'?['Before event','Before signal change','Before restart','Before alarm','Before voltage extreme'].includes(r.window):scene==='storage'?['S30','S47','S61','S63','S64','S65','S70','S73','S74','S75','S76','S79','S84','S85','S86','S88','S90'].includes(r.id):scene===r.group))&&
  (!$('type').value||split(r).includes($('type').value))&&['bms','repair','category','locator','kind','batch','access','window','phase'].every(k=>!$(k).value||r[k]===$(k).value)&&
  (!$('rights').value||terms(r)===$('rights').value)&&words.every(w=>/^c[0-9]{2}$/.test(w)?r.record.toLowerCase()===w:/^s[0-9]{2}$/.test(w)?r.id.toLowerCase()===w:Object.values(r).join(' ').toLowerCase().includes(w)));
  $('count').textContent=unique(filtered)+' sources　/　'+filtered.length+' findings　/　'+filtered.filter(indexed).length+' indexed field failures';

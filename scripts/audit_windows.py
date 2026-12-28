@@ -2,11 +2,38 @@
 import argparse
 import csv
 import re
+from io import TextIOWrapper
+from math import isfinite
+from zipfile import ZipFile
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 from statistics import median
 from collect_field import manifest, verify
+
+def repair_series(path):
+    """Check that the reported group voltages are numeric in each measurement row."""
+    member, channels, expected = {
+        'S29': ('raw/jk_001_before_repair.csv', ['cell08'], 1305),
+        'S30': ('yuasa/data/cycles/cell_voltages.csv',
+                ['cell_voltage_1_6_1_1', 'cell_voltage_3_5_1_12'], 3558),
+    }[path.parent.name]
+    with ZipFile(path) as archive:
+        matches = [f for f in archive.namelist() if f.endswith('/' + member)]
+        if len(matches) != 1:
+            raise ValueError(f'Expected a unique member ending in {member}')
+        with archive.open(matches[0]) as stream, TextIOWrapper(stream, encoding='utf-8-sig', newline='') as f:
+            reader = csv.reader(f)
+            header = next(reader)
+            indices = [header.index(c) for c in channels]
+            count = 0
+            for count, row in enumerate(reader, 1):
+                if not all(isfinite(float(row[i])) for i in indices):
+                    raise ValueError(f'Nonfinite reading in {member}, row {count}')
+    if count != expected:
+        raise ValueError(f'Expected {expected} measurement rows in {member}, found {count}')
+    print(member, count, 'rows with finite readings for', ', '.join(channels))
+
 
 def temperatures(path):
     streams = defaultdict(list)
@@ -80,22 +107,23 @@ def byd(path):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('archive', type=Path)
-    p.add_argument('--only', choices=['S34','S71','S72'])
+    audits = {'S29': repair_series, 'S30': repair_series, 'S34': temperatures, 'S71': bmw, 'S72': byd}
+    p.add_argument('--only', choices=audits)
     args = p.parse_args()
     checked = 0
     for name, row in manifest().items():
         sid = name[:3]
-        if sid not in ('S34','S71','S72') or (args.only and args.only != sid):
+        if sid not in audits or (args.only and args.only != sid):
             continue
         path = args.archive/name
-        if path.suffix not in ('.csv','.txt'):
+        if path.suffix not in ('.csv','.txt','.zip'):
             continue
         if not path.exists():
             print('Missing', name)
             continue
         verify(path, row)
         print('Verified', name)
-        {'S34': temperatures, 'S71': bmw, 'S72': byd}[sid](path)
+        audits[sid](path)
         checked += 1
     if not checked:
         raise SystemExit('No matching files present')

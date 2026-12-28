@@ -41,7 +41,7 @@ assert query('SELECT count(*) FROM files') == len(manifest())
 field = table('field-evidence.csv')
 assert field == [r for r in catalog if r['Setting']=='Field']
 assert query('SELECT count(*) FROM field_evidence') == len(field)
-assert query('SELECT count(*) FROM pre_event') == sum(r['Time coverage'] in ('Before event','Pre-incident file','Before restart','Before signal change','Before alarm','Before voltage extreme') for r in field)
+assert query('SELECT count(*) FROM pre_event') == sum(r['Time coverage'] in ('Before event','Before restart','Before signal change','Before alarm','Before voltage extreme') for r in field)
 assert not query("SELECT count(*) FROM sqlite_master WHERE name IN ('field_positions','snapshot_codes','snapshot_positions','agv_coverage')")
 assert all(r['Operating context'] and r['Time coverage'] and r['Public evidence'] for r in field)
 assert len({r['Record ID'] for r in field if r['Source ID']=='S56'}) == sum(r['Source ID']=='S56' for r in field)
@@ -49,9 +49,9 @@ assert {r['Fault class'] for r in field if r['Source ID']=='S67' and r['Record I
 assert not any(r['Source ID']=='S66' and r['Fault class']!='Mixed' for r in field)
 assert len({r['Source ID'] for r in table('original-six.csv')}) == 6
 windows=table('raw-bms-windows.csv')
-assert len(windows) == len({r["Raw window URL"] for r in windows}) == 6
+assert len(windows) == len({r["Raw window URL"] for r in windows}) == 8
 assert windows == [r for r in field if r['Raw window URL']]
-assert {(r['Source ID'],r['Fault class']) for r in windows} == {('S34','Battery'),('S34','Sensor'),('S71','Actuator'),('S72','Actuator'),('S73','Battery'),('S76','Battery')}
+assert {(r['Source ID'],r['Fault class']) for r in windows} == {('S29','Battery'),('S30','Battery'),('S34','Battery'),('S34','Sensor'),('S71','Actuator'),('S72','Actuator'),('S73','Battery'),('S76','Battery')}
 assert all(not r['Documented cells'] and r['Raw window URL'].startswith('https://') for r in windows)
 assert sorted(db.execute('SELECT id,record,raw_url FROM raw_bms_windows'))==sorted((r['Source ID'],r['Record ID'],r['Raw window URL']) for r in windows)
 page = (ROOT / 'index.html').read_text(encoding='utf8')
@@ -72,18 +72,22 @@ assert not query("SELECT count(*) FROM pre_event WHERE id='S73' AND record='C02'
 assert payload['files'] == list(manifest().values())
 assert [{label: str(row[k]) if row[k] is not None else '' for k,label in payload['columns'].items()}
         for row in payload['rows']] == catalog
-# The pre-incident, pre-event and pre-repair cohorts use distinct time anchors.
+# Data availability alone does not establish a pre-event window.
+assert not query("SELECT count(*) FROM pre_event WHERE bms IN ('Incident-linked','Pre-repair')")
+assert db.execute("SELECT coverage FROM catalog WHERE record='C01'").fetchone() == ('Before voltage extreme',)
+assert query("SELECT count(*) FROM pre_event WHERE bms='Pre-event'") == 5
+assert all(r['Raw window URL'] == r['Raw BMS download'] for r in catalog)
 quick = table('evidence-filter.csv')
 keys = list(quick[0])
 assert Counter(tuple(r[k] for k in keys) for r in quick) == Counter(tuple(r[k] for k in keys) for r in catalog)
 assert dict(db.execute('SELECT bms,count(*) FROM catalog GROUP BY bms')) == {
-    'Pre-incident':1,'Pre-event':5,'Pre-repair':2,'Not verified':73,'N/A':12}
+    'Incident-linked':1,'Pre-event':5,'Pre-repair':2,'Not verified':73,'N/A':12}
 assert dict(db.execute('SELECT repair,count(*) FROM catalog GROUP BY repair')) == {
     'Confirmed':1,'Owner':2,'Action':19,'Not verified':59,'N/A':12}
-assert db.execute("SELECT id,record FROM catalog WHERE bms='Pre-incident'").fetchall()==[('S34','Accident AGV')]
+assert db.execute("SELECT id,record FROM catalog WHERE bms='Incident-linked'").fetchall()==[('S34','Accident AGV')]
 assert db.execute("SELECT id,bms FROM catalog WHERE repair='Confirmed'").fetchall()==[('S30','Pre-repair')]
 assert set(db.execute("SELECT record FROM catalog WHERE repair='Owner'"))=={('C04',),('C12',)}
-assert not query("SELECT count(*) FROM catalog WHERE bms='Pre-incident' AND repair IN ('Confirmed','Owner')")
+assert not query("SELECT count(*) FROM catalog WHERE bms='Incident-linked' AND repair IN ('Confirmed','Owner')")
 assert not query("SELECT count(*) FROM catalog WHERE (scenario='Induced') != (bms='N/A' AND repair='N/A')")
 assert not query("SELECT count(*) FROM catalog WHERE bms_url!='' AND NOT EXISTS (SELECT 1 FROM files WHERE source_id=catalog.id AND url=bms_url AND snapshot_sha256!='')")
 assert Counter((r['Source ID'],r['Record ID'],r['Raw BMS timing'],r['Repair cause'],r['Raw BMS download']) for r in quick) == Counter(db.execute('SELECT id,record,bms,repair,bms_url FROM catalog'))
@@ -114,6 +118,9 @@ for name in ['README.md','data/README.md','NOTICE.md','CONTRIBUTING.md','METHODS
     assert not re.search(r'[\u3400-\u9fff]', body), name
     for target in re.findall(r'\]\(([^)]+)\)|(?:src|href)="([^"]+)"', body):
         link = target[0] or target[1]
+        if link.startswith('mailto:'):
+            assert name == 'README.md' and re.fullmatch(r'mailto:[a-z.]+@vito\.be', link)
+            continue
         if link.startswith('https://'):
             continue
         path, _, anchor = link.partition('#')
@@ -155,4 +162,24 @@ with tempfile.TemporaryDirectory() as temp:
         assert 'MD5' in str(exc)
     else:
         raise AssertionError('Modified data accepted')
+    # Exercise both archive layouts without including any provider data in Git.
+    from audit_windows import repair_series
+    for sid, member, columns, count in [
+        ('S29', 'raw/jk_001_before_repair.csv', ['cell08'], 1305),
+        ('S30', 'yuasa/data/cycles/cell_voltages.csv', ['cell_voltage_1_6_1_1', 'cell_voltage_3_5_1_12'], 3558),
+    ]:
+        path = Path(temp)/sid/'fixture.zip'
+        path.parent.mkdir()
+        header = ','.join(columns) + '\n'
+        sample = ','.join(['3.5'] * len(columns)) + '\n'
+        for bad in (False, True):
+            with zipfile.ZipFile(path, 'w') as z:
+                first = sample.replace('3.5', 'nan', 1) if bad else sample
+                z.writestr('folder/' + member, header + first + sample * (count - 1))
+            try:
+                repair_series(path)
+            except ValueError as exc:
+                assert bad and 'Nonfinite' in str(exc)
+            else:
+                assert not bad, 'Nonfinite reading accepted'
 print('Offline checks passed')

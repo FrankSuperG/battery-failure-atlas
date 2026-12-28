@@ -3,7 +3,7 @@
     <img src="assets/batfa.png" alt="Battery Failure Atlas logo" width="430" />
   </p>
   <h1>Battery Failure Atlas</h1>
-  <p>Curated by <a href="https://github.com/FrankSuperG">Feng Guo</a></p>
+  <p>Curated by <a href="https://github.com/FrankSuperG">Feng Guo</a> · <a href="#research-collaboration">Research collaboration</a></p>
 </div>
 
 <p align="center">
@@ -30,7 +30,7 @@ Version 0.8 covers **93 findings from 57 sources**. Of these, 81 describe field 
 | [Charging station faults](#charging-station-faults) | Interrupted charging, connector temperatures and protection events | [1 finding](FAULTS/05-charging/) |
 | [Laboratory failure tests](#laboratory-failure-tests) | Penetration, soft shorts, overcharge, heating, propagation, venting and particle ejection | [12 findings](FAULTS/06-lab-tests/) |
 
-**Looking for data to analyze?** Start with [6 downloadable BMS recordings](FAULTS/01-raw-bms/) with samples before a reported incident, an alarm, a voltage extreme, a temperature change, a restart or a switching event. The [download table](#raw-bms-downloads) lists signals, file sizes and time coverage. For studies of repair and diagnosis, browse [20 community cases](data/community.csv) or [13 findings with a failed cell position](data/indexed-field-failures.csv). These selections overlap.
+**Looking for data to analyze?** Start with [8 downloadable BMS recordings](FAULTS/01-raw-bms/). Five include samples before a signal change, voltage extreme or restart. Two document operation before repair. One is linked to an accident whose time is unknown. The [download table](#raw-bms-downloads) lists signals, file sizes and time coverage. For studies of repair and diagnosis, browse [20 community cases](data/community.csv) or [13 findings with a failed cell position](data/indexed-field-failures.csv). These selections overlap.
 
 [Full catalog](data/catalog.csv) · [Filter by timing and repair evidence](data/evidence-filter.csv) · [How to read the tables](#screen-by-evidence) · [Offline search](#faq)
 
@@ -38,7 +38,7 @@ Version 0.8 covers **93 findings from 57 sources**. Of these, 81 describe field 
 
 | Research goal | Start with | Why |
 |---|---|---|
-| Study voltage changes before an alarm | [BYD HVS · C01](#raw-bms-downloads) | Compare four voltage peaks with four event records on the same numbered channel. |
+| Compare voltage peaks with alarms | [BYD HVS · C01](#raw-bms-downloads) | Check four channel 58 peaks against a separate warning log. Clock alignment is provisional. |
 | Separate a sensing fault from cell imbalance | [U22 and CMU12](#voltage-acquisition-and-false-imbalance) | Compare the BMS indication with circuit inputs, outputs or a direct meter reading. |
 | Decode contactor operation | [BMW i3 and BYD Dolphin](#contactor-feedback-and-precharge-logs) | One capture spans a restart with gaps. The other shows adjacent frames across a feedback change. |
 | Study faults identified during maintenance | [E-bike and STABL](#repairs-and-connection-faults) | Compare a parallel group replacement with two inspected busbar repairs. |
@@ -51,31 +51,45 @@ Two columns help you decide whether a record fits your study. **Raw BMS window**
 
 | System | Raw BMS window | Repair cause | What you can establish |
 |---|---|---|---|
-| [Automated guided vehicle (AGV) accident](#raw-bms-downloads) · 296 MB | **[Pre-incident](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1)** | — | The source describes data before thermal runaway. The exact onset and initiating cell are unknown. |
+| [Automated guided vehicle (AGV) accident](#raw-bms-downloads) · 296 MB | **[Incident-linked](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1)** | — | The filename links this log to an accident. The deposit gives no incident time or initiating cell. |
 | [STABL storage](#repairs-and-connection-faults) · 19.5 MB | [Pre-repair](https://zenodo.org/records/22281621/files/martincornejo%2FBatteryRecursiveGPs.jl-v0.1.0.zip?download=1) | **Confirmed** | Field inspection traced two anomalies to busbar contacts. Both were fixed. The recording already shows the anomalies. |
 | [BMW i3 · C04](#repairs-and-connection-faults) | — | **Owner** | Blown high-voltage fuse. The short CAN logs start during the symptom. |
 | [i-MiEV · C12](#repairs-and-connection-faults) | — | **Owner** | Loose nut at terminal 53. The owner reported recovery and provided spot readings. |
 
-- **Raw BMS window** gives the timing of a downloadable recording. **Pre-incident** (1) precedes a reported failure. **Pre-event** (5) precedes an alarm, extreme, signal change or restart. **Pre-repair** (2) may already contain the fault.
+- **Raw BMS window** gives the timing of a downloadable recording. **Pre-event** (5) includes samples before a signal change, extreme or restart. **Pre-repair** (2) may already show the fault. **Incident-linked** (1) has no verified incident time.
 - **Repair cause** distinguishes **Confirmed** (1 documented inspection and targeted repair), **Owner** (2 self-reported physical findings with recovery) and **Action** (19 interventions that do not isolate the cause by repair alone). A bench diagnosis can still identify a component.
 - **—** means the required evidence was not verified. **N/A** marks controlled tests. Counts refer to findings. A single system may have several findings.
 
-**Timing matters for prediction.** The AGV file covers operation before a reported incident, but the initiating fault is unknown. The STABL study identifies two faulty busbar contacts, but both anomalies are already visible in the recording. No case in this release combines a verified pre-failure trace with a repair-confirmed cause on the same system.
+**Timing matters for prediction.** The AGV log cannot establish a warning time. The STABL study identifies two faulty busbar contacts, and both anomalies are already visible in the recording. No case in this release combines a verified pre-failure trace with a repair-confirmed cause on the same system.
 
 **How to read the index.** S-numbers identify sources. C01–C20 identify community accounts. Other keys identify reports, vehicles or tests. Follow the links in the first column to the original evidence. A *listed* series has a public description but its contents were not checked. A *plot* or *summary* means no corresponding numeric trace was verified. Owner repairs are self-reported.
 
 ## Raw BMS downloads
 
-Each file contains numeric samples before the event named in its row. The event may be a voltage extreme, a controller restart or an alarm. Only the AGV accident file is described by its publisher as preceding a thermal runaway incident. File links go directly to the host and may start a download. Sizes use decimal units.
+Select a timing label to download the original file. Sizes use decimal units. The sensor and actuator logs show changes in measured signals. None identifies a failed probe or switch by inspection.
+
+### Before a signal change, voltage extreme or restart
 
 | System and file | Raw BMS window | Repair cause | Signals and time coverage | Event and interpretation |
 |---|:---:|:---:|---|---|
 | **BYD HVS · home storage**<br>[S73 · C01](https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431786#post4431786) · ZIP · 356 kB | [Pre-event](https://www.photovoltaikforum.com/core/file-download/525315/) | — | 96 cell voltages, pack current and voltage, state of charge (SOC) and temperature limits. 10,222 samples, median 5 s. | Four peaks on channel 58 are consistent with four overvoltage warnings after a provisional clock alignment. Compare the [history](https://www.photovoltaikforum.com/core/file-download/525434/) and [conversion](https://www.photovoltaikforum.com/core/file-download/525444/). |
 | **BYD · four modules**<br>[S76 · C05](https://www.photovoltaikforum.com/thread/229480-byd-hvs-hvm-ladungs-balancing-sammelthread/?postID=4156686#post4156686) · ZIP · 307 kB | [Pre-event](https://www.photovoltaikforum.com/core/file-download/473787/) | — | 128 cell voltages, pack current and voltage, SOC and temperature limits. 5,905 samples, median 5 s. | Covers high and low voltage extremes on two different channels. No matching alarm or repair was verified. |
 | **Industrial automated guided vehicle (AGV) · Case 2**<br>[S34 · Case 2 · CELL TEMP](https://zenodo.org/records/22731857) · CSV · 343.48 MB | [Pre-event](https://zenodo.org/records/22731857/files/AGV_Anomaly_Detection_Case2_Battery_Raw_Dataset.csv?download=1) | — | 2,907,136 rows. Two BMS IDs, eight voltage columns per ID, current, cell, MOS and IC temperatures, SOC and state of health. | Before paired temperature steps. Compare [Case 1 · 150 MB](https://zenodo.org/records/22731857/files/AGV_Anomaly_Detection_Case1_Battery_Raw_Dataset.csv?download=1) as a screening control. No probe IDs. |
-| **AGV · accident**<br>[S34 · Accident AGV](https://zenodo.org/records/22731857) · CSV · 296.39 MB | **[Pre-incident](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1)** | — | 2,506,116 rows with the same channels. Separate BMS IDs 0 and 1 before sorting. | Before a reported incident. Time reversals, duplicate timestamps and gaps over 48 days prevent a reliable countdown to failure. |
-| **BMW i3 · storage integration**<br>[S71 · Issue 3126](https://github.com/dalathegreat/Battery-Emulator/issues/3126#issuecomment-6313462727) · TXT · 4.63 MB | [Pre-event](https://github.com/user-attachments/files/33763238/can_log.txt) | — | CAN frames 0x1FA and 0x112. Contactor status, precharge, pack voltage and current before and after two restarts. | The first segment spans about 108 s of status data. The logger misses the transitions across resets. |
-| **BYD Dolphin · pack integration**<br>[S72 · Issue 1043](https://github.com/dalathegreat/Battery-Emulator/issues/1043#issuecomment-2783028176) · TXT · 10.18 MB | [Pre-event](https://github.com/user-attachments/files/19631289/canlog.txt) | — | 11,139 CAN status frames at roughly 100 ms. Main feedback on 0x344 plus voltage and pack measurements. | A falling feedback edge occurs at 1116.227 s. Decode uses a community Atto 3 mapping. Mechanical position remains unknown. |
+| **BMW i3 · storage integration**<br>[S71 · Issue 3126](https://github.com/dalathegreat/Battery-Emulator/issues/3126#issuecomment-6313462727) · TXT · 4.63 MB | [Pre-event](https://github.com/user-attachments/files/33763238/can_log.txt) | — | CAN frames 0x1FA and 0x112. Contactor status, precharge, pack voltage and current before and after two restarts. | The first segment spans about 108 s. The operator changed a controller setting before the second restart. Both reset intervals have gaps. |
+| **BYD Dolphin · pack integration**<br>[S72 · Issue 1043](https://github.com/dalathegreat/Battery-Emulator/issues/1043#issuecomment-2783028176) · TXT · 10.18 MB | [Pre-event](https://github.com/user-attachments/files/19631289/canlog.txt) | — | 11,139 CAN status frames at roughly 100 ms. Main feedback on 0x344 plus voltage and pack measurements. | Feedback falls at logger time 1116.227 s under a community Atto 3 mapping. The operator refreshed the logger. Mechanical position remains unknown. |
+
+### Before repair
+
+| System and file | Raw BMS window | Repair cause | Signals and time coverage | Event and interpretation |
+|---|:---:|:---:|---|---|
+| **Egyptian e-bike · 13S4P**<br>[S29](https://zenodo.org/records/24138446) · ZIP · 1.72 MB | [Pre-repair](https://zenodo.org/records/24138446/files/ebike-pack-dataset.zip?download=1) | Action | `raw/jk_001_before_repair.csv` has 1,305 rows. Use `cell08` for group 8. | All four cells in parallel group 8 were replaced. The measurements cannot isolate a single member. |
+| **STABL · second-life storage**<br>[S30](https://zenodo.org/records/22281621) · [Study](https://arxiv.org/pdf/2609.04487#page=14) · ZIP · 19.52 MB | [Pre-repair](https://zenodo.org/records/22281621/files/martincornejo%2FBatteryRecursiveGPs.jl-v0.1.0.zip?download=1) | **Confirmed** | `yuasa/data/cycles/cell_voltages.csv` has 3,558 rows. Use `cell_voltage_1_6_1_1` and `cell_voltage_3_5_1_12`. Each channel measures a parallel pair. | Inspection located busbar contact faults at P1M6C1 and P3M5C12. Both connections were repaired. These are passive joints. |
+
+### Incident time unknown
+
+| System and file | Raw BMS window | Repair cause | Signals and time coverage | Event and interpretation |
+|---|:---:|:---:|---|---|
+| **AGV · accident**<br>[S34 · Accident AGV](https://zenodo.org/records/22731857) · CSV · 296.39 MB | **[Incident-linked](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1)** | — | 2,506,116 rows with eight voltage channels per BMS ID, current and temperatures. Separate BMS IDs 0 and 1 before sorting. | The accident time is missing. Both streams have time reversals, duplicate timestamps and gaps over 48 days. |
 
 ## Sensors and measurement circuits
 
@@ -105,9 +119,9 @@ A high or low BMS value can arise between the cell terminals and the recorded si
 | **BYD HVS · Fronius code 29**<br>[S79 · C08](https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115931#post4115931)<br>[Recurrence](https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=3893570#post3893570) | — | Action | [Charging alert](https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=3733075#post3733075) and [owner follow-up](https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115878#post4115878). | No recurrence reported after the top controller was replaced. The specific sensing element remains unknown. |
 | **BYD HVS · channel 19**<br>[S79 · C14](https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115888#post4115888)<br>[Report](https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115817#post4115817) | — | — | A second owner in the same thread reported about 45 °C at module 2, local channel 7, versus 18–20 °C elsewhere. | No repair result for this system. The C08 outcome belongs to a different owner. |
 | **Medical device · PCU 8015**<br>[S56 · 23892073](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=23892073&pc=FRN) | — | — | Service log summary, code 120.4610. | A technician diagnosed a failed thermistor. Replacement was recommended. Completion is unverified. |
-| **Space Shuttle · STS-68**<br>[S60 · STS-68](https://ntrs.nasa.gov/api/citations/19960001493/downloads/19960001493.pdf#page=21) | — | — | Mission log summary. The left System A battery temperature stepped to 18 °F while voltage and current stayed stable. | An intermittent open in the measurement path was suspected. The report does not isolate a failed element. |
+| **Space Shuttle · STS-68**<br>[S60 · STS-68](https://ntrs.nasa.gov/api/citations/19960001493/downloads/19960001493.pdf#page=21) | — | — | The indicated temperature of the left System A battery fell off scale to 18 °F. Voltage and current stayed stable (pp. 21–22 of the PDF). | An intermittent open in the measurement path was suspected. The report does not isolate a failed element. |
 | **Honda · 12 V battery**<br>[S57 · 17V418000](https://static.nhtsa.gov/odi/rcl/2017/RMISC-17V418-5009.pdf) | — | — | Recall file. Four US thermal reports associated with the negative-cable battery sensor. | Moisture shorted the sensor circuit board. The failure was localized to the sensing assembly. |
-| **Nissan · current sensing**<br>[S57 · 24V560000](https://static.nhtsa.gov/odi/rcl/2024/RMISC-24V560-1690.pdf#page=4) | — | — | Recall file. High-speed operation triggered false trips. Seven returned parts showed no abnormality. | Ripple affected the diagnostic logic. The remedy was a software change. |
+| **Nissan · current sensing**<br>[S57 · 24V560000](https://static.nhtsa.gov/odi/rcl/2024/RMISC-24V560-1690.pdf#page=4) | — | — | Recall file. Nissan reported 16 warranty cases. Seven returned parts showed no abnormality. | A gap in motor current ripple frequency at certain high speeds could trigger a false diagnosis. The remedy addressed inverter software. |
 
 ## Actuators and switching
 
@@ -187,8 +201,8 @@ The key distinction is the unit of the label. A vehicle-level anomaly can suppor
 |---|:---:|:---:|---|---|
 | **BYD HVS · overvoltage**<br>[S73 · C01](https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431786#post4431786)<br>[Continuous log](https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4430793#post4430793) · [Native history](https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431741#post4431741) | [Pre-event](https://www.photovoltaikforum.com/core/file-download/525315/) | — | 96-channel log. Ucell58 reaches 3.673 V. Four peaks align by order with four warnings identifying position 58. | Candidate clock offsets span 6,759–6,762 s. The clock reference and a physical failure remain unconfirmed. |
 | **BYD · voltage extremes**<br>[S76 · C05](https://www.photovoltaikforum.com/thread/229480-byd-hvs-hvm-ladungs-balancing-sammelthread/?postID=4156686#post4156686)<br>[Logger attachment](https://www.photovoltaikforum.com/thread/229480-byd-hvs-hvm-ladungs-balancing-sammelthread/?postID=4156635#post4156635) | [Pre-event](https://www.photovoltaikforum.com/core/file-download/473787/) | — | 128-channel log. Ucell27 reaches 3.657 V at line 2460. Ucell39 reaches 2.701 V at line 5119. | These are different times. Their difference cannot be treated as a simultaneous voltage spread. |
-| **AGV · reported thermal runaway**<br>[S34 · Accident AGV](https://zenodo.org/records/22731857) | **[Pre-incident](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1)** | — | Pre-incident CSV. Each BMS ID has 1,253,058 rows with eight voltage columns. | The incident time, initiating position and physical relationship between the two streams are unknown. |
-| **EV discharge · C2**<br>[S67 · C2](https://pmc.ncbi.nlm.nih.gov/articles/PMC9648163/#fig2) | — | — | Figure 2 shows drops on channel 47 beginning at sample 425 and recurring near 900 and 1100 before the alarm. | The authors suggest a weak internal short. The figure alone cannot establish the mechanism. |
+| **AGV · accident recording**<br>[S34 · Accident AGV](https://zenodo.org/records/22731857) | **[Incident-linked](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1)** | — | Accident CSV. Each BMS ID has 1,253,058 rows with eight voltage columns. | The incident time, initiating position and physical relationship between the two streams are unknown. |
+| **EV discharge · C2**<br>[S67 · C2](https://pmc.ncbi.nlm.nih.gov/articles/PMC9648163/#fig2) | — | — | Figure 2 shows drops on channel 47 beginning at sample 425 and recurring near 900 and 1100 before the alarm. | The authors attribute the drops to a weak internal short. The figure alone cannot establish the mechanism. |
 | **EV discharge · C3**<br>[S67 · C3](https://pmc.ncbi.nlm.nih.gov/articles/PMC9648163/#fig3) | — | — | Figure 3 shows drops on channel 31 at about samples 350 and 1960 before the alarm. | A possible weak internal short. The positive spike at sample 3600 is classified separately as acquisition error. |
 | **EV thermal event · vehicle 1**<br>[S68 · Vehicle 1](https://zgglxb.chd.edu.cn/CN/10.19721/j.cnki.1001-7372.2024.10.020) | — | — | Figures 5–8 show changes at positions 59, 60, 61, 63 and 65 at sample 825. | Position 65 is a proposed origin. A 10 s reporting interval limits ordering. |
 | **EV charging · vehicle 5**<br>[S68 · Vehicle 5](https://zgglxb.chd.edu.cn/CN/10.19721/j.cnki.1001-7372.2024.10.020) | — | — | Figure 18a identifies channel 92. Voltage spread rises from about 13 to 33 and then 105 mV by sample 1249. | Progressive divergence before runaway. No teardown cause was verified. |
@@ -307,7 +321,13 @@ python3 scripts/collect_field.py ../battery-data S73 S76 S90 --fetch
 python3 scripts/audit_community.py ../battery-data S73 S76 S90
 ```
 
-For the contactor logs, select S71 and S72, then run `python3 scripts/audit_windows.py ../battery-data`. The collector limits each selection to 500 MiB per source and 1,024 MiB of new data per invocation. Use individual [manifest paths](data/files.csv) for larger sources such as S34. The optional [archive audit](scripts/audit_field.py) requires bsdtar with RAR support for S26.
+For the pre-repair archives select S29 and S30. For the contactor logs select S71 and S72. Then run `python3 scripts/audit_windows.py ../battery-data`. The collector limits each selection to 500 MiB per source and 1,024 MiB of new data per invocation. Use individual [manifest paths](data/files.csv) for larger sources such as S34. The optional [archive audit](scripts/audit_field.py) requires bsdtar with RAR support for S26.
+
+## Research Collaboration
+
+Contact **Feng Guo** at [feng.guo@vito.be](mailto:feng.guo@vito.be) about research collaborations on battery fault diagnosis and early warning.
+
+We welcome field cases from vehicle fleets, energy storage operators and repair teams, especially sensor and actuator faults. The most useful cases connect a timestamped BMS log from before the fault to an inspection or repair of the same component. Please start with a public link or a nonconfidential summary of the system, signals, event time and repair findings. Omit personal identifiers and restricted data.
 
 ## Contributing and Citation
 

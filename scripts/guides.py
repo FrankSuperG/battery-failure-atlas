@@ -39,7 +39,7 @@ def flags(row):
     timing, cause = row['bms'], row['repair']
     if row['bms_url']:
         timing = f"[{timing}]({row['bms_url']})"
-        if row['bms']=='Pre-incident':
+        if row['bms']=='Incident-linked':
             timing = f'**{timing}**'
     if cause in ('Confirmed','Owner'):
         cause = f'**{cause}**'
