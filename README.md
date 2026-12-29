@@ -374,6 +374,10 @@ python3 scripts/audit_community.py ../battery-data S91 S92 S94 S95
 
 For the pre-repair archives select S29 and S30. For the contactor logs select S71 and S72. Then run `python3 scripts/audit_windows.py ../battery-data`. The collector limits each selection to 500 MiB per source and 1,024 MiB of new data per invocation. Use individual [manifest paths](data/files.csv) for larger sources such as S34. The optional [archive audit](scripts/audit_field.py) requires bsdtar with RAR support for S26.
 
+## Acknowledgements
+
+Feng Guo acknowledges support from the Research Foundation – Flanders (FWO) through a Senior Postdoctoral Fellowship (grant number **1252326N**).
+
 ## Research Collaboration
 
 Contact **Feng Guo** at [feng.guo@vito.be](mailto:feng.guo@vito.be) about research collaborations on battery fault diagnosis and early warning.
@@ -384,6 +388,10 @@ We welcome field cases from vehicle fleets, energy storage operators and repair 
 
 [Contributions](CONTRIBUTING.md) are especially useful when a timestamped trace, a device or channel identifier and a later inspection can be matched. Include original links and any uncertainty about that match.
 
-Cite the original source and version first. For the index, cite *Feng Guo, Battery Failure Atlas (BatFA), v0.9*, the Git commit and the source or case IDs used.
+Cite the original sources and their versions alongside the catalog. Include the source and record IDs you used. If you worked from GitHub, include the commit hash.
+
+> Guo, F. *Battery Failure Atlas (BatFA)* (Version 0.9) [Data catalog]. [GitHub](https://github.com/FrankSuperG/battery-failure-atlas).
+
+[Download citation metadata](CITATION.cff) · [Zenodo metadata](.zenodo.json)
 
 See [licensing and source attribution](NOTICE.md) for reuse guidance. Original code and documentation use the [MIT license](LICENSE). Original catalog descriptions and compilation use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where rights are held. External measurements, reports and attachments remain with their providers and retain their own terms.

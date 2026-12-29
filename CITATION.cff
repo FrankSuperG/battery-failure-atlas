@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+type: dataset
+title: "Battery Failure Atlas (BatFA)"
+version: "0.9"
+message: >-
+  Cite this catalog and the original sources for the records you use.
+  Include the catalog version, source IDs and record IDs.
+authors:
+  - family-names: Guo
+    given-names: Feng
+    orcid: "https://orcid.org/0000-0002-5141-8672"
+    affiliation: "Hasselt University and VITO"
+url: "https://github.com/FrankSuperG/battery-failure-atlas"
+repository-code: "https://github.com/FrankSuperG/battery-failure-atlas"
+license: CC-BY-4.0
+abstract: >-
+  Battery Failure Atlas indexes field reports, battery management system
+  (BMS) and CAN logs, repair outcomes and laboratory tests. Each entry
+  distinguishes the timing of the recording from the evidence for a diagnosis.
+  The original catalog is licensed under CC BY 4.0. Code and documentation
+  use the MIT license. Third-party files remain with their providers.
+  Feng Guo acknowledges support from the Research Foundation – Flanders
+  (FWO) through a Senior Postdoctoral Fellowship (grant number 1252326N).
+keywords:
+  - battery failure
+  - battery management systems
+  - fault diagnosis
+  - sensor faults
+  - actuator faults
+  - lithium-ion batteries
+  - CAN bus
+  - thermal runaway
+  - electric vehicles
+  - energy storage

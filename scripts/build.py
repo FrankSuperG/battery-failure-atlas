@@ -160,7 +160,7 @@ assert not re.search('[\u3400-\u9fff]',page)
 print(len(projects),'sources,',len(rows),'observations,',len(leads),'screening decisions')
 publish(rows, columns, files)
 release = PAGES + [
-    'README.md', 'data/README.md', 'scripts/guides.py', 'VERIFICATION.md', 'data/community.csv', 'data/community-files.csv', 'scripts/audit_community.py', 'LICENSE', 'NOTICE.md', 'CONTRIBUTING.md', 'METHODS.md', '.gitignore',
+    'CITATION.cff', '.zenodo.json', 'README.md', 'data/README.md', 'scripts/guides.py', 'VERIFICATION.md', 'data/community.csv', 'data/community-files.csv', 'scripts/audit_community.py', 'LICENSE', 'NOTICE.md', 'CONTRIBUTING.md', 'METHODS.md', '.gitignore',
     '.github/workflows/check.yml', 'index.html', 'scripts/build.py', 'scripts/check.py',
     'scripts/template.html', 'scripts/collect_field.py', 'scripts/inventory.py', 'scripts/audit_field.py', 'scripts/audit_windows.py', 'data/raw-bms-windows.csv',
     'data/projects.json', 'data/leads.json', 'data/atlas.sqlite', 'data/files.csv',

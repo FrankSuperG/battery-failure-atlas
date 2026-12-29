@@ -1,0 +1,33 @@
+{
+  "title": "Battery Failure Atlas (BatFA)",
+  "upload_type": "dataset",
+  "version": "0.9",
+  "creators": [
+    {
+      "name": "Guo, Feng",
+      "orcid": "0000-0002-5141-8672",
+      "affiliation": "Hasselt University and VITO"
+    }
+  ],
+  "description": "<p>Battery Failure Atlas (BatFA) is a searchable catalog of battery system failures and diagnostic evidence. Version 0.9 covers 106 findings from 70 sources, including field reports, service cases, system integration and controlled tests. The catalog links to raw BMS and CAN logs and distinguishes recording windows from inspection and repair evidence. An alarm does not by itself establish the cause of a fault.</p><p>The archive includes CSV tables, a SQLite database, an offline browser and Python scripts for rebuilding and checking the catalog. The original catalog is available under CC BY 4.0. Code and documentation use the MIT license. Third-party data and attachments are linked, excluded from the archive and subject to their own terms.</p><p>Feng Guo acknowledges support from the Research Foundation – Flanders (FWO) through a Senior Postdoctoral Fellowship (grant number 1252326N).</p>",
+  "keywords": [
+    "battery failure",
+    "battery management systems",
+    "fault diagnosis",
+    "sensor faults",
+    "actuator faults",
+    "lithium-ion batteries",
+    "CAN bus",
+    "thermal runaway",
+    "electric vehicles",
+    "energy storage"
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/FrankSuperG/battery-failure-atlas",
+      "relation": "isDerivedFrom"
+    }
+  ]
+}

@@ -112,6 +112,17 @@ assert f'[{len(community)} community cases]' in readme
 assert f'Of these, {len(field)} describe field operation' in readme
 assert f'**Action** ({sum(r["Repair cause"]=="Action" for r in field)} interventions' in readme
 assert f'**Owner** ({sum(r["Repair cause"]=="Owner" for r in field)} self-reported' in readme
+# Check the archived catalog metadata without adding a YAML runtime dependency.
+zenodo = json.loads((ROOT / '.zenodo.json').read_text(encoding='utf8'))
+citation = (ROOT / 'CITATION.cff').read_text(encoding='utf8')
+assert zenodo['upload_type'] == 'dataset' and zenodo['license'] == 'cc-by-4.0'
+assert zenodo['creators'][0]['name'] == 'Guo, Feng'
+assert zenodo['creators'][0]['orcid'] in citation
+assert zenodo['title'] in citation and zenodo['title'] in readme
+assert f'version: "{zenodo["version"]}"' in citation
+assert f'Version {zenodo["version"]} covers {len(catalog)} findings' in zenodo['description']
+for document in (readme, citation, zenodo['description'], (ROOT / 'index.html').read_text(encoding='utf8')):
+    assert 'FWO' in document and '1252326N' in document
 diagram = ET.parse(ROOT / 'assets/fault-paths.svg').getroot()
 assert diagram.find('{*}title') is not None and diagram.find('{*}desc') is not None
 assert '](assets/fault-paths.svg)' in readme
