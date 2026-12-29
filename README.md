@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/FrankSuperG/battery-failure-atlas/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/FrankSuperG/battery-failure-atlas" /></a>
+  <a href="https://doi.org/10.5281/zenodo.25757644"><img alt="DOI 10.5281/zenodo.25757644" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25757644.svg" /></a>
   <a href="https://github.com/FrankSuperG/battery-failure-atlas/actions/workflows/check.yml"><img alt="Check atlas" src="https://github.com/FrankSuperG/battery-failure-atlas/actions/workflows/check.yml/badge.svg" /></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code-MIT-blue" /></a>
   <a href="https://creativecommons.org/licenses/by/4.0/"><img alt="Catalog license CC BY 4.0" src="https://img.shields.io/badge/catalog-CC--BY--4.0-blue" /></a>
