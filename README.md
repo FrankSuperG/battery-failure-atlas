@@ -7,6 +7,7 @@
 </div>
 
 <p align="center">
+  <a href="https://github.com/FrankSuperG/battery-failure-atlas/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/FrankSuperG/battery-failure-atlas" /></a>
   <a href="https://github.com/FrankSuperG/battery-failure-atlas/actions/workflows/check.yml"><img alt="Check atlas" src="https://github.com/FrankSuperG/battery-failure-atlas/actions/workflows/check.yml/badge.svg" /></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code-MIT-blue" /></a>
   <a href="https://creativecommons.org/licenses/by/4.0/"><img alt="Catalog license CC BY 4.0" src="https://img.shields.io/badge/catalog-CC--BY--4.0-blue" /></a>
@@ -20,7 +21,7 @@
 
 ## What This Atlas Provides
 
-Version 0.9 covers **106 findings from 70 sources**. Of these, 94 describe field operation, service or system integration in vehicles, stationary storage, industrial equipment, medical devices and aerospace systems. The other 12 cover controlled laboratory tests.
+Version 1.0 covers **106 findings from 70 sources**. Of these, 94 describe field operation, service or system integration in vehicles, stationary storage, industrial equipment, medical devices and aerospace systems. The other 12 cover controlled laboratory tests.
 
 | Browse by fault | Examples | Topic guide and CSV |
 |---|---|---|
@@ -390,7 +391,7 @@ We welcome field cases from vehicle fleets, energy storage operators and repair 
 
 Cite the original sources and their versions alongside the catalog. Include the source and record IDs you used. If you worked from GitHub, include the commit hash.
 
-> Guo, F. *Battery Failure Atlas (BatFA)* (Version 0.9) [Data catalog]. [GitHub](https://github.com/FrankSuperG/battery-failure-atlas).
+> Guo, F. *Battery Failure Atlas (BatFA)* (Version 1.0) [Data catalog]. [GitHub](https://github.com/FrankSuperG/battery-failure-atlas).
 
 [Download citation metadata](CITATION.cff) · [Zenodo metadata](.zenodo.json)
 

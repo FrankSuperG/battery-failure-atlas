@@ -168,7 +168,7 @@ for name in ['README.md','data/README.md','NOTICE.md','CONTRIBUTING.md','METHODS
         if anchor:
             headings = re.findall(r'^#+ (.+)$',dest.read_text(encoding='utf8'),re.M)
             assert anchor in {re.sub(r'[^\w -]', '', h.lower()).replace(' ','-') for h in headings}, (name,link)
-with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.9.zip') as archive:
+with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v1.0.zip') as archive:
     assert not archive.testzip()
     released = {str(Path(x).relative_to('battery-failure-atlas')) for x in archive.namelist()}
     if (ROOT/'.git').exists():

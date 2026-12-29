@@ -1,4 +1,4 @@
-# Verification record · v0.9
+# Verification record · v1.0
 
 ## Pre-publication review · 29 December 2026
 

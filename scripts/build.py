@@ -167,6 +167,6 @@ release = PAGES + [
     'assets/fault-paths.svg', 'assets/batfa-mark.svg', 'assets/batfa.svg', 'assets/batfa.png',
     'data/field-evidence.csv', 'data/catalog.csv', 'data/evidence-filter.csv', 'data/indexed-field-failures.csv', 'data/original-six.csv'
 ]
-with ZipFile(ROOT/'Battery-Failure-Atlas-v0.9.zip','w',ZIP_DEFLATED) as z:
+with ZipFile(ROOT/'Battery-Failure-Atlas-v1.0.zip','w',ZIP_DEFLATED) as z:
     for name in release:
         z.write(ROOT/name,'battery-failure-atlas/'+name)

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: dataset
 title: "Battery Failure Atlas (BatFA)"
-version: "0.9"
+version: "1.0"
 message: >-
   Cite this catalog and the original sources for the records you use.
   Include the catalog version, source IDs and record IDs.
