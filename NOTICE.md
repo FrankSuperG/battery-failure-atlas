@@ -10,6 +10,6 @@ The atlas distributes source links, file metadata and original summaries. Its li
 
 - S56 uses medical device reports provided by the [U.S. Food and Drug Administration through openFDA](https://open.fda.gov/data/maude/). See [openFDA terms](https://open.fda.gov/terms/). The summaries omit patient narratives and personal contact details. Reports describe selected events and cannot establish incidence or support clinical decisions.
 - S01 points to the [Battery Failure Databank](https://www.nlr.gov/transportation/battery-failure). Consult its attribution and notice requirements before reuse.
-- Community accounts link to the original discussions. Treat self-reported diagnoses as such. Avoid publishing personal details or reposting attachments.
+- Community accounts link to the original discussions. Treat self-reported diagnoses as such. Avoid publishing personal details or reposting attachments. The earlier S91 CSV and the S92 workbook include device identifiers at the original host. Omit device and installation identifiers from derived work. Review each provider’s terms and obtain permission where necessary.
 
 For corrections or a link removal request, provide the source ID and a public reference. Keep private records and identifying details out of public issues.

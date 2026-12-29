@@ -76,5 +76,29 @@
     "NASA · simulated orbit",
     "Internal shorts at positions 12, 17 and 21 occurred during simulated orbits in a life test.",
     "https://ntrs.nasa.gov/api/citations/19810015632/downloads/19810015632.pdf#page=7"
+  ],
+  [
+    "Excluded",
+    "AGV prediction study · Oh et al.",
+    "This separate publication describes operational measurements. The Zenodo deposit provides a paper only. It cannot date the S34 accident file.",
+    "https://zenodo.org/records/18822793"
+  ],
+  [
+    "Context",
+    "Kona · commanded relay checks",
+    "A respondent uploaded controlled diagnostic switching traces from a Kona. These are not observations of the reported failure on the original pack.",
+    "https://github.com/dalathegreat/Battery-Emulator/issues/985#issuecomment-3706944483"
+  ],
+  [
+    "Excluded",
+    "Two-pack restart trace",
+    "The uploader reported successful connections while acquiring this trace. The earlier failed connection cannot be located in the recording.",
+    "https://github.com/dalathegreat/Battery-Emulator/issues/1694#issuecomment-3509779170"
+  ],
+  [
+    "Review",
+    "Nissan Leaf · temperature warnings",
+    "The operator attributed the warnings to a low-voltage charger. No continuous aligned sensor record or documented post-change test was found.",
+    "https://github.com/dalathegreat/Battery-Emulator/issues/1429#issuecomment-3209398736"
   ]
 ]

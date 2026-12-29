@@ -1,6 +1,41 @@
-# Verification record · v0.8
+# Verification record · v0.9
 
-## Source and file review · 28 December 2026
+## Pre-publication review · 29 December 2026
+
+**Scope.** The catalog contains 106 findings from 70 sources. The field group includes operating systems, return inspections, commissioning and unresolved accounts. The 94 field findings are not a population of independent failures. No reviewed case combines a verified pre-failure recording in service with inspection and targeted repair of the same failed component.
+
+### New field evidence
+
+The final search covered EV repair forums, solar and storage communities, Battery-Emulator issues, public repositories and data archives. It prioritized measurements before an observable event and reports that identify a specific part or intervention. Thirteen community findings were added. Nine Victron discussions and four GitHub issues were checked against the original posts. Account matches support continuity of a report. They cannot authenticate the equipment or a diagnosis. The linked software changes were checked separately from the operators' posts.
+
+| Cases | What could be verified | Remaining uncertainty |
+|---|---|---|
+| [C21 · Seplos](https://community.victronenergy.com/t/multiplus-ii-shutdown-on-low-battery-with-fully-charged-seplos-lifepo/49681/1) | Two CSVs contain 36 and 65 data rows, including 8 and 6 inverter low-battery alarm rows. The [operator later changed inverters](https://community.victronenergy.com/t/multiplus-ii-shutdown-on-low-battery-with-fully-charged-seplos-lifepo/49681/75) after other changes. | Repeated status rows are not event counts. No synchronized waveform or failed sensor was identified. |
+| [C22 · Dyness](https://community.victronenergy.com/t/low-battery-voltage-error-on-multiplus-ii-10000-140-with-dyness-dl5-0c-batteries-with-heating/46525/9) | All 40 inverter alarm rows coincide with a ripple warning and a clear battery monitor low-voltage flag. The [operator changed two things](https://community.victronenergy.com/t/low-battery-voltage-error-on-multiplus-ii-10000-140-with-dyness-dl5-0c-batteries-with-heating/46525/15). | Neither the current transformer nor the cables can be isolated as the cause. |
+| [C24 · precharge](https://github.com/dalathegreat/Battery-Emulator/issues/1432) and [C25 · CAN monitoring](https://github.com/dalathegreat/Battery-Emulator/issues/1664#issuecomment-4069566783) | Message and frame counts reproduce from the attachments. [Change 1439](https://github.com/dalathegreat/Battery-Emulator/pull/1439) latches a failure state. [Change 2710](https://github.com/dalathegreat/Battery-Emulator/pull/2710) addresses keep-alive and voltage limits. | Merging a change does not demonstrate recovery on the reporting operator's equipment. |
+| [C23, C26 and C33](README.md#actuators-and-switching) | The first two reports include switching observations and a substitution. C33 describes a return assessment. C26 and the earlier C03 have different operators and inverters. | Substitutions can alter wiring or compatibility. C33 lacks a completed replacement outcome. |
+| [C27 and C28](README.md#repairs-and-connection-faults) | Each original poster describes a physical connection problem, a specific correction and recovery. C28 includes terminal readings before and after the correction. | Both are owner accounts. Neither includes a continuous pre-failure trace. |
+| [C29–C32](README.md#sensors-and-measurement-circuits) | Reports cover gateway inputs, a shunt assembly, remote voltage sensing and a serial interface. C31's reported absolute voltage difference changes from 5.97 to 0.05 V. | No component-level teardown or synchronized calibration reference was provided. |
+
+[Five additional files](README.md#gateway-and-controller-logs) total 406,307 bytes. Full repeat downloads matched the inspected copies by SHA-256. These are three gateway exports and two controller or CAN logs. The eight original raw BMS selections are unchanged. See [the reproduction procedure](METHODS.md#gateway-and-controller-recordings) and [the screening log](data/leads.json) for the distinction between pre-alarm evidence, a log starting during a symptom and controlled switching tests.
+
+### Inventory, access and reproducibility
+
+- The [file manifest](data/files.csv) has 108 entries. Bounded HTTPS probes returned 200 or 206 for all 108. For each of the eight primary BMS downloads, the first 4,096 bytes and advertised full length matched the local copy. Range probes do not verify the rest of a remote file.
+- Full local checks covered 74 files and 1,682,223,753 bytes. Six incomplete transfers were excluded. File sizes and available publisher digests matched 51 file listings across 15 Zenodo and Figshare sources. These subsets overlap.
+- The 21 selected openFDA report keys and narrative fields matched local snapshots. Eight earlier community attachments matched by SHA-256 after another download. S26, S27 and S34 audit tables matched the previous run byte for byte. The BYD, Bolt, contactor and pre-repair checks reproduced the reported measurements.
+- Among 221 distinct catalog, follow-up and screening URLs, 202 returned 200 or 206 after one retry, two returned 202, 14 returned 403 and three returned 503. URL fragments count separately. A 403 or 503 can reflect restrictions or a temporary outage. C16 remains an unverified attachment lead. A successful response alone does not establish access rights or data validity.
+
+Two external gateway exports include device identifiers. The atlas omits their values. See [data handling](README.md#gateway-and-controller-logs) before using the public attachments.
+
+The [community file index](data/community-files.csv) and SQLite view agree on 18 case-to-file links for 16 distinct files. Two event exports support both C01 and C02. C02 excludes the later continuous recording. Filtering for gateway exports gives C21 and C22. Neither enters the raw BMS view.
+
+---
+
+## Earlier review · v0.8
+
+
+### Source and file review · 28 December 2026
 
 **Timing correction.** The [AGV deposit](https://zenodo.org/records/22731857) names a study of thermal runaway precursors and labels one file *Accident*. Neither the deposit description, its README nor the CSV identifies an accident timestamp. The last sample cannot serve as a failure label. S34 Accident AGV now appears as **Incident-linked** and is excluded from `pre_event`. S34 Case 2 has a separate, measurable temperature change. For C01, the time reference is the voltage peak in the logger. Matching it to a warning in another clock remains provisional.
 
@@ -16,13 +51,13 @@
 
 Additional spot checks included the [NRC report on cell 171](https://adamswebsearch2.nrc.gov/webSearch2/main.jsp?AccessionNumber=ML23123A168#page=11), the [STS-68 report, PDF pp. 21–22](https://ntrs.nasa.gov/api/citations/19960001493/downloads/19960001493.pdf#page=21), [S67 Figures 2–3](https://pmc.ncbi.nlm.nih.gov/articles/PMC9648163/#fig3) and [S68 Figures 5–8 and 18](https://zgglxb.chd.edu.cn/CN/10.19721/j.cnki.1001-7372.2024.10.020). These checks establish what sources report. They cannot authenticate the original logger, prove that all reported events are independent or confirm a physical cause without inspection evidence.
 
-## Release checks
+### Release checks · v0.8
 
 A follow-up check on 27 December 2026 covered all eight raw timing links, including the two pre-repair archives. All eight served partial content over HTTPS. Of 175 source, evidence, follow-up and screening URLs, 156 returned 200 or 206, two returned 202, 14 returned 403 and three returned 503. Fragment variants were counted separately. The limited requests checked server responses only. They do not prove that the linked content is complete, unchanged or reusable.
 
 The local inventory check verified 69 complete files against expected sizes, digests and receipts. The S34, S71, S72, S73, S76 and S90 numerical summaries reproduced the prior results. The release check compares the files tracked in Git against the package manifest. The source archives and per-device extracts stay outside both.
 
-## Timing and repair review
+### Timing and repair review · v0.8
 
 The [screening table](data/evidence-filter.csv) has one row per finding. All eight linked downloads have a reviewed file size and SHA-256 in the manifest. There are five pre-event recordings, two pre-repair archives and one incident-linked file with unknown timing. S47 is a listing and C04 captures an existing symptom. Neither qualifies as verified pre-failure data.
 
@@ -76,4 +111,4 @@ The consistent offsets support a **candidate** alignment. Neither the absolute c
 
 ## Reproduction
 
-Follow the [collection example](README.md#optional-local-data-checks). Run [audit_community.py](scripts/audit_community.py) for S73, S76 and S90 and [audit_windows.py](scripts/audit_windows.py) for S34, S71 and S72. Check which inputs are present. The [offline checks](scripts/check.py) validate the published metadata, view membership, links between tables, packaging and download guards. They do not retrieve third-party materials or repeat the clinical, engineering or forum assessments.
+Follow the [collection example](README.md#optional-local-data-checks). Run [audit_community.py](scripts/audit_community.py) for S73, S76, S90, S91, S92, S94 and S95 and [audit_windows.py](scripts/audit_windows.py) for S29, S30, S34, S71 and S72. Check which inputs are present. The [offline checks](scripts/check.py) validate the published metadata, view membership, links between tables, packaging and download guards. They do not retrieve third-party materials or repeat the clinical, engineering or forum assessments.

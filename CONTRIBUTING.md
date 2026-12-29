@@ -1,7 +1,7 @@
 # Contributing a finding
 
 1. Search for the incident, device, registry key and DOI first. Record a follow-up under its existing event when the evidence supports that link.
-2. Edit [projects.json](data/projects.json) for included findings or [leads.json](data/leads.json) for screening decisions. Use a new stable S-number for a new source. Provide a persistent link, an exact evidence location, terms, a quantity with its original unit, and a limitation. Document competing accounts. Choose access, window and phase from the existing public evidence, time coverage and operating context values. Keep charger-only labels with mixed causes out of the three component counts.
+2. Edit [projects.json](data/projects.json) for included findings or [leads.json](data/leads.json) for screening decisions. Use a new stable S-number with at least two digits for a new source. Provide a persistent link, an exact evidence location, terms, a quantity with its original unit, and a limitation. Document competing accounts. Choose access, window and phase from the existing public evidence, time coverage and operating context values. Keep charger-only labels with mixed causes out of the three component counts.
 3. Keep telemetry, registry narratives, reports, third-party contact information and private keys outside Git. For optional downloads add a pinned HTTPS path, exact bytes and published checksum or reviewed snapshot hash to [files.csv](data/files.csv).
 4. Follow [the classification rules](METHODS.md). Record the measurement topology, e.g. two parallel cells per channel. Unknown counts are null. A label, a repair, a voltage dip and a teardown finding carry different evidence.
 5. Run both offline commands in the README. Check the resulting CSV and HTML diff. Add checks and update version counts when changing the release. In your pull request identify what changed, how you verified it and which questions remain.
@@ -12,7 +12,7 @@ Report mistakes with a source ID, row or event key and the evidence for the corr
 
 Preserve existing C-numbers. For a new case use the next unused C-number, the Community collection and a tier from [Methods](METHODS.md). Add named HTTPS links to the initial report, relevant attachment post and any follow-up. Specify whether the same operator and equipment can be traced through those posts. Keep unrelated accounts separate. State the time anchor and give a reproducible row or frame selection. Include conflicting observations. Remove personal identifiers, precise locations and private links.
 
-Only add a raw_path when a numeric file has been assessed, its digest is pinned and the observation has an identified time anchor. Update the release checks and evidence notes accordingly. Never commit extracted traces. The release manifest in [build.py](scripts/build.py) must match the tracked files. Review each new file before adding it to both the manifest and Git.
+List reviewed attachment paths under `file_paths` for each community observation, including shared attachments only where relevant. Pin their sizes and digests in the manifest. Gateway exports and logs that begin during symptoms should appear only under `file_paths`. Update the release checks and evidence notes accordingly. Never commit extracted traces. The release manifest in [build.py](scripts/build.py) must match the tracked files. Review each new file before adding it to both the manifest and Git.
 
 ## Keep the reader guides in sync
 

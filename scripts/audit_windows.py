@@ -112,7 +112,7 @@ if __name__ == '__main__':
     args = p.parse_args()
     checked = 0
     for name, row in manifest().items():
-        sid = name[:3]
+        sid = name.split('/')[0]
         if sid not in audits or (args.only and args.only != sid):
             continue
         path = args.archive/name

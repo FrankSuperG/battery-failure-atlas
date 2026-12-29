@@ -10,29 +10,41 @@
   <a href="https://github.com/FrankSuperG/battery-failure-atlas/actions/workflows/check.yml"><img alt="Check atlas" src="https://github.com/FrankSuperG/battery-failure-atlas/actions/workflows/check.yml/badge.svg" /></a>
   <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/code-MIT-blue" /></a>
   <a href="https://creativecommons.org/licenses/by/4.0/"><img alt="Catalog license CC BY 4.0" src="https://img.shields.io/badge/catalog-CC--BY--4.0-blue" /></a>
-  <img alt="57 sources" src="https://img.shields.io/badge/sources-57-2f855a" />
-  <img alt="93 findings" src="https://img.shields.io/badge/findings-93-2b6cb0" />
+  <img alt="70 sources" src="https://img.shields.io/badge/sources-70-2f855a" />
+  <img alt="106 findings" src="https://img.shields.io/badge/findings-106-2b6cb0" />
 </p>
 
 **Battery Failure Atlas (BatFA)** is a searchable index of **battery failure data and diagnostic case studies**. Researchers and engineers can find raw battery management system (BMS) logs, compare field failures with controlled experiments, and check which diagnoses were supported by inspection or repair. Each entry links to the original source.
 
-**Why did the BMS report a low voltage on one cell?** Compare [cell voltage histories](#overvoltage-imbalance-and-thermal-precursors), [busbar inspections](#repairs-and-connection-faults) and [sensor checks](#voltage-acquisition-and-false-imbalance) to see how a weak cell, a poor connection or a measurement error can produce similar readings.
+**Start with the evidence you need.** [Raw BMS and CAN recordings](#raw-bms-downloads) · [Gateway and controller logs](#gateway-and-controller-logs) · [Fault mechanisms](#how-battery-faults-appear-in-the-data) · [Timing and repair evidence](#screen-by-evidence)
 
 ## What This Atlas Provides
 
-Version 0.8 covers **93 findings from 57 sources**. Of these, 81 describe field operation, service or system integration in vehicles, stationary storage, industrial equipment, medical devices and aerospace systems. The other 12 cover controlled laboratory tests.
+Version 0.9 covers **106 findings from 70 sources**. Of these, 94 describe field operation, service or system integration in vehicles, stationary storage, industrial equipment, medical devices and aerospace systems. The other 12 cover controlled laboratory tests.
 
 | Browse by fault | Examples | Topic guide and CSV |
 |---|---|---|
-| [Cells, modules and connections](#cells-modules-and-connections) | Internal shorts, self-discharge, voltage imbalance, loose terminals, busbar faults and thermal runaway | [49 findings](FAULTS/04-cells-and-connections/) |
-| [Sensors and measurement circuits](#sensors-and-measurement-circuits) | False imbalance alarms, thermistor faults, voltage acquisition errors and lost communication | [16 findings](FAULTS/02-sensors/) |
-| [Actuators and switching](#actuators-and-switching) | Stuck contactors, damaged coils, blocked precharge, power loss and heater control faults | [15 findings](FAULTS/03-actuators/) |
+| [Cells, modules and connections](#cells-modules-and-connections) | Internal shorts, self-discharge, voltage imbalance, loose terminals, busbar faults and thermal runaway | [51 findings](FAULTS/04-cells-and-connections/) |
+| [Sensors and measurement circuits](#sensors-and-measurement-circuits) | False imbalance alarms, thermistor faults, voltage acquisition errors and lost communication | [23 findings](FAULTS/02-sensors/) |
+| [Actuators and switching](#actuators-and-switching) | Stuck contactors, damaged coils, blocked precharge, power loss and heater control faults | [19 findings](FAULTS/03-actuators/) |
 | [Charging station faults](#charging-station-faults) | Interrupted charging, connector temperatures and protection events | [1 finding](FAULTS/05-charging/) |
 | [Laboratory failure tests](#laboratory-failure-tests) | Penetration, soft shorts, overcharge, heating, propagation, venting and particle ejection | [12 findings](FAULTS/06-lab-tests/) |
 
-**Looking for data to analyze?** Start with [8 downloadable BMS recordings](FAULTS/01-raw-bms/). Five include samples before a signal change, voltage extreme or restart. Two document operation before repair. One is linked to an accident whose time is unknown. The [download table](#raw-bms-downloads) lists signals, file sizes and time coverage. For studies of repair and diagnosis, browse [20 community cases](data/community.csv) or [13 findings with a failed cell position](data/indexed-field-failures.csv). These selections overlap.
+**Looking for data to analyze?** Start with [8 downloadable BMS and CAN recordings](FAULTS/01-raw-bms/). Five include samples before a signal change, voltage extreme or restart. Two document operation before repair. One is linked to an accident whose time is unknown. The [download table](#raw-bms-downloads) lists signals, file sizes and time coverage. Five additional [gateway and controller files](#gateway-and-controller-logs) cover system-level alarms and switching problems. For studies of repair and diagnosis, browse [33 community cases](data/community.csv) or [13 findings with a failed cell position](data/indexed-field-failures.csv). These selections overlap.
 
 [Full catalog](data/catalog.csv) · [Filter by timing and repair evidence](data/evidence-filter.csv) · [How to read the tables](#screen-by-evidence) · [Offline search](#faq)
+
+## How Battery Faults Appear in the Data
+
+**Why did the inverter report low battery voltage?** A cell can lose voltage under load, a connection can add resistance, a measurement can be wrong, or a switch can interrupt the power path. The diagram shows where these explanations differ and which observations help distinguish them.
+
+![A cell stack feeds an inverter through a joint, fuse and contactor. Voltage taps feed the BMS, which commands the contactor. Compare terminal measurements, sensing channels and switching feedback.](assets/fault-paths.svg)
+
+The diagram shows one cell voltage tap pair and a simplified switching circuit. The three classes describe the part of the system under study. A fault code alone cannot establish the failed component. The charging station data have mixed causes. Laboratory tests are grouped separately by experimental trigger.
+
+- **Cells and connections** · Compare the [loose busbar joint in C28](#repairs-and-connection-faults) with the [voltage spread in C20](#cell-labels-and-fleet-data). Only the first has a reported physical finding and recovery.
+- **Sensors and measurement** · [C21 and C31](#voltage-acquisition-and-false-imbalance) show disagreement between devices. At different locations or update times both readings can be valid.
+- **Actuators and switching** · [C24 and C26](#contactor-feedback-and-precharge-logs) separate repeated commands from a reported switch state. Neither measures contact motion directly.
 
 ## Choose a Dataset
 
@@ -40,6 +52,7 @@ Version 0.8 covers **93 findings from 57 sources**. Of these, 81 describe field 
 |---|---|---|
 | Compare voltage peaks with alarms | [BYD HVS · C01](#raw-bms-downloads) | Check four channel 58 peaks against a separate warning log. Clock alignment is provisional. |
 | Separate a sensing fault from cell imbalance | [U22 and CMU12](#voltage-acquisition-and-false-imbalance) | Compare the BMS indication with circuit inputs, outputs or a direct meter reading. |
+| Compare inverter and battery alarms | [Seplos and Dyness](#gateway-and-controller-logs) | Inspect both readings before and during the same alarm, then follow the reported changes. |
 | Decode contactor operation | [BMW i3 and BYD Dolphin](#contactor-feedback-and-precharge-logs) | One capture spans a restart with gaps. The other shows adjacent frames across a feedback change. |
 | Study faults identified during maintenance | [E-bike and STABL](#repairs-and-connection-faults) | Compare a parallel group replacement with two inspected busbar repairs. |
 | Train with position labels | [Xie and DeFault](#cell-labels-and-fleet-data) | Xie uses device and position keys. DeFault supplies short windows with column labels. |
@@ -47,22 +60,23 @@ Version 0.8 covers **93 findings from 57 sources**. Of these, 81 describe field 
 
 ## Screen by Evidence
 
-Two columns help you decide whether a record fits your study. **Raw BMS window** tells you when recording took place. **Repair cause** tells you what inspection and repair established. Click a timing label to download the file from its provider.
+Two columns help you decide whether a record fits your study. **Raw BMS window** tells you when recording took place. **Repair cause** tells you what inspection and repair established. Click a timing label to download the file from its provider. Gateway exports, controller messages and service readings appear in the evidence columns even when the raw BMS column shows a dash.
 
 | System | Raw BMS window | Repair cause | What you can establish |
 |---|---|---|---|
+| [Seplos storage · C21](#gateway-and-controller-logs) | — | Action | The gateway recorded an inverter alarm and battery monitor readings. Multiple changes preceded reported recovery. |
 | [Automated guided vehicle (AGV) accident](#raw-bms-downloads) · 296 MB | **[Incident-linked](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1)** | — | The filename links this log to an accident. The deposit gives no incident time or initiating cell. |
 | [STABL storage](#repairs-and-connection-faults) · 19.5 MB | [Pre-repair](https://zenodo.org/records/22281621/files/martincornejo%2FBatteryRecursiveGPs.jl-v0.1.0.zip?download=1) | **Confirmed** | Field inspection traced two anomalies to busbar contacts. Both were fixed. The recording already shows the anomalies. |
 | [BMW i3 · C04](#repairs-and-connection-faults) | — | **Owner** | Blown high-voltage fuse. The short CAN logs start during the symptom. |
 | [i-MiEV · C12](#repairs-and-connection-faults) | — | **Owner** | Loose nut at terminal 53. The owner reported recovery and provided spot readings. |
 
 - **Raw BMS window** gives the timing of a downloadable recording. **Pre-event** (5) includes samples before a signal change, extreme or restart. **Pre-repair** (2) may already show the fault. **Incident-linked** (1) has no verified incident time.
-- **Repair cause** distinguishes **Confirmed** (1 documented inspection and targeted repair), **Owner** (2 self-reported physical findings with recovery) and **Action** (19 interventions that do not isolate the cause by repair alone). A bench diagnosis can still identify a component.
+- **Repair cause** distinguishes **Confirmed** (1 documented inspection and targeted repair), **Owner** (4 self-reported physical findings with recovery) and **Action** (28 interventions that do not isolate the cause by repair alone). A bench diagnosis can still identify a component.
 - **—** means the required evidence was not verified. **N/A** marks controlled tests. Counts refer to findings. A single system may have several findings.
 
 **Timing matters for prediction.** The AGV log cannot establish a warning time. The STABL study identifies two faulty busbar contacts, and both anomalies are already visible in the recording. No case in this release combines a verified pre-failure trace with a repair-confirmed cause on the same system.
 
-**How to read the index.** S-numbers identify sources. C01–C20 identify community accounts. Other keys identify reports, vehicles or tests. Follow the links in the first column to the original evidence. A *listed* series has a public description but its contents were not checked. A *plot* or *summary* means no corresponding numeric trace was verified. Owner repairs are self-reported.
+**How to read the index.** S-numbers identify sources. C01–C33 identify community cases. Other keys identify reports, vehicles or tests. Follow the links in the first column to the original evidence. A *listed* series has a public description but its contents were not checked. A *plot* or *summary* means no corresponding numeric trace was verified. Owner repairs are self-reported.
 
 ## Raw BMS downloads
 
@@ -91,6 +105,21 @@ Select a timing label to download the original file. Sizes use decimal units. Th
 |---|:---:|:---:|---|---|
 | **AGV · accident**<br>[S34 · Accident AGV](https://zenodo.org/records/22731857) · CSV · 296.39 MB | **[Incident-linked](https://zenodo.org/records/22731857/files/Accident_AGV_Battery_Raw_Dataset.csv?download=1)** | — | 2,506,116 rows with eight voltage channels per BMS ID, current and temperatures. Separate BMS IDs 0 and 1 before sorting. | The accident time is missing. Both streams have time reversals, duplicate timestamps and gaps over 48 days. |
 
+## Gateway and controller logs
+
+These five files complement the eight BMS downloads. The gateway exports show measurements before an **inverter alarm**. They combine devices with potentially different update times. The control logs start during a reported problem. None establishes a physical failure time.
+
+> **Data handling.** The first C21 CSV and the C22 workbook contain device serial numbers at the source. Keep originals local. Omit identifiers from extracts and check the provider’s terms before sharing any data.
+
+| System and case | Direct downloads | What to look for |
+|---|---|---|
+| [Seplos · C21](#voltage-acquisition-and-false-imbalance) | [16:30 CSV · 28 kB](https://community.victronenergy.com/uploads/short-url/qz6u0BpHIROuLrIbXtDta0UOexp.csv) · [22:22 CSV · 51 kB](https://community.victronenergy.com/uploads/short-url/dLPK5han2ly3c2gxQgLuqp9k4nl.csv) | Compare the VE.Bus voltage with Battery Monitor 512 on line 10 of the earlier file. The first inverter alarm appears on line 14. |
+| [Dyness · C22](#voltage-acquisition-and-false-imbalance) | [Workbook ZIP · 302 kB](https://community.victronenergy.com/uploads/short-url/6F77EQbC1viXGOOT77zs3Bv1L7e.zip) | Compare worksheet rows 165–166. The inverter alarm and ripple warning appear together while the battery monitor reports no low-voltage alarm. |
+| [MEB · C24](#contactor-feedback-and-precharge-logs) | [Controller TXT · 14 kB](https://github.com/user-attachments/files/21822363/log_00-00-29.txt) | Count start and disable messages. The log starts during repeated precharge attempts. |
+| [FoxESS EP11 · C25](#temperature-current-and-communication) | [CAN TXT · 12 kB](https://github.com/user-attachments/files/26032906/canlog_00-26-51.txt) | Inspect RX0 frames with ID `1872` alongside the driver change. The alarm time is unknown. |
+
+[Browse all checked community files](data/community-files.csv) · [Reproduce these observations](METHODS.md#gateway-and-controller-recordings)
+
 ## Sensors and measurement circuits
 
 [Voltage and imbalance](#voltage-acquisition-and-false-imbalance) · [Temperature, current and communication](#temperature-current-and-communication)
@@ -101,6 +130,11 @@ A high or low BMS value can arise between the cell terminals and the recorded si
 
 | System and source | Raw BMS window | Repair cause | Evidence available | What was localized |
 |---|:---:|:---:|---|---|
+| **Seplos · AC transfer**<br>[S91 · C21](https://community.victronenergy.com/t/multiplus-ii-shutdown-on-low-battery-with-fully-charged-seplos-lifepo/49681/75)<br>[Logs and initial report](https://community.victronenergy.com/t/multiplus-ii-shutdown-on-low-battery-with-fully-charged-seplos-lifepo/49681/1) · [Operating changes](https://community.victronenergy.com/t/multiplus-ii-shutdown-on-low-battery-with-fully-charged-seplos-lifepo/49681/55) | — | Action | Two VRM exports. At 16:35:20 the [first CSV](https://community.victronenergy.com/uploads/short-url/qz6u0BpHIROuLrIbXtDta0UOexp.csv) shows 23.46 V at VE.Bus and 53.34 V at the battery monitor. The [later CSV](https://community.victronenergy.com/uploads/short-url/dLPK5han2ly3c2gxQgLuqp9k4nl.csv) also contains alarm rows. | The owner reported better operation after wiring and setting changes, then success with a different inverter. The cause of the discrepancy is unresolved. |
+| **Dyness · inverter shutdown**<br>[S92 · C22](https://community.victronenergy.com/t/low-battery-voltage-error-on-multiplus-ii-10000-140-with-dyness-dl5-0c-batteries-with-heating/46525/15)<br>[Initial report](https://community.victronenergy.com/t/low-battery-voltage-error-on-multiplus-ii-10000-140-with-dyness-dl5-0c-batteries-with-heating/46525/1) · [Workbook post](https://community.victronenergy.com/t/low-battery-voltage-error-on-multiplus-ii-10000-140-with-dyness-dl5-0c-batteries-with-heating/46525/9) | — | Action | [Gateway workbook](https://community.victronenergy.com/uploads/short-url/6F77EQbC1viXGOOT77zs3Bv1L7e.zip) with 1,009 timestamped rows. All 40 inverter low-battery alarm rows show a DC ripple warning and a clear battery monitor low-voltage flag. | The owner changed the battery cables and removed a current transformer, then reported nearly 30 hours without recurrence. The two effects cannot be separated. |
+| **BMV-712 · house bank**<br>[S100 · C30](https://community.victronenergy.com/t/bmv-712-smart-showing-9-87v-when-battery-bank-is-actually-13-2v-what-s-wrong/31531/10)<br>[Display swap](https://community.victronenergy.com/t/bmv-712-smart-showing-9-87v-when-battery-bank-is-actually-13-2v-what-s-wrong/31531/3) · [Meter location](https://community.victronenergy.com/t/bmv-712-smart-showing-9-87v-when-battery-bank-is-actually-13-2v-what-s-wrong/31531/7) | — | Action | A second monitor also showed about 9.8 V. A multimeter read 13.2 V at the battery. | The owner reported normal operation after shunt replacement. The account cannot separate shunt electronics from a change at the connections. |
+| **Pylontech · remote sensing**<br>[S101 · C31](https://community.victronenergy.com/t/multiplus-ii-measures-6v-higher-than-pylontech-bms/59243/14)<br>[Initial conditions](https://community.victronenergy.com/t/multiplus-ii-measures-6v-higher-than-pylontech-bms/59243/1) | — | Action | Reported inverter and BMS readings changed from 57.62 and 51.65 V to 51.68 and 51.63 V. | Changing the sensing configuration reduced disagreement from 5.97 to 0.05 V. No independent reference establishes absolute accuracy. |
+| **SmartShunt · serial interface**<br>[S102 · C32](https://community.victronenergy.com/t/high-voltages-being-reported-by-smart-shunt/18562/5)<br>[Initial reading](https://community.victronenergy.com/t/high-voltages-being-reported-by-smart-shunt/18562/1) | — | Action | The owner reported more than 250 V on a 12 V system. The displayed value fell when the serial interface was disconnected and rose when reconnected. | An adapter change reportedly improved the reading. No physical overvoltage was verified. |
 | **Medical battery · U22**<br>[S56 · 20778765](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20778765&pc=DSQ) | — | Action | A battery swap cleared the alarm. Return testing found normal cell voltages and IC inputs. | Damage to sensing IC U22 distorted outputs 2 and 3, creating a false imbalance. |
 | **Medical battery · B0003**<br>[S56 · 20095962](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=20095962&pc=DSQ) | — | Action | All charger slots indicated trouble. A new battery was issued. Return inspection found charged cells and normal IC inputs. | The manufacturer found damaged U22 outputs on channels 2 and 3. |
 | **Medical battery · B0003**<br>[S56 · 21414705](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfmaude/detail.cfm?mdrfoi__id=21414705&pc=DSQ) | — | Action | A battery swap cleared the alarm. The returned battery reproduced it with abnormal U22 outputs and nominal inputs. | Affected channels and the cause of the IC anomaly remain unresolved. |
@@ -114,6 +148,8 @@ A high or low BMS value can arise between the cell terminals and the recorded si
 
 | System and source | Raw BMS window | Repair cause | Evidence available | What was localized |
 |---|:---:|:---:|---|---|
+| **Cerbo GX MK2 · temperature inputs**<br>[S99 · C29](https://community.victronenergy.com/t/cerbo-gx-temp-sensor-inputs-not-working/20203/8)<br>[Initial setup](https://community.victronenergy.com/t/cerbo-gx-temp-sensor-inputs-not-working/20203/1) · [Probe checks](https://community.victronenergy.com/t/cerbo-gx-temp-sensor-inputs-not-working/20203/4) | — | Action | The installer reported no voltage at the input terminals and no probe detection. Four probes registered on a replacement gateway. | The probes monitored an equipment compartment. The failure was localized only to the gateway installation, outside the pack. |
+| **FoxESS EP11 · monitoring**<br>[S95 · C25](https://github.com/dalathegreat/Battery-Emulator/pull/2710)<br>[Initial symptoms](https://github.com/dalathegreat/Battery-Emulator/issues/1664) · [Profile change and log](https://github.com/dalathegreat/Battery-Emulator/issues/1664#issuecomment-4069566783) | — | Action | A revised controller profile cleared an overvoltage indication. The [later CAN capture](https://github.com/user-attachments/files/26032906/canlog_00-26-51.txt) contains 235 RX0 and 31 TX1 frames. | The operator still reported a missing-battery alarm and no closure. A merged driver change addresses keep-alive and voltage limits. No successful retest on this unit was verified. |
 | **AGV · CELL TEMP**<br>[S34 · Case 2 · CELL TEMP](https://zenodo.org/records/22731857) | [Pre-event](https://zenodo.org/records/22731857/files/AGV_Anomaly_Detection_Case2_Battery_Raw_Dataset.csv?download=1) | — | Raw CSV. Each BMS ID has eight steps of at least 5 °C within 60 s. Largest changes were 12.11 and 12.18 °C. | The two streams change 2–3 s apart. Physical heating, channel selection and acquisition effects remain possible. |
 | **BYD HVS · historical alarms**<br>[S73 · C02](https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431786#post4431786)<br>[Native history](https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431741#post4431741) | — | — | [Native events](https://www.photovoltaikforum.com/core/file-download/525434/). Six temperature fault rows also flag BIC communication loss. One adds a voltage sampling cable flag. | These snapshots predate the C01 recording. No continuous pre-alarm trace or probe number is available for these flags. |
 | **BYD HVS · Fronius code 29**<br>[S79 · C08](https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115931#post4115931)<br>[Recurrence](https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=3893570#post3893570) | — | Action | [Charging alert](https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=3733075#post3733075) and [owner follow-up](https://www.photovoltaikforum.com/thread/227223-fronius-gen24-byd-hvs-fehler-untertemperatur-beim-laden/?postID=4115878#post4115878). | No recurrence reported after the top controller was replaced. The specific sensing element remains unknown. |
@@ -135,6 +171,8 @@ Power loss can occur when a controller blocks precharge, a fuse opens, an interl
 |---|:---:|:---:|---|---|
 | **BMW i3 · Solax**<br>[S71 · Issue 3126](https://github.com/dalathegreat/Battery-Emulator/issues/3126#issuecomment-6313462727) | [Pre-event](https://github.com/user-attachments/files/33763238/can_log.txt) | — | CAN log. 109 frames indicate engaged and unblocked. After the restarts, 142 and 125 frames indicate open and blocked. | Median current changed from 7.8 A to 0 A. Reset gaps prevent locating the switching instant or proving coil failure. |
 | **BYD Dolphin**<br>[S72 · Issue 1043](https://github.com/dalathegreat/Battery-Emulator/issues/1043#issuecomment-2783028176) | [Pre-event](https://github.com/user-attachments/files/19631289/canlog.txt) | — | CAN log. Byte 0 bit 7 rises at 2.609 s and falls between 1116.127 and 1116.227 s. | Commanded shutdown, protection and a test stop remain possible. There is no independent auxiliary contact measurement. |
+| **MEB · precharge retries**<br>[S94 · C24](https://github.com/dalathegreat/Battery-Emulator/pull/1439)<br>[Report and log](https://github.com/dalathegreat/Battery-Emulator/issues/1432) | — | — | The [controller log](https://github.com/user-attachments/files/21822363/log_00-00-29.txt) contains 70 start and 71 disable messages from 27.080 to 29.180 s. | The merged change prevents automatic retries after a failure. The messages cannot count physical relay cycles. No same-unit retest was verified. |
+| **Tesla Model 3 · Fronius Verto**<br>[S96 · C26](https://github.com/dalathegreat/Battery-Emulator/issues/2129#issuecomment-4129009410)<br>[State excerpt](https://github.com/dalathegreat/Battery-Emulator/issues/2129) | — | Action | The controller reported the positive side stuck open at 125.001 and 126.001 s. The owner reported closure after replacing the power conversion system. | The owner later described an inverter interruption with the pack contactors still closed. This case and C03 have different operators and inverters. |
 | **Tesla Model 3 · Deye**<br>[S74 · C03](https://github.com/dalathegreat/Battery-Emulator/issues/2257#issuecomment-4355109625) | — | Action | [Controller log](https://github.com/dalathegreat/Battery-Emulator/issues/2257#issuecomment-4318440299) with 38 samples. A [separate excerpt](https://github.com/dalathegreat/Battery-Emulator/issues/2257#issuecomment-4318548139) indicates positive side stuck open in 8 of 11 samples. | Closure reportedly returned after power conversion system replacement. The interlock and low-voltage supply also changed. |
 | **SMA SBS 2.5**<br>[S85 · C15](https://github.com/dalathegreat/Battery-Emulator/issues/1959#issuecomment-3797011480)<br>[Pairing capture](https://github.com/dalathegreat/Battery-Emulator/issues/1959#issuecomment-3765903788) | — | — | [Inverter trace](https://github.com/user-attachments/files/24699269/HVS_Pairing_Start-4-CanStocktNachContaktorsClosing.trc.txt). 726 pairing frames, none with ID 0x610. | A firmware change resolved pairing. A later isolation-related contactor opening cannot be synchronized with this trace. |
 
@@ -144,6 +182,8 @@ For a similar symptom caused by a reported **high-voltage fuse**, see BMW i3 C04
 
 | System and source | Raw BMS window | Repair cause | Evidence available | What the evidence supports |
 |---|:---:|:---:|---|---|
+| **Nissan Leaf · relay drive**<br>[S93 · C23](https://github.com/dalathegreat/Battery-Emulator/issues/488#issuecomment-2417533292)<br>[Initial setup](https://github.com/dalathegreat/Battery-Emulator/issues/488) · [Control readings](https://github.com/dalathegreat/Battery-Emulator/issues/488#issuecomment-2393476623) | — | Action | The operator saw the external solid-state relay indicator light at 3.22 V but reported switching only near 3.85 V. | Switching reportedly worked for a week after relay replacement. Interface compatibility and a component defect remain possible. |
+| **Lynx BMS NG · return inspection**<br>[S103 · C33](https://community.victronenergy.com/t/high-soc-and-low-voltage-alarm-shutdown/51991/10)<br>[Initial report](https://community.victronenergy.com/t/high-soc-and-low-voltage-alarm-shutdown/51991/1) · [No closure](https://community.victronenergy.com/t/high-soc-and-low-voltage-alarm-shutdown/51991/8) | — | — | The operator reported a shutdown at 96% SOC, a 13.29 V reading just beforehand and later failure to close. | The owner relayed a distributor diagnosis at BMS level. Replacement was pending. Neither contactor damage nor recovery was verified. |
 | **Toyota RAV4 EV · BMS_f073**<br>[S80 · C09](https://www.myrav4ev.com/threads/how-to-test-hv-contactors-bms_f073.2871/#post-34767)<br>[Alert](https://www.myrav4ev.com/threads/how-to-test-hv-contactors-bms_f073.2871/#post-33871) | — | Action | Owner measured 1.3 Ω across one nominally open contactor and later drove after contactor and service-disconnect work. | The reported resistance is anomalous. Test conditions, pole and welding remain unverified. |
 | **Toyota RAV4 EV · restart failure**<br>[S81 · C10](https://www.myrav4ev.com/threads/1063-check-ev-but-no-tpd-alerts.2918/#post-34429)<br>[Symptoms](https://www.myrav4ev.com/threads/1063-check-ev-but-no-tpd-alerts.2918/#post-34290) · [Code interpretation](https://www.myrav4ev.com/threads/1063-check-ev-but-no-tpd-alerts.2918/#post-34302) | — | Action | [Diagnostic screen](https://www.myrav4ev.com/threads/1063-check-ev-but-no-tpd-alerts.2918/#post-34301), BMS_f073 discussion and replacement report. | Normal operation reportedly returned after replacing both contactors. No pole-level inspection. |
 | **Toyota RAV4 EV · charging alert**<br>[S82 · C11](https://www.myrav4ev.com/threads/my-new-check-ev-message-pop-up-bms_f038.2825/page-4#post-34011)<br>[First report](https://www.myrav4ev.com/threads/my-new-check-ev-message-pop-up-bms_f038.2825/#post-33396) · [Diagnostic discussion](https://www.myrav4ev.com/threads/my-new-check-ev-message-pop-up-bms_f038.2825/#post-33400) | — | Action | BMS_f038 discussion, repeated switching sounds and [replacement](https://www.myrav4ev.com/threads/my-new-check-ev-message-pop-up-bms_f038.2825/page-3#post-33774). | The owner drove regularly for five to six weeks after replacement. No continuous diagnostic trace. |
@@ -189,6 +229,8 @@ The key distinction is the unit of the label. A vehicle-level anomaly can suppor
 | **Egyptian e-bike · 13S4P**<br>[S29](https://zenodo.org/records/24138446) | [Pre-repair](https://zenodo.org/records/24138446/files/ebike-pack-dataset.zip?download=1) | Action | Before and after logs. The pre-repair file has 1,305 rows with a group 8 voltage. | All four cells in parallel group 8 were replaced. The measurements cannot isolate a single member. |
 | **STABL · second-life storage**<br>[S30](https://zenodo.org/records/22281621) · [Study](https://arxiv.org/pdf/2609.04487#page=14) | [Pre-repair](https://zenodo.org/records/22281621/files/martincornejo%2FBatteryRecursiveGPs.jl-v0.1.0.zip?download=1) | **Confirmed** | Voltage archive. Both affected channels are populated in 3,558 rows. Each monitors two parallel cells. | Inspection located busbar contact faults at P1M6C1 and P3M5C12. Both connections were repaired. These are passive joints. |
 | **RWTH M5BAT · Pb1**<br>[S47 · 2023-08-10](https://publications.rwth-aachen.de/record/1038622) · [Study](https://www.mdpi.com/1996-1073/19/17/4141) | — | Action | Listed 4.33 GB archive of one-second string current, voltage, energy and temperature measurements. | A high-resistance cell repeatedly tripped protection. Bypass changed 300S to 299S. Voltage monitoring covered three-cell groups. |
+| **MultiPlus · DC cable**<br>[S97 · C27](https://community.victronenergy.com/t/at-full-charge-multiplus-is-giving-low-battery-alarm-battery-low-voltage-shutting-down/34366/4)<br>[Report and readings](https://community.victronenergy.com/t/at-full-charge-multiplus-is-giving-low-battery-alarm-battery-low-voltage-shutting-down/34366/1) | — | **Owner** | Low-voltage shutdown under load. The owner cited 12.85 V at the battery and 12.15 V at the inverter. | A corroded wire between the main switch and main fuse was replaced. The owner reported recovery. |
+| **Caravan · positive busbar**<br>[S98 · C28](https://community.victronenergy.com/t/new-multiplus-setup-advice-not-sure-if-this-is-charging-the-battery/58101/4)<br>[Initial symptoms](https://community.victronenergy.com/t/new-multiplus-setup-advice-not-sure-if-this-is-charging-the-battery/58101/1) | — | **Owner** | The owner measured 13.27 V at the battery and 0.66 V at the inverter. A nut between the 300 A fuse and busbar was loose. | After tightening the joint the owner measured 13.27 V at the inverter and observed charging. These are spot readings. |
 | **BMW i3 · high-voltage fuse**<br>[S75 · C04](https://github.com/dalathegreat/Battery-Emulator/issues/2313#issuecomment-5127765762)<br>[Third capture](https://github.com/dalathegreat/Battery-Emulator/issues/2313#issuecomment-4612227591) · [Second pack](https://github.com/dalathegreat/Battery-Emulator/issues/2313#issuecomment-4740992450) | — | **Owner** | Three short CAN captures [A](https://github.com/user-attachments/files/27648330/canlog_00-40-58.txt), [B](https://github.com/user-attachments/files/27648348/canlog_00-45-23.txt), [C](https://github.com/user-attachments/files/28550360/canlog_01-16-35.txt). Each 0x112 stream spans less than 1 s during integration. | The operator reported a blown fuse and recovery after replacement. Its opening time and cause are unknown. A second pack had a separate imbalance. |
 | **Mitsubishi i-MiEV · P1A71**<br>[S83 · C12](https://myimiev.com/threads/tech-help-needed-with-battery-temp-sensor-solved.5159/#post-45515)<br>[Reproduction](https://myimiev.com/threads/tech-help-needed-with-battery-temp-sensor-solved.5159/#post-45467) | — | **Owner** | T40 reportedly rose from 2 to 30 °C over 200 m. Shutdown followed at 60 °C. | The owner found a loose nut at terminal 53 and reported resolution. An apparent temperature fault can point to a connection problem. |
 | **BYD B-Box HV · 6009**<br>[S84 · C13](https://www.photovoltaikforum.com/thread/251567-batterie-byd-hvs-10-2-pl%C3%B6tzlich-aus/?postID=4520404#post4520404)<br>[Owner report](https://www.photovoltaikforum.com/thread/251567-batterie-byd-hvs-10-2-pl%C3%B6tzlich-aus/?postID=4439368#post4439368) | — | Action | Module 4 of 7 reportedly showed no voltage. [Isolation](https://www.photovoltaikforum.com/thread/251567-batterie-byd-hvs-10-2-pl%C3%B6tzlich-aus/?postID=4444364#post4444364) restored operation with six modules. | A replacement arrived. Full post-installation behavior and the internal cause remain unverified. |
@@ -281,6 +323,8 @@ Use controlled tests to study a known trigger or a measured physical response. T
 
 ## FAQ
 
+**How do I find pre-alarm data?** In the [evidence filter](data/evidence-filter.csv), use `Public evidence = Gateway export` and `Time coverage = Before alarm` for the two inverter cases. Use `Raw BMS timing = Pre-event` for the five BMS or CAN recordings. Keep these groups separate when estimating warning times.
+
 **How can I explore the data without code?** Use the tables above or open [FAULTS](FAULTS/) for a single topic. For interactive search, use **Code → Download ZIP**, extract the repository and open [index.html](index.html) locally. Search by source ID, case ID or fault code, expand a row and export the selection as CSV.
 
 **Can I use the last sample as failure time?** Only if the source identifies it that way. A restart, a repair and a reported alarm have different time references. Preserve the original timestamps and check gaps before calculating lead time.
@@ -321,6 +365,13 @@ python3 scripts/collect_field.py ../battery-data S73 S76 S90 --fetch
 python3 scripts/audit_community.py ../battery-data S73 S76 S90
 ```
 
+For the five gateway and controller files above, the combined download is 406,307 bytes.
+
+```sh
+python3 scripts/collect_field.py ../battery-data S91 S92 S94 S95 --fetch
+python3 scripts/audit_community.py ../battery-data S91 S92 S94 S95
+```
+
 For the pre-repair archives select S29 and S30. For the contactor logs select S71 and S72. Then run `python3 scripts/audit_windows.py ../battery-data`. The collector limits each selection to 500 MiB per source and 1,024 MiB of new data per invocation. Use individual [manifest paths](data/files.csv) for larger sources such as S34. The optional [archive audit](scripts/audit_field.py) requires bsdtar with RAR support for S26.
 
 ## Research Collaboration
@@ -333,6 +384,6 @@ We welcome field cases from vehicle fleets, energy storage operators and repair 
 
 [Contributions](CONTRIBUTING.md) are especially useful when a timestamped trace, a device or channel identifier and a later inspection can be matched. Include original links and any uncertainty about that match.
 
-Cite the original source and version first. For the index, cite *Feng Guo, Battery Failure Atlas (BatFA), v0.8*, the Git commit and the source or case IDs used.
+Cite the original source and version first. For the index, cite *Feng Guo, Battery Failure Atlas (BatFA), v0.9*, the Git commit and the source or case IDs used.
 
 See [licensing and source attribution](NOTICE.md) for reuse guidance. Original code and documentation use the [MIT license](LICENSE). Original catalog descriptions and compilation use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) where rights are held. External measurements, reports and attachments remain with their providers and retain their own terms.

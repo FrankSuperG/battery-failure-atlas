@@ -2,6 +2,7 @@
 import csv
 import json
 import sys
+import re
 from pathlib import Path
 from collect_field import manifest, verify
 
@@ -12,7 +13,9 @@ out = csv.writer(sys.stdout, lineterminator='\n')
 out.writerow(['Path','Status','Bytes','SHA256','Source MD5','Verification'])
 files = manifest()
 bad = False
-for path in sorted(root.glob('S[0-9][0-9]/*')):
+for path in sorted(root.glob('S[0-9][0-9]*/*')):
+    if not re.fullmatch(r'S[0-9]{2,}', path.parent.name):
+        continue
     if path.name.startswith('.') or path.name.endswith('.receipt.json') or not path.is_file():
         continue
     name = path.relative_to(root).as_posix()
@@ -30,7 +33,7 @@ for path in sorted(root.glob('S[0-9][0-9]/*')):
                 raise ValueError('Receipt symlink')
             r = json.loads(receipt.read_bytes())
             if (r['id'],r['file'],r['size'],r['sha256'],r['source_md5'] or '') != (
-                    name[:3], name, path.stat().st_size, sha, md5):
+                    path.parent.name, name, path.stat().st_size, sha, md5):
                 raise ValueError('Receipt mismatch')
             status = 'Verified'
             note = ('Published MD5 + size' if md5 else 'Snapshot size') + ' + SHA256 + receipt'

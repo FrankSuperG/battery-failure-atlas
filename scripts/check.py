@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from collections import Counter
 from collect_field import ROOT, manifest, verify
@@ -26,14 +27,14 @@ def table(name):
 assert query('PRAGMA integrity_check') == 'ok'
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
 catalog = table('catalog.csv')
-assert query('SELECT count(*) FROM catalog') == len(catalog) == 93
-assert query('SELECT count(*) FROM projects') == 57
-assert query("SELECT count(*) FROM projects WHERE scenario='Field'") == 45
+assert query('SELECT count(*) FROM catalog') == len(catalog) == 106
+assert query('SELECT count(*) FROM projects') == 70
+assert query("SELECT count(*) FROM projects WHERE scenario='Field'") == 58
 assert query('SELECT count(*) FROM indexed_field_failures') == 13
 assert dict(db.execute('SELECT category,count(*) FROM field_evidence GROUP BY category')) == {
-    'Battery':49,'Sensor':16,'Actuator':15,'Mixed':1}
+    'Battery':51,'Sensor':23,'Actuator':19,'Mixed':1}
 assert dict(db.execute('SELECT tier,count(*) FROM community GROUP BY tier')) == {
-    'Log review':5,'Repair follow-up':10,'Context only':5}
+    'Log review':9,'Repair follow-up':19,'Context only':5}
 assert table('indexed-field-failures.csv') == [r for r in catalog if r['Identification']=='Indexed failure']
 assert query('SELECT count(*) FROM indexed_field_failures') == len(table('indexed-field-failures.csv'))
 assert not query("SELECT count(*) FROM catalog WHERE category != 'Battery' AND confirmed_cells IS NOT NULL")
@@ -55,12 +56,12 @@ assert {(r['Source ID'],r['Fault class']) for r in windows} == {('S29','Battery'
 assert all(not r['Documented cells'] and r['Raw window URL'].startswith('https://') for r in windows)
 assert sorted(db.execute('SELECT id,record,raw_url FROM raw_bms_windows'))==sorted((r['Source ID'],r['Record ID'],r['Raw window URL']) for r in windows)
 page = (ROOT / 'index.html').read_text(encoding='utf8')
-payload = json.JSONDecoder().raw_decode(page.split('const {rows,columns,leads,files,followups}=',1)[1])[0]
+payload = json.JSONDecoder().raw_decode(page.split('const {rows,columns,leads,files,followups,caseFiles}=',1)[1])[0]
 assert all(token not in page for token in ['__ICON__','__LOGO__','__ATLAS_DATA__'])
 assert not any((data/name).exists() for name in ['snapshot-positions.csv','field-positions.csv','agv-coverage.csv','snapshot-codes.csv'])
 community=table('community.csv')
 assert community==sorted((r for r in field if r['Community evidence']),key=lambda r:r['Record ID'])
-assert {r['Record ID'] for r in community}=={f'C{i:02}' for i in range(1,21)}
+assert {r['Record ID'] for r in community}=={f'C{i:02}' for i in range(1,34)}
 assert query('SELECT count(*) FROM community_evidence')==len(community)
 assert not query("SELECT count(*) FROM community_evidence WHERE confirmed_cells IS NOT NULL")
 assert sorted(db.execute('SELECT case_id,label,url FROM community JOIN evidence_links USING(oid)'))==sorted(
@@ -70,6 +71,19 @@ assert {r['Record ID'] for r in community if r['Community evidence']=='Context o
 assert all(r['Source ID']=='S73' for r in community if r['Record ID'] in ('C01','C02'))
 assert not query("SELECT count(*) FROM pre_event WHERE id='S73' AND record='C02'")
 assert payload['files'] == list(manifest().values())
+attachments = table('community-files.csv')
+assert len(attachments)==18 and len({r['Download URL'] for r in attachments})==16
+assert [tuple(r.values()) for r in attachments] == [
+    tuple(map(str, row)) for row in db.execute('SELECT * FROM community_files ORDER BY record,path')]
+assert {r['Manifest path'] for r in attachments} == {
+    name for name in manifest() if name.split('/')[0] in {r['Source ID'] for r in community}}
+assert {(r['Record ID'],r['Manifest path']) for r in attachments} == {
+    (case,path) for case,paths in payload['caseFiles'].items() for path in paths}
+assert set(payload['caseFiles']['C02']) == {'S73/PV-525434.zip','S73/PV-525444.zip'}
+assert {r['Record ID'] for r in community if r['Public evidence']=='Gateway export'} == {'C21','C22'}
+assert query("SELECT count(*) FROM pre_event WHERE access='Gateway export' AND bms_url=''") == 2
+assert not query("SELECT count(*) FROM raw_bms_windows WHERE access='Gateway export'")
+assert query("SELECT count(*) FROM catalog WHERE id IN ('S100','S101','S102','S103')") == 4
 assert [{label: str(row[k]) if row[k] is not None else '' for k,label in payload['columns'].items()}
         for row in payload['rows']] == catalog
 # Data availability alone does not establish a pre-event window.
@@ -81,18 +95,32 @@ quick = table('evidence-filter.csv')
 keys = list(quick[0])
 assert Counter(tuple(r[k] for k in keys) for r in quick) == Counter(tuple(r[k] for k in keys) for r in catalog)
 assert dict(db.execute('SELECT bms,count(*) FROM catalog GROUP BY bms')) == {
-    'Incident-linked':1,'Pre-event':5,'Pre-repair':2,'Not verified':73,'N/A':12}
+    'Incident-linked':1,'Pre-event':5,'Pre-repair':2,'Not verified':86,'N/A':12}
 assert dict(db.execute('SELECT repair,count(*) FROM catalog GROUP BY repair')) == {
-    'Confirmed':1,'Owner':2,'Action':19,'Not verified':59,'N/A':12}
+    'Confirmed':1,'Owner':4,'Action':28,'Not verified':61,'N/A':12}
 assert db.execute("SELECT id,record FROM catalog WHERE bms='Incident-linked'").fetchall()==[('S34','Accident AGV')]
 assert db.execute("SELECT id,bms FROM catalog WHERE repair='Confirmed'").fetchall()==[('S30','Pre-repair')]
-assert set(db.execute("SELECT record FROM catalog WHERE repair='Owner'"))=={('C04',),('C12',)}
+assert set(db.execute("SELECT record FROM catalog WHERE repair='Owner'"))=={('C04',),('C12',),('C27',),('C28',)}
 assert not query("SELECT count(*) FROM catalog WHERE bms='Incident-linked' AND repair IN ('Confirmed','Owner')")
 assert not query("SELECT count(*) FROM catalog WHERE (scenario='Induced') != (bms='N/A' AND repair='N/A')")
 assert not query("SELECT count(*) FROM catalog WHERE bms_url!='' AND NOT EXISTS (SELECT 1 FROM files WHERE source_id=catalog.id AND url=bms_url AND snapshot_sha256!='')")
 assert Counter((r['Source ID'],r['Record ID'],r['Raw BMS timing'],r['Repair cause'],r['Raw BMS download']) for r in quick) == Counter(db.execute('SELECT id,record,bms,repair,bms_url FROM catalog'))
 # Check the reader-facing tables, direct file links and navigation.
 readme = (ROOT / 'README.md').read_text(encoding='utf8')
+assert f'{len(catalog)} findings from {query("SELECT count(*) FROM projects")} sources' in readme
+assert f'[{len(community)} community cases]' in readme
+assert f'Of these, {len(field)} describe field operation' in readme
+assert f'**Action** ({sum(r["Repair cause"]=="Action" for r in field)} interventions' in readme
+assert f'**Owner** ({sum(r["Repair cause"]=="Owner" for r in field)} self-reported' in readme
+diagram = ET.parse(ROOT / 'assets/fault-paths.svg').getroot()
+assert diagram.find('{*}title') is not None and diagram.find('{*}desc') is not None
+assert '](assets/fault-paths.svg)' in readme
+for element in diagram.iter():
+    assert element.tag.rsplit('}',1)[-1] not in ('script','foreignObject','image')
+    assert not any(k.lower().startswith('on') or k.endswith('href') for k in element.attrib)
+new_logs = [r for r in attachments if r['Record ID'] in ('C21','C22','C24','C25')]
+assert len(new_logs)==5 and sum(int(r['Bytes']) for r in new_logs)==406307
+assert all(readme.count(']('+r['Download URL']+')')==2 for r in new_logs)
 for slug, title, group in TOPICS:
     subset = [r for r in payload['rows'] if selected(r, group)]
     validate_rows(section(readme, title), subset, group)
@@ -129,7 +157,7 @@ for name in ['README.md','data/README.md','NOTICE.md','CONTRIBUTING.md','METHODS
         if anchor:
             headings = re.findall(r'^#+ (.+)$',dest.read_text(encoding='utf8'),re.M)
             assert anchor in {re.sub(r'[^\w -]', '', h.lower()).replace(' ','-') for h in headings}, (name,link)
-with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.8.zip') as archive:
+with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.9.zip') as archive:
     assert not archive.testzip()
     released = {str(Path(x).relative_to('battery-failure-atlas')) for x in archive.namelist()}
     if (ROOT/'.git').exists():
@@ -145,7 +173,7 @@ with zipfile.ZipFile(ROOT / 'Battery-Failure-Atlas-v0.8.zip') as archive:
         assert relative.name not in ('storage.csv','START_HERE.md','agv-coverage.csv','snapshot-codes.csv')
         assert not relative.name.endswith(('-positions.csv','.receipt.json','.xlsx','.pkl'))
         if relative.parts[0]=='data':
-            assert relative.name in ('README.md','evidence-filter.csv','community.csv','raw-bms-windows.csv','catalog.csv','field-evidence.csv','files.csv','indexed-field-failures.csv','original-six.csv','projects.json','leads.json','atlas.sqlite')
+            assert relative.name in ('README.md','evidence-filter.csv','community.csv','community-files.csv','raw-bms-windows.csv','catalog.csv','field-evidence.csv','files.csv','indexed-field-failures.csv','original-six.csv','projects.json','leads.json','atlas.sqlite')
         content = archive.read(entry)
         assert all((b'/' + prefix + b'/') not in content for prefix in (b'Volumes', b'Users'))
         assert content == (ROOT / relative).read_bytes()

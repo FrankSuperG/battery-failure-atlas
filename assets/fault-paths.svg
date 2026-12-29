@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="604" viewBox="0 0 1060 604" role="img" aria-labelledby="title description">
+  <title id="title">Battery fault paths and the evidence that distinguishes them</title>
+  <desc id="description">A series cell stack feeds an inverter through a passive joint, fuse and main contactor. Voltage taps lead to the battery management system, which commands the contactor through a driver and coil. The three rows compare power path, measurement and actuation faults. All signal examples are illustrative.</desc>
+  <defs>
+    <marker id="sense" orient="auto" markerWidth="8" markerHeight="8" refX="6" refY="3" viewBox="0 0 6 6"><path d="M0 0 6 3 0 6Z" fill="#087568"/></marker>
+    <marker id="drive" orient="auto" markerWidth="8" markerHeight="8" refX="6" refY="3" viewBox="0 0 6 6"><path d="M0 0 6 3 0 6Z" fill="#b53e23"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#0a2341;font-size:20px}
+      .strong{font-weight:bold}.small{font-size:18px}.tag{font-weight:bold;fill:#fff;text-anchor:middle;font-size:18px}
+      .dim{fill:#4c6275}.teal{fill:#086959}.rust{fill:#ac351c}
+      .wire{stroke:#0a2341;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .lead{stroke:#087568;stroke-width:3;fill:none;stroke-linejoin:round}
+      .hair{stroke:#ccd9de;stroke-width:1.5}.head{font-size:16px;fill:#4c6275;letter-spacing:1.6px;font-weight:bold}
+    </style>
+  </defs>
+  <rect width="1060" height="604" rx="14" fill="#fff"/>
+  <rect x="1" y="1" width="1058" height="602" rx="14" stroke="#ccd9de" stroke-width="2" fill="none"/>
+  <!-- A single circuit. A bridge marks the sense lead crossing the power rail. -->
+  <path class="wire" d="M129 195V156H246M259 156H344M408 156H493M553 156H706M778 156H929V177M929 263V295H129V257M129 207V237"/>
+  <g class="wire">
+    <path d="M96 195H162M112 207H146M96 237H162M112 257H146"/>
+    <path d="M112 207H146M112 257H146" stroke-width="8"/>
+    <path d="M344 156H362M390 156H408"/>
+    <path d="M359 156h34" stroke="#0a2341" stroke-width="8"/>
+    <circle cx="353" cy="156" r="10" fill="#fff"/><circle cx="399" cy="156" r="10" fill="#fff"/>
+    <path d="M350 156h6m-3 -3v6m43 -3h6m-3 -3v6" stroke-width="2.3"/>
+    <rect x="493" y="145" width="60" height="22" rx="3" fill="#f3f6f9" stroke-width="3"/><path d="M493 156H553" stroke-width="2"/>
+    <path d="M706 156l64 -25"/><circle cx="706" cy="156" r="6" fill="#fff"/><circle cx="778" cy="156" r="6" fill="#fff"/>
+  </g>
+  <text x="97" y="180" text-anchor="end" class="strong">+</text><text x="97" y="281" text-anchor="end" class="strong">−</text>
+  <text x="68" y="228" text-anchor="middle" class="strong">Cells</text>
+  <text x="376" y="194" text-anchor="middle" class="strong">Busbar joint</text>
+  <text x="523" y="194" text-anchor="middle">Fuse</text>
+  <text x="742" y="194" text-anchor="middle" class="strong">Main contactor</text>
+  <g transform="translate(866 177)">
+    <rect width="126" height="86" rx="6" fill="#f0f4f8" stroke="#0a2341" stroke-width="3"/>
+    <path d="M42 20h42m-42 9h11m5 0h10m5 0h11" class="wire" stroke-width="3"/>
+    <text x="63" y="62" text-anchor="middle" class="strong">Inverter</text>
+  </g>
+  <!-- Voltage taps to the measurement front end -->
+  <g class="lead">
+    <path d="M171 156V55H336" marker-end="url(#sense)"/>
+    <path d="M129 222H242V167c14 0 14 -22 0 -22V86H336" marker-end="url(#sense)"/>
+  </g>
+  <circle cx="171" cy="156" r="6" fill="#087568"/><circle cx="129" cy="222" r="6" fill="#087568"/>
+  <text x="168" y="37" class="strong teal">Voltage taps</text>
+  <circle cx="132" cy="31" r="16" fill="#087568"/><text x="132" y="37" class="tag">2</text>
+  <rect x="336" y="26" width="297" height="85" rx="8" stroke="#087568" stroke-width="2.5" fill="#eaf6f3"/>
+  <text x="484" y="59" text-anchor="middle" class="strong teal">BMS</text>
+  <text x="484" y="86" text-anchor="middle" class="small teal">Measurement and control</text>
+  <!-- Control signal, then mechanical linkage -->
+  <path d="M634 69H694" stroke="#b53e23" stroke-width="3" marker-end="url(#drive)"/>
+  <rect x="694" y="48" width="96" height="42" rx="5" stroke="#b53e23" stroke-width="2.5" fill="#fff0eb"/>
+  <path d="M707 77v-4a9 9 0 0 1 18 0 9 9 0 0 1 18 0 9 9 0 0 1 18 0 9 9 0 0 1 18 0v4" stroke="#b53e23" fill="none" stroke-width="3"/>
+  <path d="M742 90V142" stroke="#b53e23" stroke-width="3" stroke-dasharray="6 5"/>
+  <circle cx="825" cy="69" r="16" fill="#b53e23"/><text x="825" y="75" class="tag">3</text>
+  <text x="852" y="76" class="strong rust">Driver and coil</text>
+  <circle cx="322" cy="245" r="16" fill="#0a2341"/><text x="322" y="251" class="tag">1</text>
+  <text x="349" y="252" class="strong">Discharge current</text>
+  <path d="M543 245H601m-10 -7 10 7 -10 7" class="wire" stroke-width="3"/>
+  <text x="623" y="251" class="dim small">With contactor closed</text>
+  <!-- Evidence key -->
+  <path d="M1 324H1059V368H1Z" fill="#f1f5f7"/>
+  <text x="30" y="352" class="head">FAULT CLASS</text>
+  <text x="322" y="352" class="head">POSSIBLE MECHANISM</text>
+  <text x="697" y="352" class="head">EVIDENCE TO COMPARE</text>
+  <path class="hair" d="M24 446H1036M24 524H1036"/>
+  <g transform="translate(0 408)">
+    <circle cx="46" r="16" fill="#0a2341"/><text x="46" y="6" class="tag">1</text>
+    <text x="75" y="-6" class="strong">Cells and</text><text x="75" y="19" class="strong">connections</text>
+    <text x="322" y="-6">High joint resistance adds a</text><text x="322" y="19">voltage drop under load.</text>
+    <text x="697" y="-6">Cell and bus voltages, current,</text><text x="697" y="19">joint inspection and repair</text>
+  </g>
+  <g transform="translate(0 486)">
+    <circle cx="46" r="16" fill="#087568"/><text x="46" y="6" class="tag">2</text>
+    <text x="75" y="-6" class="strong teal">Sensors and</text><text x="75" y="19" class="strong teal">measurement</text>
+    <text x="322" y="-6">A faulty sense lead can distort</text><text x="322" y="19">the reported cell voltage.</text>
+    <text x="697" y="-6">Reference reading at the same</text><text x="697" y="19">terminals and time</text>
+  </g>
+  <g transform="translate(0 564)">
+    <circle cx="46" r="16" fill="#b53e23"/><text x="46" y="6" class="tag">3</text>
+    <text x="75" y="-6" class="strong rust">Actuators and</text><text x="75" y="19" class="strong rust">switching</text>
+    <text x="322" y="-6">An open coil circuit can prevent</text><text x="322" y="19">a commanded closure.</text>
+    <text x="697" y="-6">Command, coil current, contact</text><text x="697" y="19">feedback and DC bus voltage</text>
+  </g>
+</svg>

@@ -5,7 +5,7 @@
 One row describes a finding. A source may represent several findings, and different sources may overlap. Preserve each reported unit. No global summation of cells, claims, incident counts or affected vehicles is justified. The catalog does not establish representativeness or data access for every source.
 
 - **Field** includes in-service events, inspections of returned equipment and unplanned incidents during commissioning. **Induced** includes controlled physical tests. A registry or investigation can report measurements without releasing raw telemetry.
-- **Battery** includes passive pack connections and battery system events. **Sensor** covers the measurement path. **Actuator** covers commanded physical outputs. A faulty measurement path cannot establish a failed cell.
+- **Battery** includes passive pack connections and battery system events. **Sensor** covers the measurement path, including communication and discrepancies between monitors. It does not imply a failed transducer. **Actuator** covers commanded physical outputs. A faulty measurement path cannot establish a failed cell.
 - **Indexed failure** requires explicit identification of a failed position by the field source. A functional failure need not have a known internal mechanism. **Indexed damage** records damage with unresolved causality. **Indexed channel** records a signal or annotation. **Probable origin** includes ambiguous and disputed attributions. Only indexed failures enter the dedicated field view.
 - Null documented-cell counts mean insufficient evidence or an inapplicable unit. Quantities may refer to laboratory samples, affected assets, voltage readings or files. Filters overlap. The original six are retained for continuity.
 - Each source has a persistent ID. Use the source ID, record and finding together. Database row numbers are build-local. Review [openFDA terms](https://open.fda.gov/terms/) before using registry data. No individual narratives are bundled.
@@ -97,7 +97,20 @@ Run [audit_community.py](scripts/audit_community.py) with the archive path and s
 
 Match author, device, timing and intervention separately. A respondent can supply a conversion of an earlier attachment or discuss a different pack entirely. Preserve gaps, diagnostic-code ambiguity, changes in firmware and simultaneous interventions. A replacement followed by recovery does not isolate a mechanism. Neither repeated position numbers nor a shared thread establish device identity.
 
-The field grouping includes retrofit and commissioning work, user accounts and context-only leads. Filter by operating context and read the note before selecting a cohort. Reported readings, event snapshots and controller logs can lack pre-event samples. Only the two community entries C01 and C05 qualify for the raw-window view.
+The field grouping includes retrofit and commissioning work, user accounts and context-only leads. Filter by operating context and read the note before selecting a cohort. Reported readings, event snapshots and controller logs can lack pre-event samples. Only C01 and C05 in the community collection qualify for the raw BMS view. C21 and C22 qualify for the broader pre-event view.
+
+### Gateway and controller recordings
+
+The [community file index](data/community-files.csv) maps cases to reviewed attachments. The same file can support multiple observations. Count unique manifest paths for download size. Use `Public evidence` and `Time coverage` with `Raw BMS timing`. A gateway export can contain readings before an inverter alarm even when no native pre-alarm BMS series is verified.
+
+Run `python3 scripts/audit_community.py ../battery-data S91 S92 S94 S95` after the [optional downloads](README.md#optional-local-data-checks). Keep timestamps as recorded. Compare readings from the same export row, without assuming synchronous sampling, equal sensor locations or fresh values. Blanks are missing observations. Repeated alarm rows can describe a single episode.
+
+| Case | Reproduction details | Interpretation |
+|---|---|---|
+| C21 · Seplos | Match both device and field names in the first two CSV headers. Data begin on line 4. In the 16:30 export, compare lines 9–14 using VE.Bus System 276 voltage and low-battery status, and Battery Monitor 512 voltage and low-voltage status. | At 16:35:20 the voltage fields differ by 29.88 V. The first exported alarm at 16:35:30 is 10 s later. The physical failure time remains unknown. |
+| C22 · Dyness | In the ZIP, read the top-level workbook. Worksheet row 1 is blank. Rows 2–4 identify devices, signals and units. Read timestamps in A, inverter voltage in AQ, low-battery status in BB, ripple warning in BF, monitor voltage in CC and low-voltage status in CL. | The first inverter alarm appears on row 166. The previous row is 48 s earlier. A transient between samples cannot be excluded. |
+| C24 · MEB | Count the start and disable messages in the text log, preserving controller time. | The controller may issue repeated commands without corresponding relay motion. |
+| C25 · FoxESS | Use only the later log attached to the profile update. Count RX0 and TX1 separately. For RX0 identifier 1872, compare the first four payload bytes across frames. | Received frames establish traffic during this capture. The interval does not establish when the controller raised a missing-battery alarm. |
 
 ## Investigations added in v0.3
 

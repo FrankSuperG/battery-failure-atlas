@@ -19,6 +19,7 @@ columns=dict(id='Source ID',name='Source',group='Setting',kind='Evidence format'
 assert len(projects)==len({p['id'] for p in projects})==len({p['url'] for p in projects})
 assert {p['id'] for p in projects if p['batch']=='Original six'}=={'S01','S15','S26','S27','S31','S35'}
 rows=[]
+case_paths=[]
 files=manifest()
 tmp=DATA/'atlas.tmp'
 if tmp.exists():tmp.unlink()
@@ -42,6 +43,11 @@ CREATE VIEW catalog AS SELECT p.*,o.oid,o.category,o.access,o.coverage,o.phase,o
 CREATE VIEW field_evidence AS SELECT * FROM catalog WHERE scenario='Field';
 CREATE TABLE window_files(oid INTEGER PRIMARY KEY REFERENCES observations, path TEXT REFERENCES files);
 CREATE VIEW raw_bms_windows AS SELECT c.*, f.path, f.url AS raw_url, f.bytes FROM field_evidence c JOIN window_files USING(oid) JOIN files f USING(path);
+CREATE TABLE case_files(oid INTEGER REFERENCES community, path TEXT REFERENCES files, PRIMARY KEY(oid,path));
+CREATE VIEW community_files AS
+    SELECT c.id,c.record,c.name,c.category,c.access,c.coverage,c.repair,f.path,f.bytes,f.url,
+           f.snapshot_sha256,c.reference
+    FROM community_evidence c JOIN case_files USING(oid) JOIN files f USING(path);
 CREATE VIEW community_evidence AS SELECT c.*,m.case_id,m.tier FROM catalog c JOIN community m USING(oid);
 CREATE VIEW pre_event AS SELECT * FROM field_evidence WHERE coverage IN ('Before event','Before restart','Before signal change','Before alarm','Before voltage extreme');
 CREATE VIEW by_type AS SELECT scenario,category,tag,COUNT(DISTINCT id) AS sources,
@@ -51,6 +57,7 @@ CREATE VIEW indexed_field_failures AS SELECT * FROM catalog WHERE scenario='Fiel
 CREATE VIEW indexed_field_damage AS SELECT * FROM catalog WHERE scenario='Field' AND locator='Indexed damage';
 """)
 for p in projects:
+    assert re.fullmatch(r'S[0-9]{2,}', p['id'])
     assert p['group'] in ('Field','Induced') and p['observations']
     assert p['kind'] in ('Dataset','Registry','Investigation','Community report')
     db.execute('INSERT INTO projects VALUES (:id,:name,:group,:kind,:batch,:scope,:signals,:url,:license,:evidence)',p)
@@ -94,6 +101,9 @@ for p in projects:
             assert re.fullmatch('C[0-9]{2,}',o['record']) and all(url.startswith('https://') for url in links.values())
             db.execute('INSERT INTO community VALUES (?,?,?)',(oid,o['record'],o['tier']))
             db.executemany('INSERT INTO evidence_links VALUES (?,?,?)',[(oid,label,url) for label,url in links.items()])
+        for path in o.get('file_paths', []):
+            assert links and path.startswith(p['id']+'/') and files[path]['snapshot_sha256']
+            case_paths.append((oid,path))
         db.executemany('INSERT INTO tags VALUES (?,?)',[(oid,t) for t in o['tags']])
         rows.append({k:(' / '.join(r[k]) if k=='tags' else r[k]) for k in columns})
 db.executemany('INSERT INTO leads VALUES (?,?,?,?)',leads)
@@ -101,7 +111,8 @@ db.executemany('INSERT INTO leads VALUES (?,?,?,?)',leads)
 db.execute("""CREATE TABLE files(path TEXT PRIMARY KEY, bytes INTEGER, source_md5 TEXT,
               snapshot_sha256 TEXT, url TEXT, doi TEXT, source_id TEXT REFERENCES projects)""")
 for path, fields in files.items():
-    db.execute('INSERT INTO files VALUES (?,?,?,?,?,?,?)', (*fields.values(),path[:3]))
+    db.execute('INSERT INTO files VALUES (?,?,?,?,?,?,?)', (*fields.values(),path.split('/')[0]))
+db.executemany('INSERT INTO case_files VALUES (?,?)',case_paths)
 for i,row in enumerate(rows,1):
     if row['raw']:
         db.execute('INSERT INTO window_files SELECT ?, path FROM files WHERE url=? AND source_id=?',(i,row['raw'],row['id']))
@@ -109,6 +120,11 @@ assert db.execute('SELECT count(*) FROM raw_bms_windows').fetchone()[0]==sum(boo
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
 assert db.execute('PRAGMA integrity_check').fetchone()==('ok',)
 assert db.execute('SELECT count(*) FROM catalog').fetchone()[0]==len(rows)
+with (DATA/'community-files.csv').open('w', encoding='utf-8-sig', newline='') as f:
+    writer = csv.writer(f, lineterminator='\n')
+    writer.writerow([columns[k] for k in ['id','record','name','category','access','window','repair']]
+                    + ['Manifest path','Bytes','Download URL','SHA256','Evidence URL'])
+    writer.writerows(db.execute('SELECT * FROM community_files ORDER BY record,path'))
 db.commit()
 db.close()
 tmp.replace(DATA/'atlas.sqlite')
@@ -118,7 +134,7 @@ def export(name,selected):
         writer.writerow(columns.values())
         writer.writerows(row.values() for row in selected)
 export('catalog.csv',rows)
-filter_keys = ('id','record','bms','repair','category','name','fault','bms_url','reference','note')
+filter_keys = ('id','record','bms','repair','category','access','window','name','fault','bms_url','reference','note')
 timings = ('Pre-event', 'Pre-repair', 'Incident-linked', 'Not verified', 'N/A')
 causes = ('Confirmed', 'Owner', 'Action', 'Not verified', 'N/A')
 with (DATA/'evidence-filter.csv').open('w',encoding='utf-8-sig',newline='') as f:
@@ -133,7 +149,8 @@ export('field-evidence.csv',[r for r in rows if r['group']=='Field'])
 export('indexed-field-failures.csv',[r for r in rows if r['locator']=='Indexed failure'])
 export('original-six.csv',[r for r in rows if r['batch']=='Original six'])
 followups={o['record']:o['links'] for p in projects for o in p['observations'] if 'links' in o}
-payload=json.dumps(dict(rows=rows,followups=followups,columns=columns,leads=leads,files=list(files.values())),ensure_ascii=False).replace('<',r'\u003c')
+caseFiles={o['record']:o['file_paths'] for p in projects for o in p['observations'] if 'file_paths' in o}
+payload=json.dumps(dict(rows=rows,followups=followups,columns=columns,leads=leads,files=list(files.values()),caseFiles=caseFiles),ensure_ascii=False).replace('<',r'\u003c')
 from base64 import b64encode
 def embedded(name):
     return 'data:image/svg+xml;base64,' + b64encode((ROOT/'assets'/name).read_bytes()).decode('ascii')
@@ -143,13 +160,13 @@ assert not re.search('[\u3400-\u9fff]',page)
 print(len(projects),'sources,',len(rows),'observations,',len(leads),'screening decisions')
 publish(rows, columns, files)
 release = PAGES + [
-    'README.md', 'data/README.md', 'scripts/guides.py', 'VERIFICATION.md', 'data/community.csv', 'scripts/audit_community.py', 'LICENSE', 'NOTICE.md', 'CONTRIBUTING.md', 'METHODS.md', '.gitignore',
+    'README.md', 'data/README.md', 'scripts/guides.py', 'VERIFICATION.md', 'data/community.csv', 'data/community-files.csv', 'scripts/audit_community.py', 'LICENSE', 'NOTICE.md', 'CONTRIBUTING.md', 'METHODS.md', '.gitignore',
     '.github/workflows/check.yml', 'index.html', 'scripts/build.py', 'scripts/check.py',
     'scripts/template.html', 'scripts/collect_field.py', 'scripts/inventory.py', 'scripts/audit_field.py', 'scripts/audit_windows.py', 'data/raw-bms-windows.csv',
     'data/projects.json', 'data/leads.json', 'data/atlas.sqlite', 'data/files.csv',
-    'assets/batfa-mark.svg', 'assets/batfa.svg', 'assets/batfa.png',
+    'assets/fault-paths.svg', 'assets/batfa-mark.svg', 'assets/batfa.svg', 'assets/batfa.png',
     'data/field-evidence.csv', 'data/catalog.csv', 'data/evidence-filter.csv', 'data/indexed-field-failures.csv', 'data/original-six.csv'
 ]
-with ZipFile(ROOT/'Battery-Failure-Atlas-v0.8.zip','w',ZIP_DEFLATED) as z:
+with ZipFile(ROOT/'Battery-Failure-Atlas-v0.9.zip','w',ZIP_DEFLATED) as z:
     for name in release:
         z.write(ROOT/name,'battery-failure-atlas/'+name)

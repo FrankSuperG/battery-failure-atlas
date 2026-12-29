@@ -2074,7 +2074,12 @@
           "Native history": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431741#post4431741",
           "Converted history": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431786#post4431786"
         },
-        "raw_path": "S73/PV-525315.zip"
+        "raw_path": "S73/PV-525315.zip",
+        "file_paths": [
+          "S73/PV-525315.zip",
+          "S73/PV-525434.zip",
+          "S73/PV-525444.zip"
+        ]
       },
       {
         "category": "Sensor",
@@ -2099,7 +2104,11 @@
         "links": {
           "Native history": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431741#post4431741",
           "Converted history": "https://www.photovoltaikforum.com/thread/251368-nach-speicheraufr%C3%BCstung-%C3%BCberspannung-einer-batteriezelle-sma-stse10-0-byd-hvs/?postID=4431786#post4431786"
-        }
+        },
+        "file_paths": [
+          "S73/PV-525434.zip",
+          "S73/PV-525444.zip"
+        ]
       }
     ]
   },
@@ -2182,7 +2191,12 @@
           "Second pack": "https://github.com/dalathegreat/Battery-Emulator/issues/2313#issuecomment-4740992450",
           "Repair": "https://github.com/dalathegreat/Battery-Emulator/issues/2313#issuecomment-5127765762"
         },
-        "repair": "Owner"
+        "repair": "Owner",
+        "file_paths": [
+          "S75/BMW-1.txt",
+          "S75/BMW-2.txt",
+          "S75/BMW-3.txt"
+        ]
       }
     ]
   },
@@ -2222,7 +2236,10 @@
           "Logger attachment": "https://www.photovoltaikforum.com/thread/229480-byd-hvs-hvm-ladungs-balancing-sammelthread/?postID=4156635#post4156635",
           "Interpretation by respondent": "https://www.photovoltaikforum.com/thread/229480-byd-hvs-hvm-ladungs-balancing-sammelthread/?postID=4156686#post4156686"
         },
-        "raw_path": "S76/PV-473787.zip"
+        "raw_path": "S76/PV-473787.zip",
+        "file_paths": [
+          "S76/PV-473787.zip"
+        ]
       }
     ]
   },
@@ -2615,7 +2632,10 @@
         "links": {
           "Pairing capture": "https://github.com/dalathegreat/Battery-Emulator/issues/1959#issuecomment-3765903788",
           "Later symptom": "https://github.com/dalathegreat/Battery-Emulator/issues/1959#issuecomment-3797011480"
-        }
+        },
+        "file_paths": [
+          "S85/SBS.trc"
+        ]
       }
     ]
   },
@@ -2813,6 +2833,561 @@
         "links": {
           "Source snapshot": "https://github.com/finepos/bolt-bicm-empirical-data/tree/25eeb0fb9f64f35867adcc65f268625c9b1b78a7",
           "Data notes": "https://github.com/finepos/bolt-bicm-empirical-data/blob/25eeb0fb9f64f35867adcc65f268625c9b1b78a7/README.md"
+        },
+        "file_paths": [
+          "S90/01_pid_431C_balance_status_log.csv",
+          "S90/03_extreme_imbalance_events.csv",
+          "S90/10_recovery_event_2026-05-09_trace.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S91",
+    "name": "Seplos · MultiPlus-II transfer",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "16S 280 Ah storage pack with a MultiPlus-II inverter. Two VRM exports from 2 December 2025.",
+    "signals": "Gateway time, AC input, VE.Bus DC voltage, battery monitor voltage, cell extrema and alarms",
+    "url": "https://community.victronenergy.com/t/multiplus-ii-shutdown-on-low-battery-with-fully-charged-seplos-lifepo/49681",
+    "license": "Community material, reuse terms unverified. External files may contain device identifiers. Remove identifiers from extracts.",
+    "evidence": "Posts 1 and 75 by the same operator. Both CSVs checked. Changes to wiring, settings and the inverter confound attribution.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "C21",
+        "tier": "Log review",
+        "locator": "Component",
+        "level": "Storage",
+        "location": "VE.Bus System 276 and Battery Monitor 512",
+        "tags": [
+          "Voltage disagreement",
+          "Low voltage alarm"
+        ],
+        "fault": "Inverter voltage drop during loss of AC input",
+        "report": "36 and 65 gateway rows",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://community.victronenergy.com/t/multiplus-ii-shutdown-on-low-battery-with-fully-charged-seplos-lifepo/49681/75",
+        "note": "At 16:35:20 the export shows 23.46 V at VE.Bus and 53.34 V at the battery monitor. The first low-battery alarm row follows 10 s later. Different sensing points and unknown update delays preclude a sensor diagnosis. The owner later reported success with another inverter.",
+        "access": "Gateway export",
+        "window": "Before alarm",
+        "phase": "In operation",
+        "links": {
+          "Logs and initial report": "https://community.victronenergy.com/t/multiplus-ii-shutdown-on-low-battery-with-fully-charged-seplos-lifepo/49681/1",
+          "Operating changes": "https://community.victronenergy.com/t/multiplus-ii-shutdown-on-low-battery-with-fully-charged-seplos-lifepo/49681/55",
+          "Final account": "https://community.victronenergy.com/t/multiplus-ii-shutdown-on-low-battery-with-fully-charged-seplos-lifepo/49681/75"
+        },
+        "repair": "Action",
+        "file_paths": [
+          "S91/seplos-1630.csv",
+          "S91/seplos-2222.csv"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S92",
+    "name": "Dyness · MultiPlus-II alarms",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Two Dyness DL5.0C batteries with a MultiPlus-II. VRM export covering 4–5 October 2025.",
+    "signals": "Gateway time, VE.Bus voltage, output voltage, DC ripple flag, battery monitor voltage and alarms",
+    "url": "https://community.victronenergy.com/t/low-battery-voltage-error-on-multiplus-ii-10000-140-with-dyness-dl5-0c-batteries-with-heating/46525",
+    "license": "Community material, reuse terms unverified. External files may contain device identifiers. Remove identifiers from extracts.",
+    "evidence": "Posts 1, 9 and 15 by the same operator. Checked the first sheet of the uploaded workbook.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "C22",
+        "tier": "Log review",
+        "locator": "Component",
+        "level": "Storage",
+        "location": "VE.Bus System 276 and Battery Monitor 512",
+        "tags": [
+          "Voltage disagreement",
+          "Low voltage alarm",
+          "DC ripple"
+        ],
+        "fault": "Inverter alarms without a corresponding battery monitor alarm",
+        "report": "1,009 gateway rows",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://community.victronenergy.com/t/low-battery-voltage-error-on-multiplus-ii-10000-140-with-dyness-dl5-0c-batteries-with-heating/46525/15",
+        "note": "All 40 VE.Bus low-battery alarm rows also carry a high DC ripple warning and no battery monitor low-voltage alarm. These are rows, not independent episodes. The owner reported nearly 30 hours without recurrence after both cable replacement and current transformer removal. Cause unresolved.",
+        "access": "Gateway export",
+        "window": "Before alarm",
+        "phase": "In operation",
+        "links": {
+          "Initial report": "https://community.victronenergy.com/t/low-battery-voltage-error-on-multiplus-ii-10000-140-with-dyness-dl5-0c-batteries-with-heating/46525/1",
+          "Workbook post": "https://community.victronenergy.com/t/low-battery-voltage-error-on-multiplus-ii-10000-140-with-dyness-dl5-0c-batteries-with-heating/46525/9",
+          "Changes and follow-up": "https://community.victronenergy.com/t/low-battery-voltage-error-on-multiplus-ii-10000-140-with-dyness-dl5-0c-batteries-with-heating/46525/15"
+        },
+        "repair": "Action",
+        "file_paths": [
+          "S92/dyness-vrm.zip"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S93",
+    "name": "Nissan Leaf · External relay drive",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "30 kWh Nissan Leaf pack integrated with a Gen24 inverter through an external relay interface.",
+    "signals": "Control voltage, indicator response and relay behavior",
+    "url": "https://github.com/dalathegreat/Battery-Emulator/issues/488",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "The original poster reported two control levels and a one-week follow-up after changing the solid-state relay.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "C23",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Switching",
+        "location": "External solid-state relay driving the switching circuit",
+        "tags": [
+          "Relay drive",
+          "Contactor closure"
+        ],
+        "fault": "Indicator lit without the expected relay switching",
+        "report": "1 relay substitution",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://github.com/dalathegreat/Battery-Emulator/issues/488#issuecomment-2417533292",
+        "note": "The operator reported an illuminated indicator at 3.22 V, switching at about 3.85 V and normal operation for a week after changing the relay. The account does not distinguish an interface mismatch from a defective part. No internal pack contactor defect established.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "Integration test",
+        "links": {
+          "Initial setup": "https://github.com/dalathegreat/Battery-Emulator/issues/488",
+          "Control readings": "https://github.com/dalathegreat/Battery-Emulator/issues/488#issuecomment-2393476623",
+          "Replacement outcome": "https://github.com/dalathegreat/Battery-Emulator/issues/488#issuecomment-2417533292"
+        },
+        "repair": "Action"
+      }
+    ]
+  },
+  {
+    "id": "S94",
+    "name": "MEB · Automatic precharge retries",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "MEB pack integration with a Stark V1 controller. The issue describes a reproducible timeout in firmware v8.16.0.",
+    "signals": "Controller messages and logger-relative time",
+    "url": "https://github.com/dalathegreat/Battery-Emulator/issues/1432",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Controller log in issue 1432 and merged change 1439. A software change does not establish a hardware repair.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "C24",
+        "tier": "Log review",
+        "locator": "Component",
+        "level": "Switching",
+        "location": "Automatic precharge control output 1",
+        "tags": [
+          "Precharge",
+          "Repeated commands"
+        ],
+        "fault": "Controller repeatedly starts and disables precharge",
+        "report": "70 start messages",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://github.com/dalathegreat/Battery-Emulator/pull/1439",
+        "note": "Between 27.080 and 29.180 s, the controller printed 70 start and 71 disable messages. The file begins during the symptom. The merged change latches a failure state. No physical relay cycle count or post-update result on the same system was verified.",
+        "access": "Controller log",
+        "window": "During symptom",
+        "phase": "Integration test",
+        "links": {
+          "Report and log": "https://github.com/dalathegreat/Battery-Emulator/issues/1432",
+          "Merged controller change": "https://github.com/dalathegreat/Battery-Emulator/pull/1439"
+        },
+        "file_paths": [
+          "S94/precharge.txt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S95",
+    "name": "FoxESS EP11 · CAN monitoring",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "EP11 pack with an HV2600-based controller profile during commissioning.",
+    "signals": "RX0 and TX1 CAN frames, voltage limits and reported controller alarms",
+    "url": "https://github.com/dalathegreat/Battery-Emulator/issues/1664",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Issue 1664, operator log and merged change 2710. Only the later attachment named canlog_00-26-51.txt was audited.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "C25",
+        "tier": "Log review",
+        "locator": "Component",
+        "level": "Measurement",
+        "location": "Emulator CAN receive handler and voltage limit selection",
+        "tags": [
+          "Communication monitoring",
+          "Voltage limits"
+        ],
+        "fault": "Overvoltage and missing-battery indications during integration",
+        "report": "266 CAN frames",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://github.com/dalathegreat/Battery-Emulator/pull/2710",
+        "note": "The operator cleared the overvoltage indication with a revised profile but still reported a missing-battery alarm and no closure. The later capture includes 235 RX0 frames. The code change addresses a keep-alive counter and voltage limits. The trace cannot time the alarm or identify a failed contactor.",
+        "access": "Raw CAN log",
+        "window": "During symptom",
+        "phase": "Integration test",
+        "links": {
+          "Initial symptoms": "https://github.com/dalathegreat/Battery-Emulator/issues/1664",
+          "Profile change and log": "https://github.com/dalathegreat/Battery-Emulator/issues/1664#issuecomment-4069566783",
+          "Merged driver change": "https://github.com/dalathegreat/Battery-Emulator/pull/2710"
+        },
+        "repair": "Action",
+        "file_paths": [
+          "S95/ep11.txt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S96",
+    "name": "Tesla Model 3 · Fronius Verto",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "2023 Model 3 pack with a Fronius Verto 25 Plus. A different issue and setup from C03.",
+    "signals": "Pasted BMS states after restart, interlock flags and positive contactor indication",
+    "url": "https://github.com/dalathegreat/Battery-Emulator/issues/2129",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "The same issue author posted the status text and the replacement outcome.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "C26",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Switching",
+        "location": "Positive contactor indication and power conversion system",
+        "tags": [
+          "Contactor closure",
+          "Interlock"
+        ],
+        "fault": "Closure blocked after restart",
+        "report": "1 reported PCS replacement",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://github.com/dalathegreat/Battery-Emulator/issues/2129#issuecomment-4129009410",
+        "note": "The pasted text shows the positive side marked stuck open at 125.001 and 126.001 s. The owner reported closure after replacing the power conversion system, then one inverter-side interruption with the pack contactors still closed. No direct contact measurement.",
+        "access": "Log summary",
+        "window": "During symptom",
+        "phase": "Integration test",
+        "links": {
+          "State excerpt": "https://github.com/dalathegreat/Battery-Emulator/issues/2129",
+          "Reported outcome": "https://github.com/dalathegreat/Battery-Emulator/issues/2129#issuecomment-4129009410"
+        },
+        "repair": "Action"
+      }
+    ]
+  },
+  {
+    "id": "S97",
+    "name": "MultiPlus · Corroded DC cable",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "12 V lithium storage system with a MultiPlus inverter. The owner reported shutdown when using a 1.5 kW appliance.",
+    "signals": "Reported battery and inverter readings, low-voltage alarm and visual inspection",
+    "url": "https://community.victronenergy.com/t/at-full-charge-multiplus-is-giving-low-battery-alarm-battery-low-voltage-shutting-down/34366",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Posts 1 and 4 by the same operator. No independent test of cable resistance.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "C27",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Connection",
+        "location": "DC cable between main switch and main fuse",
+        "tags": [
+          "Cable corrosion",
+          "Low voltage alarm"
+        ],
+        "fault": "Load-related shutdown with a corroded cable",
+        "report": "1 cable",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://community.victronenergy.com/t/at-full-charge-multiplus-is-giving-low-battery-alarm-battery-low-voltage-shutting-down/34366/4",
+        "note": "The owner cited 12.85 V at the battery and 12.15 V at the inverter in the first alarm record. The owner found corrosion between switch and fuse and reported restored operation after replacing the wire. The readings are not a synchronized measurement across the wire.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "Report and readings": "https://community.victronenergy.com/t/at-full-charge-multiplus-is-giving-low-battery-alarm-battery-low-voltage-shutting-down/34366/1",
+          "Cable replacement": "https://community.victronenergy.com/t/at-full-charge-multiplus-is-giving-low-battery-alarm-battery-low-voltage-shutting-down/34366/4"
+        },
+        "repair": "Owner"
+      }
+    ]
+  },
+  {
+    "id": "S98",
+    "name": "Caravan · Fuse-to-busbar joint",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "12 V lithium battery and MultiPlus inverter during caravan commissioning.",
+    "signals": "Terminal voltages before and after tightening the positive connection",
+    "url": "https://community.victronenergy.com/t/new-multiplus-setup-advice-not-sure-if-this-is-charging-the-battery/58101",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Posts 1 and 4 by the same operator. These are spot measurements, without a continuous log.",
+    "observations": [
+      {
+        "category": "Battery",
+        "record": "C28",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Connection",
+        "location": "Positive 300 A fuse to busbar connection",
+        "tags": [
+          "Loose connection",
+          "Charging interruption"
+        ],
+        "fault": "Loose joint interrupted charging",
+        "report": "1 loose joint",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://community.victronenergy.com/t/new-multiplus-setup-advice-not-sure-if-this-is-charging-the-battery/58101/4",
+        "note": "The owner measured 13.27 V at the battery and 0.66 V at the inverter terminals. After tightening a loose fuse-to-busbar nut the owner measured 13.27 V at the inverter and observed charging. No fault inside the battery was established.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "Integration test",
+        "links": {
+          "Initial symptoms": "https://community.victronenergy.com/t/new-multiplus-setup-advice-not-sure-if-this-is-charging-the-battery/58101/1",
+          "Readings and outcome": "https://community.victronenergy.com/t/new-multiplus-setup-advice-not-sure-if-this-is-charging-the-battery/58101/4"
+        },
+        "repair": "Owner"
+      }
+    ]
+  },
+  {
+    "id": "S99",
+    "name": "Cerbo GX MK2 · Temperature inputs",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Motorhome storage installation with a Cerbo GX MK2. The probes monitor conditions in the equipment compartment.",
+    "signals": "Probe recognition and reported terminal voltage",
+    "url": "https://community.victronenergy.com/t/cerbo-gx-temp-sensor-inputs-not-working/20203",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Posts 1, 4 and 8 by the same installer. No internal failure analysis was provided.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "C29",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Measurement",
+        "location": "Four gateway temperature inputs",
+        "tags": [
+          "Temperature acquisition"
+        ],
+        "fault": "Gateway did not recognize temperature probes",
+        "report": "4 input channels",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://community.victronenergy.com/t/cerbo-gx-temp-sensor-inputs-not-working/20203/8",
+        "note": "The installer reported no voltage at the terminal blocks. After gateway replacement all four probes registered. The affected unit was external to the pack. No failed thermistor or specific input circuit was isolated.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "Integration test",
+        "links": {
+          "Initial setup": "https://community.victronenergy.com/t/cerbo-gx-temp-sensor-inputs-not-working/20203/1",
+          "Probe checks": "https://community.victronenergy.com/t/cerbo-gx-temp-sensor-inputs-not-working/20203/4",
+          "Replacement outcome": "https://community.victronenergy.com/t/cerbo-gx-temp-sensor-inputs-not-working/20203/8"
+        },
+        "repair": "Action"
+      }
+    ]
+  },
+  {
+    "id": "S100",
+    "name": "BMV-712 · Shunt assembly",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Lithium house battery bank monitored by a BMV-712.",
+    "signals": "Monitor voltage and multimeter reading at battery terminals",
+    "url": "https://community.victronenergy.com/t/bmv-712-smart-showing-9-87v-when-battery-bank-is-actually-13-2v-what-s-wrong/31531",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Posts 3, 7 and 10 by the original poster. No post-repair voltage pair was supplied.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "C30",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Measurement",
+        "location": "Shunt assembly and voltage sensing path",
+        "tags": [
+          "Voltage disagreement"
+        ],
+        "fault": "Monitor read low relative to a terminal measurement",
+        "report": "1 shunt replacement",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://community.victronenergy.com/t/bmv-712-smart-showing-9-87v-when-battery-bank-is-actually-13-2v-what-s-wrong/31531/10",
+        "note": "A second monitor also read about 9.8 V. A meter at the bank read 13.2 V. The operator reported normal operation after changing the shunt assembly. The faulty element and the effect of reconnecting wiring remain unknown.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "Display swap": "https://community.victronenergy.com/t/bmv-712-smart-showing-9-87v-when-battery-bank-is-actually-13-2v-what-s-wrong/31531/3",
+          "Meter location": "https://community.victronenergy.com/t/bmv-712-smart-showing-9-87v-when-battery-bank-is-actually-13-2v-what-s-wrong/31531/7",
+          "Replacement": "https://community.victronenergy.com/t/bmv-712-smart-showing-9-87v-when-battery-bank-is-actually-13-2v-what-s-wrong/31531/10"
+        },
+        "repair": "Action"
+      }
+    ]
+  },
+  {
+    "id": "S101",
+    "name": "Pylontech · Remote voltage sensing",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "US3000C bank and MultiPlus-II following firmware and system changes.",
+    "signals": "Reported inverter and BMS voltage pairs before and after a sensing configuration change",
+    "url": "https://community.victronenergy.com/t/multiplus-ii-measures-6v-higher-than-pylontech-bms/59243",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Posts 1, 14 and 16 by the same operator. No independent reference meter.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "C31",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Measurement",
+        "location": "MultiPlus-II voltage sensing path",
+        "tags": [
+          "Voltage disagreement",
+          "Configuration"
+        ],
+        "fault": "Large inverter and BMS voltage disagreement",
+        "report": "2 voltage pairs",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://community.victronenergy.com/t/multiplus-ii-measures-6v-higher-than-pylontech-bms/59243/14",
+        "note": "Reported inverter minus BMS voltage fell from 5.97 V (57.62 minus 51.65) to 0.05 V (51.68 minus 51.63) after a sensing configuration change. Agreement alone does not demonstrate which channel was accurate or identify failed hardware.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "Initial conditions": "https://community.victronenergy.com/t/multiplus-ii-measures-6v-higher-than-pylontech-bms/59243/1",
+          "Before and after readings": "https://community.victronenergy.com/t/multiplus-ii-measures-6v-higher-than-pylontech-bms/59243/14"
+        },
+        "repair": "Action"
+      }
+    ]
+  },
+  {
+    "id": "S102",
+    "name": "SmartShunt · Serial interface",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "12 V system with two batteries in parallel, a SmartShunt and a serial interface.",
+    "signals": "Reported display voltage and repeatable changes over Bluetooth",
+    "url": "https://community.victronenergy.com/t/high-voltages-being-reported-by-smart-shunt/18562",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Posts 1 and 5 by the same operator. Observations were not independently instrumented.",
+    "observations": [
+      {
+        "category": "Sensor",
+        "record": "C32",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Measurement",
+        "location": "Shunt monitor and serial adapter interface",
+        "tags": [
+          "Voltage acquisition",
+          "Interface interaction"
+        ],
+        "fault": "Implausibly high reported voltage associated with serial connection",
+        "report": "1 reported disconnect and reconnect test",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://community.victronenergy.com/t/high-voltages-being-reported-by-smart-shunt/18562/5",
+        "note": "The operator saw readings above 250 V on a nominal 12 V system. The Bluetooth reading fell on serial disconnection and rose on reconnection. An adapter configuration change reportedly improved the reading. No verified physical overvoltage or isolated circuit defect.",
+        "access": "Reported readings",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "Initial reading": "https://community.victronenergy.com/t/high-voltages-being-reported-by-smart-shunt/18562/1",
+          "Repeat test": "https://community.victronenergy.com/t/high-voltages-being-reported-by-smart-shunt/18562/5"
+        },
+        "repair": "Action"
+      }
+    ]
+  },
+  {
+    "id": "S103",
+    "name": "Lynx BMS NG · Closure failure",
+    "group": "Field",
+    "batch": "Community",
+    "kind": "Community report",
+    "scope": "Two NG batteries with a Lynx BMS NG and a MultiPlus-II.",
+    "signals": "Reported state of charge, bank voltage and subsequent inability to close",
+    "url": "https://community.victronenergy.com/t/high-soc-and-low-voltage-alarm-shutdown/51991",
+    "license": "Community material, reuse terms unverified",
+    "evidence": "Posts 1, 8 and 10 by the same operator. The distributor assessment is relayed by the owner.",
+    "observations": [
+      {
+        "category": "Actuator",
+        "record": "C33",
+        "tier": "Repair follow-up",
+        "locator": "Component",
+        "level": "Switching",
+        "location": "Lynx BMS NG assembly and contactor control",
+        "tags": [
+          "Contactor closure",
+          "Low voltage alarm"
+        ],
+        "fault": "Low-voltage shutdown followed by failure to close",
+        "report": "1 returned assembly",
+        "quantity": null,
+        "unit": "",
+        "confirmed_cells": null,
+        "reference": "https://community.victronenergy.com/t/high-soc-and-low-voltage-alarm-shutdown/51991/10",
+        "note": "The owner reported 96% state of charge and a plotted 13.29 V before shutdown, then a refusal to close. The distributor reportedly found the BMS faulty. Replacement was pending. No teardown evidence, isolated relay defect or verified recovery.",
+        "access": "Log summary",
+        "window": "During symptom",
+        "phase": "In operation",
+        "links": {
+          "Initial report": "https://community.victronenergy.com/t/high-soc-and-low-voltage-alarm-shutdown/51991/1",
+          "No closure": "https://community.victronenergy.com/t/high-soc-and-low-voltage-alarm-shutdown/51991/8",
+          "Return update": "https://community.victronenergy.com/t/high-soc-and-low-voltage-alarm-shutdown/51991/10"
         }
       }
     ]

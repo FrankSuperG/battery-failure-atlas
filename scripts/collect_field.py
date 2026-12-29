@@ -20,7 +20,7 @@ def manifest():
     files = {}
     for r in rows:
         path = r['path']
-        if (not re.fullmatch(r'S[0-9]{2}/[^/\\]+', path) or Path(path).name in ('.','..','')
+        if (not re.fullmatch(r'S[0-9]{2,}/[^/\\]+', path) or Path(path).name in ('.','..','')
                 or path.endswith(('/.', '/..')) or path in files or not r['url'].startswith('https://')
                 or int(r['bytes']) <= 0 or not (r['source_md5'] or r['snapshot_sha256'])):
             raise ValueError(f'Invalid manifest entry {path}')
@@ -107,7 +107,7 @@ def main():
     totals, needed = {}, 0
     for name, row in chosen.items():
         size = int(row['bytes'])
-        code = name[:3]
+        code = name.split('/')[0]
         totals[code] = totals.get(code, 0) + size
         if not (root / name).exists():
             needed += size

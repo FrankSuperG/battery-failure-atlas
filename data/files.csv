@@ -102,3 +102,8 @@ S85/SBS.trc,54724,,b1e859b6d0e71b7ac878f84f8ea2c5c139a1d99275c0dfe567cc3058ea47f
 S90/01_pid_431C_balance_status_log.csv,241624,,fcd550230d39d831175efe586ee9bf1a1a041c7003a7e10c3e828a47e03bc971,https://raw.githubusercontent.com/finepos/bolt-bicm-empirical-data/25eeb0fb9f64f35867adcc65f268625c9b1b78a7/01_pid_431C_balance_status_log.csv,
 S90/03_extreme_imbalance_events.csv,116576,,c4b844fe878a95c61bac3f9d58980681f189511c950486dcfa140cc095930ad2,https://raw.githubusercontent.com/finepos/bolt-bicm-empirical-data/25eeb0fb9f64f35867adcc65f268625c9b1b78a7/03_extreme_imbalance_events.csv,
 S90/10_recovery_event_2026-05-09_trace.csv,13534,,a6bfe7c94be62f5b981eb4e3ab381919c8040aadfb1fbc276cbdc86369281dac,https://raw.githubusercontent.com/finepos/bolt-bicm-empirical-data/25eeb0fb9f64f35867adcc65f268625c9b1b78a7/10_recovery_event_2026-05-09_trace.csv,
+S91/seplos-1630.csv,27820,,8294d33413ef2b92c20116ccbe52b9c5cd4fcb83b141cee2cb6ab14dc4681970,https://community.victronenergy.com/uploads/short-url/qz6u0BpHIROuLrIbXtDta0UOexp.csv,
+S91/seplos-2222.csv,51025,,6342c6e90fe6269172fc6068275e9df72cc1548cc0f480e201b112c19efbc33a,https://community.victronenergy.com/uploads/short-url/dLPK5han2ly3c2gxQgLuqp9k4nl.csv,
+S92/dyness-vrm.zip,301508,,341b8e462637a6801d38dfa387291a41be11f68a6d0d70a7a984b169b8585ddf,https://community.victronenergy.com/uploads/short-url/6F77EQbC1viXGOOT77zs3Bv1L7e.zip,
+S94/precharge.txt,13748,,004fc01c4671fefc6e4c62656b3c60c388d4f6d813610bf82be3d536eccb0258,https://github.com/user-attachments/files/21822363/log_00-00-29.txt,
+S95/ep11.txt,12206,,ac8003e6f8d16a1685ea299e7fdfb2f8e6042ef2f5b80742d7e766e01489fa88,https://github.com/user-attachments/files/26032906/canlog_00-26-51.txt,

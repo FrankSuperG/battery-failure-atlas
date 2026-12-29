@@ -8,7 +8,7 @@ __pycache__/
 *.partial
 *.receipt.json
 *.pdf
-S[0-9][0-9]/
+S[0-9][0-9]*/
 raw/
 archive/
 data/storage.csv
